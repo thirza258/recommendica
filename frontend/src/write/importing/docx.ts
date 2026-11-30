@@ -29,8 +29,17 @@ export interface DocumentImport {
   title: string;
   /** BibTeX for citations made with a reference manager. */
   bib: string;
+  /**
+   * The paper's own LaTeX preamble (packages, macros), when the file was
+   * written by Recommendica Desktop, which keeps it in a custom XML part so
+   * LaTeX blocks still compile after a trip through Word.
+   */
+  preamble?: string;
   warnings: string[];
 }
+
+/** Namespace of that custom XML part (desktop/recommendica_desktop/engine/docx_writer.py). */
+const PREAMBLE_NAMESPACE = "https://recommendica.nevatal.id/ns/latex-preamble";
 
 interface Mark {
   type: string;
@@ -64,7 +73,7 @@ interface Style {
   run: RunProps;
 }
 
-type ParagraphKind = "normal" | "title" | "subtitle" | "heading" | "caption" | "quote" | "code" | "abstract" | "keywords" | "author" | "toc" | "bibliography";
+type ParagraphKind = "normal" | "title" | "subtitle" | "heading" | "caption" | "quote" | "code" | "latex" | "abstract" | "keywords" | "author" | "toc" | "bibliography";
 
 interface ListInfo {
   ordered: boolean;
@@ -220,6 +229,7 @@ class DocxConverter {
   private readonly footnotes = new Map<string, XmlElement>();
   private readonly endnotes = new Map<string, XmlElement>();
   private readonly sources = new Map<string, XmlElement>();
+  private preamble = "";
   private readonly bibliography = new Bibliography();
   private readonly fields: Field[] = [];
   private documentPath = "word/document.xml";
@@ -356,6 +366,9 @@ class DocxConverter {
       if (/^toc \d$|^toc heading$|^table of figures$/.test(style.name)) return { kind: "toc", level: 0 };
       if (/^bibliography$/.test(style.name)) return { kind: "bibliography", level: 0 };
       if (/quote/.test(style.name)) return { kind: "quote", level: 0 };
+      // LaTeX that Word cannot show, written by Recommendica Desktop's Word
+      // export: it comes back as the same LaTeX block.
+      if (/^latex( source| block)?$/.test(style.name)) return { kind: "latex", level: 0 };
       if (/^(html preformatted|source code|code|macro text|plain text|code block)$/.test(style.name)) return { kind: "code", level: 0 };
       if (/abstract/.test(style.name)) return { kind: "abstract", level: 0 };
       if (/key ?words|index terms/.test(style.name)) return { kind: "keywords", level: 0 };
@@ -404,10 +417,15 @@ class DocxConverter {
     }
   }
 
-  private readSources(): void {
+  /** Custom XML parts: Word's bibliography sources and a LaTeX preamble. */
+  private readCustomParts(): void {
     for (const path of Object.keys(this.parts)) {
       if (!/^customXml\/item\d*\.xml$/i.test(path)) continue;
       const root = this.xml(path);
+      if (root?.local === "latexPreamble" && Object.entries(root.attrs).some(([name, value]) => /^xmlns(:|$)/.test(name) && value === PREAMBLE_NAMESPACE)) {
+        this.preamble = textOf(root).trim();
+        continue;
+      }
       if (root?.local !== "Sources") continue;
       for (const source of elements(root, "Source")) {
         const tag = textOf(child(source, "Tag")).trim();
@@ -1129,6 +1147,11 @@ class DocxConverter {
             if (content.length) out.push({ type: "heading", attrs: { level: Math.min(4, Math.max(1, item.level)), numbered: numberedHeadings, id: "" }, content });
             break;
           }
+          if (item.style === "latex") {
+            const source = item.inline.map((node) => (node.type === "text" ? node.text ?? "" : node.type === "hardBreak" ? "\n" : "")).join("");
+            if (source.trim()) out.push({ type: "rawLatex", attrs: { source } });
+            break;
+          }
           if (item.style === "code") {
             const lines = [item.text];
             while (items[index + 1]?.kind === "paragraph" && (items[index + 1] as Extract<Item, { kind: "paragraph" }>).style === "code") {
@@ -1196,7 +1219,7 @@ class DocxConverter {
     this.readNumbering();
     this.readNotes("word/footnotes.xml", "footnote", this.footnotes);
     this.readNotes("word/endnotes.xml", "endnote", this.endnotes);
-    this.readSources();
+    this.readCustomParts();
     const settings = this.settings(body);
 
     const items: Item[] = [];
@@ -1218,6 +1241,7 @@ class DocxConverter {
       settings,
       title: plain(title).trim(),
       bib: this.bibliography.toBibtex(),
+      ...(this.preamble ? { preamble: this.preamble } : {}),
       warnings: [...this.warnings],
     };
   }

@@ -48,6 +48,7 @@ const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   <w:style w:type="paragraph" w:styleId="ListNumber"><w:name w:val="List Number"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:numId w:val="2"/></w:numPr></w:pPr></w:style>
   <w:style w:type="paragraph" w:styleId="Code"><w:name w:val="HTML Preformatted"/><w:basedOn w:val="Normal"/></w:style>
   <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/></w:style>
+  <w:style w:type="paragraph" w:styleId="LaTeXSource"><w:name w:val="LaTeX Source"/><w:basedOn w:val="Normal"/></w:style>
   <w:style w:type="character" w:styleId="Strong"><w:name w:val="Strong"/><w:rPr><w:b/></w:rPr></w:style>
 </w:styles>`;
 
@@ -59,7 +60,7 @@ const NUMBERING = `<?xml version="1.0" encoding="UTF-8"?>
   <w:num w:numId="2"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="3"/></w:lvlOverride></w:num>
 </w:numbering>`;
 
-function docx({ body, rels = "", footnotes = "", media = {}, sources = "", sectPr = "" }) {
+function docx({ body, rels = "", footnotes = "", media = {}, sources = "", sectPr = "", parts = {} }) {
   const files = {
     "[Content_Types].xml": strToU8('<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>'),
     "_rels/.rels": strToU8('<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'),
@@ -71,6 +72,7 @@ function docx({ body, rels = "", footnotes = "", media = {}, sources = "", sectP
   };
   for (const [name, bytes] of Object.entries(media)) files[`word/media/${name}`] = bytes;
   if (sources) files["customXml/item1.xml"] = strToU8(`<?xml version="1.0"?><b:Sources xmlns:b="http://schemas.openxmlformats.org/officeDocument/2006/bibliography">${sources}</b:Sources>`);
+  for (const [name, text] of Object.entries(parts)) files[name] = strToU8(text);
   return zipSync(files);
 }
 
@@ -280,6 +282,27 @@ test("footnotes keep their text, and their LaTeX when they hold more", () => {
   assert.deepEqual(notes.map((note) => note.attrs.text), ["Plain note 50%.", "See this$x$"]);
   assert.equal(notes[0].attrs.latex, undefined);
   assert.equal(notes[1].attrs.latex, "See \\textbf{this}$x$");
+  valid(result.content);
+});
+
+test("paragraphs in the LaTeX Source style come back as LaTeX blocks", () => {
+  // Recommendica Desktop writes LaTeX it cannot show in Word (TikZ, custom
+  // environments) in this style, so a Word round trip keeps it.
+  const br = "<w:r><w:br/></w:r>";
+  const result = convertDocx(
+    docx({
+      body: [
+        p(r("Before.")),
+        p(r("\\begin{tikzpicture}") + br + r("\\draw (0,0) -- (1,1);") + br + r("\\end{tikzpicture}"), styled("LaTeXSource")),
+        p(r("After.")),
+      ].join(""),
+    }),
+  );
+  assert.deepEqual(
+    ofType(result, "rawLatex").map((node) => node.attrs.source),
+    ["\\begin{tikzpicture}\n\\draw (0,0) -- (1,1);\n\\end{tikzpicture}"],
+  );
+  assert.deepEqual(blocks(result).map((node) => node.type), ["paragraph", "rawLatex", "paragraph"]);
   valid(result.content);
 });
 
@@ -577,6 +600,28 @@ test("an imported Markdown document is a LaTeX paper", async () => {
   assert.match(outcome.doc.source, /\\begin\{aligned\} a &= b \\\\ c &= d \\end\{aligned\}/);
   assert.match(outcome.notice, /not uploaded/);
   valid(outcome.doc.content);
+});
+
+test("a Word file from Recommendica Desktop brings back the paper's own preamble", async () => {
+  // The desktop app keeps packages and macros in a custom XML part, so LaTeX
+  // blocks kept in the "LaTeX Source" style still compile after Word.
+  const preamble = "\\usepackage{tikz}\n\\newcommand{\\R}{\\mathbb{R}}";
+  const part = (xml) => ({ "customXml/item2.xml": `<?xml version="1.0"?>${xml}` });
+  const body = [
+    p(r("Paper"), styled("Title")),
+    p(r("\\begin{tikzpicture}\\draw (0,0) -- (1,1);\\end{tikzpicture}"), styled("LaTeXSource")),
+  ].join("");
+  const bytes = docx({ body, parts: part(`<latexPreamble xmlns="https://recommendica.nevatal.id/ns/latex-preamble">\\usepackage{tikz}\n\\newcommand{\\R}{\\mathbb{R}}</latexPreamble>`) });
+  assert.equal(convertDocx(bytes).preamble, preamble);
+  // Word may write the part with a prefix; another namespace is not ours.
+  assert.equal(convertDocx(docx({ body, parts: part(`<p:latexPreamble xmlns:p="https://recommendica.nevatal.id/ns/latex-preamble">x</p:latexPreamble>`) })).preamble, "x");
+  assert.equal(convertDocx(docx({ body, parts: part(`<latexPreamble xmlns="urn:other">\\input{x}</latexPreamble>`) })).preamble, undefined);
+
+  const outcome = await importUploads([upload("paper.docx", bytes)]);
+  assert.match(outcome.doc.source, /\\usepackage\{tikz\}/);
+  assert.match(outcome.doc.source, /\\newcommand\{\\R\}\{\\mathbb\{R\}\}/);
+  assert.match(outcome.doc.source, /\\begin\{tikzpicture\}/);
+  assert.ok(outcome.doc.source.indexOf("\\usepackage{tikz}") < outcome.doc.source.indexOf("\\begin{document}"));
 });
 
 test("an imported project zip is a LaTeX paper with its files", async () => {

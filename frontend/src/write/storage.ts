@@ -13,8 +13,35 @@
 import { normalizeDocument, normalizeSummary, summarize } from "./documents.ts";
 import type { DocumentSummary, PaperDocument } from "./documents.ts";
 
+/** How the editor words where papers are kept and what deleting does. */
+export interface StorePlace {
+  /** Completes "Saved …" in the header. */
+  readonly savedWhere: string;
+  /** The note under the papers list. */
+  readonly note: string;
+  /** Follows "“Title” will be removed" in the delete dialog. */
+  readonly removal: string;
+  readonly removeLabel: string;
+  readonly missingTitle: string;
+  readonly missingBody: string;
+  /** Shown when the open paper is saved from somewhere else. */
+  readonly changedElsewhere: string;
+}
+
+export const BROWSER_PLACE: StorePlace = {
+  savedWhere: "in this browser",
+  note: "Papers are saved in this browser only — no account, no upload. Export a LaTeX project or PDF to keep a copy elsewhere.",
+  removal: "from this browser. This cannot be undone; export it first if you might need it.",
+  removeLabel: "Delete permanently",
+  missingTitle: "This paper is not in this browser",
+  missingBody: "Papers are stored only in the browser that created them. It may have been deleted, or opened from another device.",
+  changedElsewhere: "This paper was changed in another tab. Saving here will overwrite those changes.",
+};
+
 export interface DocumentStore {
   readonly persistent: boolean;
+  /** Wording for where this store keeps papers; the browser's when absent. */
+  readonly place?: StorePlace;
   list(): Promise<DocumentSummary[]>;
   get(id: string): Promise<PaperDocument | null>;
   put(doc: PaperDocument): Promise<void>;
@@ -179,6 +206,15 @@ function openDatabase(): Promise<IDBDatabase> {
 }
 
 let storePromise: Promise<DocumentStore> | null = null;
+
+/**
+ * Replaces where papers are kept. Recommendica Desktop calls this before the
+ * editor loads so papers are saved as files on disk through its bridge
+ * instead of in this browser's IndexedDB.
+ */
+export function provideDocumentStore(store: DocumentStore): void {
+  storePromise = Promise.resolve(store);
+}
 
 export function openDocumentStore(): Promise<DocumentStore> {
   if (!storePromise) {

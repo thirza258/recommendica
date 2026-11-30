@@ -175,7 +175,7 @@ async function importDocument(upload: Upload, onStatus?: (text: string) => void)
   const warnings = new Set(converted.warnings);
   const settings: PaperSettings = { ...DEFAULT_SETTINGS, ...converted.settings };
   const stored = await storeFigures(converted.content, warnings, onStatus);
-  const content = loadableContent(stored, validBlock, settings, converted.bib).content;
+  const content = loadableContent(stored, validBlock, settings, converted.bib, converted.preamble).content;
   const now = Date.now();
   const visual: PaperDocument = {
     ...createFromTemplate("blank", now),
@@ -185,6 +185,9 @@ async function importDocument(upload: Upload, onStatus?: (text: string) => void)
     settings,
     content,
     bib: converted.bib,
+    // A Word file from Recommendica Desktop brings the paper's own packages
+    // and macros, which its LaTeX blocks need.
+    ...(converted.preamble ? { latexPreamble: converted.preamble } : {}),
   };
   onStatus?.("Writing the LaTeX…");
   const latex = await switchToLatex(visual);

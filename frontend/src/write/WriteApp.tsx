@@ -1,7 +1,7 @@
 import { lazy, startTransition, Suspense, useCallback, useEffect, useState } from "react";
 import DocumentsHome from "./DocumentsHome";
 import { documentIdFromRoute, WRITE_HOME_HREF } from "./routes.ts";
-import { openDocumentStore } from "./storage.ts";
+import { BROWSER_PLACE, openDocumentStore } from "./storage.ts";
 import type { DocumentStore } from "./storage.ts";
 import type { DocumentKind, PaperDocument } from "./documents.ts";
 import { switchToLatex, switchToVisual } from "./modeSwitch.ts";
@@ -91,8 +91,8 @@ function DocumentLoader({ id, store }: { id: string; store: DocumentStore }) {
   if (doc === null) {
     return (
       <main className="write-missing">
-        <h1>This paper is not in this browser</h1>
-        <p>Papers are stored only in the browser that created them. It may have been deleted, or opened from another device.</p>
+        <h1>{(store.place ?? BROWSER_PLACE).missingTitle}</h1>
+        <p>{(store.place ?? BROWSER_PLACE).missingBody}</p>
         <a className="primary-button" href={WRITE_HOME_HREF}>
           Back to your papers
         </a>

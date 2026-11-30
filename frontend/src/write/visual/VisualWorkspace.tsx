@@ -10,7 +10,9 @@ import { useOutsideClose } from "../useOutsideClose.ts";
 import type { MenuEntry } from "../ui";
 import { BIB_FILE, DEFAULT_SETTINGS, fileBaseName, plainText } from "../documents.ts";
 import type { DocumentKind, PaperDocument, PaperSettings } from "../documents.ts";
+import { BROWSER_PLACE } from "../storage.ts";
 import type { DocumentStore } from "../storage.ts";
+import { useDesktopCommands } from "../desktopCommands.ts";
 import { useAutosave } from "../useAutosave.ts";
 import { lookFromSettings, paperClassName, paperStyle } from "../paperStyle.ts";
 import { readImageFile, toLatexImage } from "../images.ts";
@@ -942,6 +944,9 @@ export default function VisualWorkspace({ initial, store, onSwitchMode, initialN
     }
   };
 
+  // Native menus in Recommendica Desktop run the same actions as the toolbar.
+  useDesktopCommands({ exportAs, switchMode, flush });
+
   handlers.current = {
     edit: (pos) => {
       const node = editor?.state.doc.nodeAt(pos);
@@ -1250,6 +1255,7 @@ export default function VisualWorkspace({ initial, store, onSwitchMode, initialN
         switchBusy={switching}
         saveState={saveState}
         persistent={store.persistent}
+        savedWhere={store.place?.savedWhere}
         menubar={<MenuBar label="Editor menu" menus={menus} />}
         actions={
           <>
@@ -1285,9 +1291,12 @@ export default function VisualWorkspace({ initial, store, onSwitchMode, initialN
         />
         {changedElsewhere && (
           <div className="write-banner" role="status">
-            <Icon name="alertTriangle" size={16} /> This paper was changed in another tab. Saving here will overwrite those changes.
+            <Icon name="alertTriangle" size={16} /> {(store.place ?? BROWSER_PLACE).changedElsewhere}
             <button type="button" className="ghost-button" onClick={() => window.location.reload()}>
               Reload
+            </button>
+            <button type="button" className="ghost-button" onClick={() => setChangedElsewhere(false)}>
+              Keep mine
             </button>
           </div>
         )}

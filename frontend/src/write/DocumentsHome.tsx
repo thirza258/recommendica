@@ -8,6 +8,7 @@ import type { DocumentSummary } from "./documents.ts";
 import { createFromTemplate, DESIGN_GROUPS, DESIGNS, TEMPLATES } from "./templates.ts";
 import type { TemplateDesign, TemplateInfo } from "./templates.ts";
 import { documentHref } from "./routes.ts";
+import { BROWSER_PLACE } from "./storage.ts";
 import type { DocumentStore } from "./storage.ts";
 import { setPendingNotice } from "./pendingNotice.ts";
 import type { Upload } from "./importing/index.ts";
@@ -423,7 +424,7 @@ export default function DocumentsHome({ store, onHome }: DocumentsHomeProps) {
         <p className="write-storage-note" role={store.persistent ? undefined : "status"}>
           <Icon name={store.persistent ? "check" : "alertTriangle"} size={16} />
           {store.persistent
-            ? "Papers are saved in this browser only — no account, no upload. Export a LaTeX project or PDF to keep a copy elsewhere."
+            ? (store.place ?? BROWSER_PLACE).note
             : "Browser storage is unavailable, so papers last only while this tab is open. Export your work before closing it."}
         </p>
       </main>
@@ -471,13 +472,13 @@ export default function DocumentsHome({ store, onHome }: DocumentsHomeProps) {
                 Keep it
               </button>
               <button type="button" className="primary-button write-danger" onClick={() => void remove()}>
-                Delete permanently
+                {(store.place ?? BROWSER_PLACE).removeLabel}
               </button>
             </>
           }
         >
           <p>
-            “{deleting.title}” will be removed from this browser. This cannot be undone; export it first if you might need it.
+            “{deleting.title}” will be removed {(store.place ?? BROWSER_PLACE).removal}
           </p>
         </Dialog>
       )}

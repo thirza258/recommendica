@@ -15,6 +15,8 @@ interface WorkspaceHeaderProps {
   switchBusy?: boolean;
   saveState: SaveState;
   persistent: boolean;
+  /** Completes "Saved …"; "in this browser" unless the store says otherwise. */
+  savedWhere?: string;
   menubar?: ReactNode;
   actions: ReactNode;
 }
@@ -28,10 +30,15 @@ export default function WorkspaceHeader({
   switchBusy = false,
   saveState,
   persistent,
+  savedWhere,
   menubar,
   actions,
 }: WorkspaceHeaderProps) {
-  const status = persistent ? SAVE_LABEL[saveState] : "Not saved — browser storage is unavailable";
+  const status = !persistent
+    ? "Not saved — browser storage is unavailable"
+    : saveState === "saved" && savedWhere
+      ? `Saved ${savedWhere}`
+      : SAVE_LABEL[saveState];
   return (
     <header className="write-header">
       <a className="write-header-logo" href={WRITE_HOME_HREF} aria-label="All papers" title="All papers">
