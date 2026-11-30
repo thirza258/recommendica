@@ -9,3 +9,12 @@ venv/
 
 .env.development
 .env.production
+# Recommendica Desktop
+desktop/.venv/
+desktop/**/__pycache__/
+desktop/.pytest_cache/
+desktop/*.egg-info/
+desktop/build/
+desktop/dist/
+# a packaged build copies frontend/dist-desktop here
+desktop/recommendica_desktop/web/

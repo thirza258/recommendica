@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recommendica-desktop"
+dynamic = ["version"]
+description = "Local-first academic writing and conversion: the Recommendica Write editor with papers on disk, Word and Markdown export, and local LaTeX compiling."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# QtWebEngine 6.8 added printRequestedByFrame, which PDF export relies on.
+dependencies = ["PyQt6>=6.8", "PyQt6-WebEngine>=6.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pyflakes>=3"]
+
+[project.gui-scripts]
+recommendica-desktop = "recommendica_desktop.app:main"
+
+[tool.setuptools.dynamic]
+# One version for the package, the app's About box and release tags (vX.Y.Z).
+version = { attr = "recommendica_desktop.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["recommendica_desktop*"]
+
+[tool.setuptools.package-data]
+# A packaged build copies frontend/dist-desktop here (see README).
+recommendica_desktop = ["web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

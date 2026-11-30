@@ -22,6 +22,9 @@ manifest and Dockerfile, and neither appears in the other's build context.
 │   ├── package.json
 │   ├── nginx.conf          serves the build, proxies /api/ to the backend
 │   └── Dockerfile
+├── desktop/              Recommendica Desktop: PyQt6 shell around the Write
+│                         editor (papers on disk, Word/Markdown export, local
+│                         LaTeX compiling); see desktop/README.md
 ├── docker-compose.yml    backend + postgres + frontend
 ├── deploy.sh             build, start and health-check the stack
 ├── Makefile              run-backend / run-frontend / dev / deploy

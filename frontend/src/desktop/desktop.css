@@ -1,0 +1,24 @@
+/* Recommendica Desktop: only what the Write editor's own styles do not cover. */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--canvas);
+}
+
+.desktop-status {
+  display: grid;
+  place-content: center;
+  gap: var(--space-2);
+  min-height: 80dvh;
+  padding: var(--space-6);
+  color: var(--ink-subtle);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.desktop-status h1 {
+  color: var(--ink);
+  font-size: var(--text-lg);
+}
