@@ -120,6 +120,8 @@ through Word.
 
 Imported projects are treated as untrusted (PRD §40):
 
+- In a folder opened from disk, symbolic links that point outside the folder
+  are ignored, so their targets never get into the paper or its exports.
 - Compiling runs on a temporary copy of the project, never the project itself.
 - Shell escape is off: `-no-shell-escape`, or `--disable-write18` on MiKTeX,
   plus `shell_escape=f`.

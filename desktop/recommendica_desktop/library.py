@@ -186,7 +186,13 @@ def find_main_file(folder: Path) -> Path | None:
 
 
 def _project_files(folder: Path, *, text_only: bool = False):
+    """The project's own files. A folder opened from disk is untrusted, and a
+    symbolic link in it may point anywhere on this computer (``refs.bib`` to
+    a key file, say), so links that leave the folder are skipped: their
+    content would otherwise land in the paper and in its exports."""
+    root = folder.resolve()
     count = 0
+    # os.walk does not descend into linked folders (followlinks=False).
     for directory, folders, files in os.walk(folder):
         folders[:] = sorted(name for name in folders if not name.startswith(".") and name not in SKIPPED_FOLDERS)
         for name in sorted(files):
@@ -195,6 +201,12 @@ def _project_files(folder: Path, *, text_only: bool = False):
             path = Path(directory) / name
             extension = path.suffix.lower().lstrip(".")
             if extension in TEXT_EXTENSIONS or (not text_only and (extension in IMAGE_EXTENSIONS or extension in FIGURE_TYPES)):
+                try:
+                    if not path.resolve().is_relative_to(root):
+                        log.warning("Skipping %s: it links outside the project folder", path)
+                        continue
+                except OSError:
+                    continue
                 count += 1
                 if count > MAX_PROJECT_FILES:
                     return

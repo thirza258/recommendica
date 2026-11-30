@@ -132,6 +132,31 @@ def test_a_folder_is_edited_in_place(library, tmp_path):
     assert (folder / "main.tex").is_file() and library.get(PAPER_ID) is None
 
 
+def test_links_that_leave_the_project_are_not_read(library, tmp_path):
+    """An untrusted folder can link refs.bib to a key file elsewhere."""
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private" / "credentials.txt").write_text("SECRET")
+    (tmp_path / "private" / "other.tex").write_text(MAIN.replace("Hello.", "Outside."))
+    folder = tmp_path / "cloned"
+    (folder / "figures").mkdir(parents=True)
+    (folder / "main.tex").write_text(MAIN)
+    (folder / "refs.bib").write_text("@misc{a}")
+    (folder / "notes.txt").symlink_to(tmp_path / "private" / "credentials.txt")
+    (folder / "same.bib").symlink_to(folder / "refs.bib")  # stays inside: fine
+    (folder / "linked").symlink_to(tmp_path / "private", target_is_directory=True)
+    library.open_project_folder(folder, PAPER_ID)
+    doc = library.get(PAPER_ID)
+    assert sorted(entry["name"] for entry in doc["files"]) == ["refs.bib", "same.bib"]
+    assert "SECRET" not in json.dumps(doc)
+
+    # A main file that is a link out of the folder is not a paper here.
+    other = tmp_path / "only-link"
+    other.mkdir()
+    (other / "main.tex").symlink_to(tmp_path / "private" / "other.tex")
+    with pytest.raises(LibraryError, match="documentclass"):
+        library.open_project_folder(other, "11111111-2222-3333-4444-555555555555")
+
+
 def test_a_main_file_in_a_subfolder_is_found_once(library, tmp_path):
     folder = tmp_path / "thesis"
     (folder / "src").mkdir(parents=True)

@@ -16,7 +16,6 @@ from __future__ import annotations
 import glob
 import os
 import re
-import shutil
 import signal
 import subprocess
 import sys
@@ -351,8 +350,3 @@ def parse_log(text: str, main: str = "main.tex") -> list[Diagnostic]:
     order = {"error": 0, "warning": 1, "info": 2}
     diagnostics.sort(key=lambda item: order[item.severity])
     return diagnostics
-
-
-def copy_project(source: Path, build: Path) -> None:
-    """A private copy for compiling, so build files never land in the project."""
-    shutil.copytree(source, build, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "*.aux", "*.log", "*.out", "*.toc", "*.synctex.gz", "*.fdb_latexmk", "*.fls"))
