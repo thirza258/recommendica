@@ -151,6 +151,88 @@ class EvidenceCheckTests(SimpleTestCase):
         for raw in ("not JSON", '{"units":[]}', '[]', '{"units":null}'):
             self.assertIsNone(self.parse(raw))
 
+    def test_good_answer_with_summary_limitations_and_source_list_passes(self):
+        docs = [
+            {"document": "Local inverters can inject or consume reactive power to keep voltage within bounds."},
+            {"document": "Robust microgrid scheduling used a stochastic mixed-integer program."},
+        ]
+        answer = (
+            "## Summary\n"
+            "The excerpts describe local inverter control and robust microgrid dispatch.\n\n"
+            "## Findings\n"
+            "Local inverters can inject or consume reactive power to keep voltage within bounds [1].\n"
+            "Robust microgrid scheduling used a stochastic mixed-integer program [2].\n\n"
+            "## Limitations\n"
+            "None of the papers provide city-specific adoption data.\n\n"
+            "## Sources\n"
+            "[1] Local reactive-power control.\n"
+            "[2] Robust microgrid energy management."
+        )
+        units = answer_units(answer)
+        specs = {
+            1: {"verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+            2: {"verdict": "NOT_A_CLAIM", "reason": "General synthesis.", "evidence": []},
+            3: {"verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+            4: {"verdict": "YES", "reason": "", "evidence": [
+                {"source_id": 1, "quote": docs[0]["document"]}]},
+            5: {"verdict": "YES", "reason": "", "evidence": [
+                {"source_id": 2, "quote": docs[1]["document"]}]},
+            6: {"verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+            7: {"verdict": "NOT_A_CLAIM", "reason": "General limitation.", "evidence": []},
+            8: {"verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+            # Source-list lines are skipped even when the reviewer mislabels them.
+            9: {"verdict": "NO", "reason": "Not in an excerpt.", "evidence": []},
+            10: {"verdict": "NO", "reason": "Not in an excerpt.", "evidence": []},
+        }
+        raw = json.dumps({
+            "units": [{"id": unit["id"], **specs[unit["id"]]} for unit in units],
+            "addresses_question": True, "gaps": [], "unresolved_contradictions": [],
+        })
+        report = self.parse(raw, answer, docs)
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["total_claims"], 2)
+        self.assertEqual([c["supported"] for c in report["claims"]], [True, True])
+
+    def test_extra_evidence_for_a_cited_claim_does_not_invalidate_it(self):
+        second = {"document": "A second excerpt repeats the same adult trial result."}
+        raw = json.dumps({
+            "units": [{
+                "id": 1, "verdict": "YES", "reason": "", "evidence": [
+                    {"source_id": 1, "quote": SOURCE},
+                    {"source_id": 2, "quote": second["document"]},
+                ],
+            }],
+            "addresses_question": True, "gaps": [], "unresolved_contradictions": [],
+        })
+        self.assertTrue(self.parse(raw, ANSWER, DOCS + [second])["passed"])
+
+    def test_uncited_synthesis_may_pass_in_a_meta_section_with_real_evidence(self):
+        answer = "## Summary\nThe trial improved outcomes in adults.\n\n" + ANSWER
+        raw = json.dumps({
+            "units": [
+                {"id": 1, "verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+                {"id": 2, "verdict": "YES", "reason": "", "evidence": [
+                    {"source_id": 1, "quote": SOURCE}]},
+                {"id": 3, "verdict": "YES", "reason": "", "evidence": [
+                    {"source_id": 1, "quote": SOURCE}]},
+            ],
+            "addresses_question": True, "gaps": [], "unresolved_contradictions": [],
+        })
+        self.assertTrue(self.parse(raw, answer)["passed"])
+
+    def test_numeric_meta_text_still_needs_source_support(self):
+        answer = "## Limitations\nOnly 2 papers cover cities.\n\n" + ANSWER
+        raw = json.dumps({
+            "units": [
+                {"id": 1, "verdict": "NOT_A_CLAIM", "reason": "Neutral heading.", "evidence": []},
+                {"id": 2, "verdict": "NOT_A_CLAIM", "reason": "General limitation.", "evidence": []},
+                {"id": 3, "verdict": "YES", "reason": "", "evidence": [
+                    {"source_id": 1, "quote": SOURCE}]},
+            ],
+            "addresses_question": True, "gaps": [], "unresolved_contradictions": [],
+        })
+        self.assertFalse(self.parse(raw, answer)["passed"])
+
 
 class ReviewLoopTests(SimpleTestCase):
     def run_review(self, replies, answer=ANSWER, **kwargs):
