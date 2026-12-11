@@ -1,9 +1,11 @@
 """Bounded, evidence-based review and repair for Deep analysis answers.
 
-Every nonblank answer line is reviewed; no claim sample or truncated answer
+Every substantive answer line is reviewed; no claim sample or truncated answer
 can receive a passing verdict. Evidence quotes and citation IDs are checked in
-Python. Semantic support still depends on the reviewer and the supplied paper
-excerpts, so a pass is a source-support check, not a guarantee of factual truth.
+Python. Structural text (headings and source lists) and reviewer-confirmed
+synthesis or limitations add no new specific finding and do not need a quote.
+Semantic support still depends on the reviewer and the supplied paper excerpts,
+so a pass is a source-support check, not a guarantee of factual truth.
 """
 
 from __future__ import annotations
@@ -31,10 +33,13 @@ MISSING_INFORMATION_NOTE = "The provided excerpts do not fully answer the questi
 SECTION_LABELS = frozenset({
     "summary", "findings", "evidence", "limitations", "conclusion", "sources",
 })
+#: Sections whose prose is synthesis or commentary, not a new study result.
+META_SECTIONS = frozenset({"summary", "limitations", "conclusion"})
 LAYOUT_INSTRUCTION = f"""
 Optional section headings must be neutral labels: Summary, Findings, Evidence,
-Limitations, Conclusion or Sources. Any other text, including a heading that
-asserts a finding or a caveat about study results, needs citations and evidence.
+Limitations, Conclusion or Sources. Text that states a specific finding,
+number or study result needs citations and evidence. General synthesis or
+limitation text that introduces no new specific finding needs no citation.
 For a general statement of missing information, use exactly:
 "{MISSING_INFORMATION_NOTE}"
 """
@@ -71,11 +76,13 @@ YES: every factual claim in the unit is supported at the stated scope.
 PARTIALLY: some support, but a detail or scope is wrong or unsupported.
 NO: contradicted by or absent from the supplied evidence.
 UNKNOWN: cannot be established from the excerpts.
-NOT_A_CLAIM: only a neutral section label or the standard missing-information
-sentence below; never use this to skip an assertion. Explain why in reason.
+NOT_A_CLAIM: a neutral section label, a source-list line, or general synthesis,
+transition or limitation text that states no specific finding, number or study
+result; never use this to skip an assertion. Explain why in reason.
 
 For YES, give a short VERBATIM evidence quote from EACH cited source, with its
-source_id. Quotes must establish the claim, including any numbers and units.
+source_id. A synthesis unit with no inline citation may be YES when the quotes
+support it. Quotes must establish the claim, including any numbers and units.
 For a unit with multiple claims, supply all evidence needed to support them.
 Keep other verdicts' evidence empty if no supporting passage exists.
 List unresolved contradictions only when the draft fails to acknowledge a
@@ -113,19 +120,29 @@ def _normalized(text):
     return " ".join(text.split())
 
 
-def _non_claim_kind(text):
-    """Exempt only fixed labels and a generic caveat, never arbitrary prose.
+def _section_label(text):
+    """Return the neutral section name when *text* is exactly a section label."""
+    plain = re.sub(r"^#{1,6}\s+", "", text).strip("*_# :\t")
+    return plain.casefold() if plain.casefold() in SECTION_LABELS else None
 
-    The model's NOT_A_CLAIM verdict alone cannot waive the evidence requirement.
-    In particular, a factual assertion inside a Markdown heading still needs
-    a citation and supporting passage.
-    """
+
+def _non_claim_kind(text):
+    """Identify fixed labels and the generic missing-information caveat."""
     plain = re.sub(r"^#{1,6}\s+", "", text).strip("*_# :\t")
     if plain.casefold() in SECTION_LABELS:
         return "label"
     if plain == MISSING_INFORMATION_NOTE:
         return "gap"
     return None
+
+
+def _is_reference(text, section):
+    """Source-list entries are citation metadata, not claims needing support."""
+    if section == "sources":
+        return True
+    if section == "evidence":
+        return bool(re.match(r"^\[\d+(?:\s*,\s*\d+)*\]\s+\S", text.strip()))
+    return False
 
 
 def _numbers(text):
@@ -164,8 +181,12 @@ def parse_review(raw, units, sources):
 
     source_text = {source["source_id"]: source["text"] for source in sources}
     claims, issues, stated_gaps = [], [], []
+    section = None
     for entry in entries:
         text = expected[entry["id"]]
+        label = _section_label(text)
+        if label:
+            section = label
         cited = {int(value.strip()) for match in CITATION.findall(text) for value in match.split(",")}
         reason = entry.get("reason").strip() if isinstance(entry.get("reason"), str) else ""
         verdict = entry.get("verdict")
@@ -185,18 +206,27 @@ def parse_review(raw, units, sources):
 
         if re.search(r"https?://|www\.", text, re.I):
             issues.append(f"Unit {entry['id']}: Use numbered citations; the app supplies source links.")
+        # A source list is citation metadata; it must not block the answer.
+        if not label and _is_reference(text, section):
+            continue
         if verdict == "NOT_A_CLAIM":
             kind = _non_claim_kind(text)
             if kind and reason and not cited and not _numbers(text):
                 if kind == "gap":
                     stated_gaps.append(MISSING_INFORMATION_NOTE)
                 continue
+            if section in META_SECTIONS and reason and not cited and not _numbers(text):
+                continue
             verdict, reason = "UNKNOWN", (
                 "This text needs a supporting citation and source passage, "
                 "or it must be removed."
             )
         valid_evidence = {item["source_id"] for item in evidence}
-        if verdict == "YES" and (not cited or cited != valid_evidence):
+        if verdict == "YES" and not cited and section not in META_SECTIONS:
+            verdict, reason = "UNKNOWN", "Every factual claim needs an inline citation and source passage."
+        if verdict == "YES" and not valid_evidence:
+            verdict, reason = "UNKNOWN", "Every factual claim needs a supporting source passage."
+        if verdict == "YES" and not cited.issubset(valid_evidence):
             verdict, reason = "UNKNOWN", "Every citation needs a matching passage from that source."
         if verdict == "YES" and not _numbers(text).issubset(_numbers(" ".join(item["quote"] for item in evidence))):
             verdict, reason = "UNKNOWN", "A number or percentage is missing from the cited evidence."
