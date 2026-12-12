@@ -663,3 +663,77 @@ Other pieces of the setup:
 After a domain or content change, resubmit the sitemaps in Google Search Console
 and re-scrape the URL with the Facebook and X card debuggers to clear their
 cached preview.
+
+## Research platform (workspace)
+
+The repository now also contains the full research workspace: persistent projects, multi-provider
+discovery, a private library with passage-level evidence, AI research runs, systematic reviews,
+knowledge graph and gap radar, datasets/statistics/experiments, manuscript production, publication
+and peer review, and a server-backed Research Academy.
+
+Open it at:
+
+```
+http://localhost:5173/#workspace
+```
+
+The simple search remains at `#search`, the existing Write editor at `#write`, and the courses at
+`#courses`.
+
+### What is implemented
+
+- Token authentication, profiles, preferences, organisations, invitations, audit and data export.
+- Projects with owner/editor/reviewer/viewer permissions, questions, tasks, milestones, notes and
+  an activity timeline.
+- Discovery across arXiv, OpenAlex, Crossref, Semantic Scholar, PubMed, CORE and DOAJ, with
+  normalisation, deduplication, provenance and configurable ranking.
+- Private PDF/text ingestion with hash deduplication, page/passage offsets, lexical search,
+  annotations, collections and DOI/BibTeX/RIS/CSL/CSV imports.
+- Research runs (planner + nine evidence-extracting agents), SSE progress with cursor resume,
+  cancellation, persistent conversations and evidence claims.
+- Knowledge graph, saved graph views, citation paths, foundational-paper signals, trends and
+  research-gap reports labelled as hypotheses.
+- Systematic review protocol versions, documented searches, blind screening with append-only
+  decisions, conflicts/adjudication, extraction, quality appraisal, synthesis and PRISMA 2020.
+- Dataset versions, profiling, Statistics Lab with assumption checks, experiments and run
+  comparison.
+- Manuscript autosave/checkpoints/conflict protection, validation, evidence claims, citations,
+  peer review and PDF/DOCX/LaTeX/Markdown/HTML/BibTeX/ZIP exports.
+- Venue recommendations, readiness checklists, submission status history and publication portfolio.
+- Academy catalogue synced from the existing curriculum, server-side progress and certificates.
+- Desktop sync API (`/api/v1/sync/push/`, `/pull/`, `/devices/`) with visible conflicts.
+
+See `docs/IMPLEMENTATION_STATUS.md` for the honest list of remaining gaps (desktop UI wiring,
+notebook execution, MLflow, OAuth/ORCID, institutional administration, OCR, observability).
+
+### Local backend database
+
+If `backend/db.sqlite3` is owned by another user (for example a deployment), point development at a
+writable database:
+
+```sh
+cd backend
+SQLITE_PATH=db.local.sqlite3 python manage.py migrate
+SQLITE_PATH=db.local.sqlite3 python manage.py sync_academy
+SQLITE_PATH=db.local.sqlite3 python manage.py runserver
+```
+
+### Tests
+
+```sh
+cd backend
+SQLITE_PATH=db.test.sqlite3 python manage.py test research_platform   # 94 platform tests
+SQLITE_PATH=db.test.sqlite3 python manage.py test airecommender       # legacy regression suite
+cd ../frontend && npx tsc -b && npm run build
+```
+
+### Documentation
+
+- `docs/PRD.md` — full-platform product requirements.
+- `docs/ADVANCED_PRD.md` — advanced expansion, modules 5–10.
+- `docs/ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, `docs/API_SPECIFICATION.md`.
+- `docs/SECURITY.md`, `docs/MIGRATION_PLAN.md`, `docs/TESTING_STRATEGY.md`.
+- `docs/IMPLEMENTATION_STATUS.md`, `docs/IMPLEMENTATION_ROADMAP.md`, `docs/implementation-progress.md`.
+- `docs/modules/` — knowledge graph, literature review, data lab, experiment lab, writing studio,
+  publication intelligence, research academy.
+- `docs/decisions/` — architecture decision records.

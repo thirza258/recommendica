@@ -25,6 +25,8 @@ import { readSearchStream } from "./searchStream";
 const WriteApp = lazy(() => import("./write/WriteApp"));
 // The curriculum is large; load it only when someone opens the courses.
 const Courses = lazy(() => import("./components/Courses"));
+// The full research workspace is a separate application surface.
+const Workspace = lazy(() => import("./platform/Workspace"));
 
 let backendHealthCheckSent = false;
 let donationConfigRequested = false;
@@ -36,6 +38,7 @@ const DOC_TITLE: Record<View, string> = {
   courses: "Research courses — Recommendica",
   write: "Write a paper — Recommendica",
   legal: "Privacy Policy & Terms of Service — Recommendica",
+  workspace: "Research workspace — Recommendica",
 };
 
 function getRouteLocation(): string {
@@ -414,6 +417,20 @@ function App() {
             setHash("#home");
           }}
         />
+      </Suspense>
+    );
+  }
+
+  if (view === "workspace") {
+    return (
+      <Suspense
+        fallback={
+          <div className="write-loading" role="status">
+            Opening the research workspace…
+          </div>
+        }
+      >
+        <Workspace />
       </Suspense>
     );
   }

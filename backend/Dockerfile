@@ -32,7 +32,7 @@ EXPOSE 8000
 #
 # `exec` keeps gunicorn as the signalled process so SIGTERM means a graceful
 # drain rather than a hard kill.
-CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn recommendica.wsgi:application \
+CMD ["sh", "-c", "python manage.py migrate --noinput && python manage.py sync_academy && python manage.py collectstatic --noinput && exec gunicorn recommendica.wsgi:application \
     --bind 0.0.0.0:8000 \
     --worker-class gthread \
     --workers ${GUNICORN_WORKERS:-2} \

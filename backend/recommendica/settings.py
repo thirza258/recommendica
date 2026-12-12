@@ -349,8 +349,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework.authtoken",
     "drf_spectacular",
     "airecommender",
+    "research_platform",
     "corsheaders",
 ]
 
@@ -359,6 +361,17 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS':'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 10,
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    # The platform uses ``?format=pdf|csv|svg`` for exports.  DRF otherwise
+    # treats ``format`` as a renderer override and returns 404 for unknown
+    # renderers, which would collide with those export parameters.
+    'URL_FORMAT_OVERRIDE': None,
+    # Token auth serves the SPA and desktop clients; session auth keeps the
+    # admin and same-origin browser requests working.  Permissions stay
+    # per-view because the legacy anonymous search endpoints must keep working.
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
     # Applied per view via throttle_scope, not globally: the search endpoints
     # are already bounded by MAX_CONCURRENT_QUERIES, while the donation
     # checkout and the paper assistant are unauthenticated.
@@ -366,6 +379,10 @@ REST_FRAMEWORK = {
         'donation': os.getenv("DONATION_THROTTLE_RATE", "20/hour"),
         'assistant': os.getenv("ASSISTANT_THROTTLE_RATE", "20/min"),
         'asset-upload': os.getenv("ASSET_UPLOAD_THROTTLE_RATE", "120/hour"),
+        'auth': os.getenv("AUTH_THROTTLE_RATE", "30/hour"),
+        'platform-upload': os.getenv("PLATFORM_UPLOAD_THROTTLE_RATE", "120/hour"),
+        'platform-research': os.getenv("PLATFORM_RESEARCH_THROTTLE_RATE", "60/hour"),
+        'provider-search': os.getenv("PROVIDER_SEARCH_THROTTLE_RATE", "120/hour"),
     },
     # Required for throttling to mean anything behind a proxy.  Left unset,
     # DRF keys the rate limit on the whole X-Forwarded-For header — and nginx
@@ -394,6 +411,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # Correlation id for HTTP, jobs and research runs (see docs/SECURITY.md).
+    "research_platform.middleware.RequestIDMiddleware",
 ]
 
 ROOT_URLCONF = "recommendica.urls"
@@ -433,10 +452,15 @@ if not DEVELOPMENT_MODE:
         )
 
 if DEVELOPMENT_MODE:
+    # SQLITE_PATH allows a writable local database without touching a
+    # deployment-owned db.sqlite3.
+    _sqlite_path = os.getenv("SQLITE_PATH", "")
+    if _sqlite_path and not os.path.isabs(_sqlite_path):
+        _sqlite_path = os.path.join(BASE_DIR, _sqlite_path)
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+            "NAME": _sqlite_path or os.path.join(BASE_DIR, "db.sqlite3"),
         }
     }
 else:
@@ -541,5 +565,132 @@ LOGGING = {
             "level": "DEBUG" if DEBUG else "INFO",
             "propagate": False,
         },
+        "research_platform": {
+            "handlers": ["console"],
+            "level": "DEBUG" if DEBUG else "INFO",
+            "propagate": False,
+        },
     },
 }
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Research platform
+# ═══════════════════════════════════════════════════════════════════════════
+# Private uploads (documents, datasets, figures) are never served by the
+# static/media layer directly.  Downloads go through authenticated views so a
+# guessed URL cannot expose another researcher's file.
+PLATFORM_MEDIA_ROOT = os.getenv("PLATFORM_MEDIA_ROOT", str(BASE_DIR / "private_media"))
+MEDIA_ROOT = PLATFORM_MEDIA_ROOT
+# Deliberately unreachable: nginx does not map this path to MEDIA_ROOT.
+MEDIA_URL = "/private-media-not-served/"
+PLATFORM_MAX_DOCUMENT_BYTES = int(os.getenv("PLATFORM_MAX_DOCUMENT_BYTES", str(50 * 1024 * 1024)))
+PLATFORM_MAX_DATASET_BYTES = int(os.getenv("PLATFORM_MAX_DATASET_BYTES", str(200 * 1024 * 1024)))
+# Per-user private-document storage quota (documents only; datasets are
+# bounded per file above). 0 disables the check.
+PLATFORM_STORAGE_QUOTA_BYTES = int(
+    os.getenv("PLATFORM_STORAGE_QUOTA_BYTES", str(5 * 1024 * 1024 * 1024))
+)
+PLATFORM_ALLOWED_DOCUMENT_EXTENSIONS = {
+    ext.strip().lower()
+    for ext in os.getenv(
+        "PLATFORM_ALLOWED_DOCUMENT_EXTENSIONS", "pdf,txt,md,tex,bib,ris,json,csv"
+    ).split(",")
+    if ext.strip()
+}
+PLATFORM_ALLOWED_DATASET_EXTENSIONS = {
+    ext.strip().lower()
+    for ext in os.getenv("PLATFORM_ALLOWED_DATASET_EXTENSIONS", "csv,json,parquet,xlsx").split(",")
+    if ext.strip()
+}
+PLATFORM_MAX_PREVIEW_ROWS = int(os.getenv("PLATFORM_MAX_PREVIEW_ROWS", "200"))
+PLATFORM_STAT_MAX_ROWS = int(os.getenv("PLATFORM_STAT_MAX_ROWS", "200000"))
+
+# Account lifecycle
+PLATFORM_REQUIRE_EMAIL_VERIFICATION = _env_bool("PLATFORM_REQUIRE_EMAIL_VERIFICATION", False)
+PLATFORM_FRONTEND_URL = os.getenv("PLATFORM_FRONTEND_URL", "http://localhost:5173")
+PLATFORM_EMAIL_FROM = os.getenv("PLATFORM_EMAIL_FROM", "Recommendica <no-reply@recommendica.local>")
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
+)
+EMAIL_HOST = os.getenv("EMAIL_HOST", "")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = _env_bool("EMAIL_USE_TLS", True)
+DEFAULT_FROM_EMAIL = PLATFORM_EMAIL_FROM
+
+# Background jobs.  Eager execution keeps local development and tests simple;
+# production runs through Celery when a broker is configured, and otherwise
+# falls back to a bounded in-process worker thread.
+PLATFORM_EAGER_JOBS = _env_bool("PLATFORM_EAGER_JOBS", DEVELOPMENT_MODE)
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "")
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "")
+PLATFORM_JOB_TIMEOUT_SECONDS = int(os.getenv("PLATFORM_JOB_TIMEOUT_SECONDS", "900"))
+
+# Document ingestion and embeddings
+PLATFORM_PASSAGE_CHARS = int(os.getenv("PLATFORM_PASSAGE_CHARS", "1400"))
+PLATFORM_PASSAGE_OVERLAP = int(os.getenv("PLATFORM_PASSAGE_OVERLAP", "180"))
+PLATFORM_EMBEDDING_PROVIDER = os.getenv("PLATFORM_EMBEDDING_PROVIDER", "none")
+PLATFORM_EMBEDDING_MODEL = os.getenv("PLATFORM_EMBEDDING_MODEL", "embeddinggemma")
+PLATFORM_EMBEDDING_DIMENSIONS = int(os.getenv("PLATFORM_EMBEDDING_DIMENSIONS", "0"))
+PLATFORM_EMBEDDING_INDEX_VERSION = os.getenv("PLATFORM_EMBEDDING_INDEX_VERSION", "v1")
+OLLAMA_EMBEDDING_URL = os.getenv(
+    "OLLAMA_EMBEDDING_URL", "http://localhost:11434/api/embeddings"
+)
+
+# Academic providers.  Credentials are read from the environment only; they
+# are never stored in user-editable JSON.
+RESEARCH_PROVIDER_TIMEOUT = float(os.getenv("RESEARCH_PROVIDER_TIMEOUT", "20"))
+RESEARCH_PROVIDER_USER_AGENT = os.getenv(
+    "RESEARCH_PROVIDER_USER_AGENT",
+    "Recommendica/1.0 (research platform; +https://recommendica.nevatal.id)",
+)
+OPENALEX_MAILTO = os.getenv("OPENALEX_MAILTO", "")
+CROSSREF_MAILTO = os.getenv("CROSSREF_MAILTO", "")
+SEMANTIC_SCHOLAR_API_KEY = os.getenv("SEMANTIC_SCHOLAR_API_KEY", "")
+CORE_API_KEY = os.getenv("CORE_API_KEY", "")
+DOAJ_API_KEY = os.getenv("DOAJ_API_KEY", "")
+PUBMED_API_KEY = os.getenv("PUBMED_API_KEY", "")
+SEMANTIC_SCHOLAR_API_URL = os.getenv(
+    "SEMANTIC_SCHOLAR_API_URL", "https://api.semanticscholar.org/graph/v1"
+)
+OPENALEX_API_URL = os.getenv("OPENALEX_API_URL", "https://api.openalex.org")
+CROSSREF_API_URL = os.getenv("CROSSREF_API_URL", "https://api.crossref.org")
+PUBMED_API_URL = os.getenv("PUBMED_API_URL", "https://eutils.ncbi.nlm.nih.gov/entrez/eutils")
+CORE_API_URL = os.getenv("CORE_API_URL", "https://api.core.ac.uk/v3")
+DOAJ_API_URL = os.getenv("DOAJ_API_URL", "https://doaj.org/api/search")
+
+# Research agent orchestration
+PLATFORM_RESEARCH_DEADLINE_SECONDS = int(os.getenv("PLATFORM_RESEARCH_DEADLINE_SECONDS", "120"))
+# How long a single SSE request may stay open before asking the client to
+# reconnect with its cursor. It must exceed the research deadline.
+PLATFORM_RESEARCH_STREAM_WINDOW_SECONDS = int(
+    os.getenv("PLATFORM_RESEARCH_STREAM_WINDOW_SECONDS", "300")
+)
+PLATFORM_RESEARCH_MAX_PASSAGES = int(os.getenv("PLATFORM_RESEARCH_MAX_PASSAGES", "40"))
+PLATFORM_RESEARCH_MAX_AGENTS = int(os.getenv("PLATFORM_RESEARCH_MAX_AGENTS", "8"))
+PLATFORM_RESEARCH_LLM_ENABLED = _env_bool("PLATFORM_RESEARCH_LLM_ENABLED", False)
+
+# Notebook execution is off unless a deployment supplies an isolated runtime.
+PLATFORM_NOTEBOOK_EXECUTION_ENABLED = _env_bool("PLATFORM_NOTEBOOK_EXECUTION_ENABLED", False)
+
+# Search alert scheduler: how often the management command may run a saved
+# search, and how many new records an alert stores.
+PLATFORM_ALERT_SCHEDULES = {
+    "hourly": 3600,
+    "daily": 86400,
+    "weekly": 604800,
+}
+PLATFORM_ALERT_MAX_RESULTS = int(os.getenv("PLATFORM_ALERT_MAX_RESULTS", "50"))
+
+# Celery durability settings.  The broker URL is optional; when it is empty
+# the research platform uses eager execution or its bounded thread fallback.
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_ACKS_LATE = True
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_TIME_LIMIT = int(os.getenv("CELERY_TASK_TIME_LIMIT", "1800"))
+CELERY_TASK_SOFT_TIME_LIMIT = int(os.getenv("CELERY_TASK_SOFT_TIME_LIMIT", "1500"))

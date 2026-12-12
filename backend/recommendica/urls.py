@@ -1920,6 +1920,7 @@ urlpatterns = [
     path("sitemap-index.xml", sitemap_index_xml_view, name="sitemap-index-xml"),
     path("admin/", admin.site.urls),
     path("api/v1/", include("airecommender.urls"), name="api-v1"),
+    path("api/v1/", include("research_platform.urls"), name="research-platform-api"),
     path("schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
         "docs/",

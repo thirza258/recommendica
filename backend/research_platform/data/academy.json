@@ -1,0 +1,512 @@
+[
+  {
+    "id": "create-research",
+    "title": "Create your first research project",
+    "category": "Foundations",
+    "description": "Turn an interesting topic into a focused question, a useful literature review, and a realistic research proposal.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "research-question",
+        "title": "Turn a topic into a research question",
+        "minutes": 6,
+        "objective": "Write a question that identifies what you will study and what evidence could answer it.",
+        "practicePrompt": "What research examines the relationship between practice quizzes and learning outcomes in undergraduate courses?"
+      },
+      {
+        "id": "literature-review",
+        "title": "Find the conversation and the gap",
+        "minutes": 7,
+        "objective": "Build a literature map that connects prior findings to a question worth investigating.",
+        "practicePrompt": "How does feedback from practice quizzes affect learning in university courses?"
+      },
+      {
+        "id": "research-design",
+        "title": "Choose a design that fits the question",
+        "minutes": 7,
+        "objective": "Connect your question to a method and state what that method can and cannot establish.",
+        "practicePrompt": "Which research designs have been used to study the effect of practice quizzes on exam performance?"
+      },
+      {
+        "id": "project-proposal",
+        "title": "Write a proposal you can act on",
+        "minutes": 6,
+        "objective": "Bring your question, evidence, method, and schedule together in a short proposal.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "research-ethics",
+        "title": "Work out what your project may do",
+        "minutes": 7,
+        "objective": "Check a project against consent, privacy, and review expectations before any data is collected.",
+        "practicePrompt": "What are good practices for obtaining informed consent in online research studies?"
+      },
+      {
+        "id": "hypothesis-or-not",
+        "title": "Decide between a hypothesis and an open question",
+        "minutes": 6,
+        "objective": "Choose the framing that matches the evidence you can gather, and state it so the results can surprise you.",
+        "practicePrompt": "Does spaced practice improve long-term recall compared with massed practice?"
+      }
+    ]
+  },
+  {
+    "id": "research-step-by-step",
+    "title": "Do research, step by step",
+    "category": "Research workflow",
+    "description": "Move from a proposal to a documented study, a careful analysis, and a research paper someone else can follow.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "plan-and-pilot",
+        "title": "Step 1 — Write a protocol and run a pilot",
+        "minutes": 7,
+        "objective": "Turn the proposal into clear procedures and test them on a small scale.",
+        "practicePrompt": "How do pilot studies improve the design of research protocols?"
+      },
+      {
+        "id": "collect-and-organize",
+        "title": "Step 2 — Collect and organize the evidence",
+        "minutes": 7,
+        "objective": "Keep observations traceable from their original source through cleaning and analysis.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "analyze-and-interpret",
+        "title": "Step 3 — Analyze and question the result",
+        "minutes": 8,
+        "objective": "Separate what the evidence shows from the interpretation you place on it.",
+        "practicePrompt": "How does self-selection bias affect estimates from observational studies?"
+      },
+      {
+        "id": "write-and-share",
+        "title": "Step 4 — Write, revise, and share the study",
+        "minutes": 7,
+        "objective": "Write a report whose question, methods, evidence, and conclusions connect clearly.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "qualitative-evidence",
+        "title": "Work with interviews, texts, and observations",
+        "minutes": 7,
+        "objective": "Analyse non-numeric material so another researcher could follow how a claim traces back to the words.",
+        "practicePrompt": "How do researchers measure the reliability of qualitative coding, such as inter-rater agreement?"
+      },
+      {
+        "id": "reproducible-analysis",
+        "title": "Make the study rerunnable",
+        "minutes": 6,
+        "objective": "Package data, code, and environment so a peer could rerun the analysis and get the same tables.",
+        "practicePrompt": "How often can published computational analyses be reproduced from shared code and data?"
+      }
+    ]
+  },
+  {
+    "id": "website-tutorial",
+    "title": "Get started with Recommendica",
+    "category": "Website tutorial",
+    "description": "Walk through your first search, understand the answers, inspect the source papers, and refine your next question.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "first-search",
+        "title": "Ask your first research question",
+        "minutes": 4,
+        "objective": "Open the research console and submit a focused question.",
+        "practicePrompt": "What research compares practice testing with rereading for long-term retention in university students?"
+      },
+      {
+        "id": "understand-answers",
+        "title": "Understand drafts and source checks",
+        "minutes": 5,
+        "objective": "Read the status of an answer before deciding how to use it.",
+        "practicePrompt": "How accurately do retrieval-augmented language models attribute claims to their sources?"
+      },
+      {
+        "id": "inspect-sources",
+        "title": "Open the papers behind an answer",
+        "minutes": 5,
+        "objective": "Trace an answer back to a source and check the context of a claim.",
+        "practicePrompt": "Which benchmarks are used to evaluate dense retrieval methods, and how do their splits differ?"
+      },
+      {
+        "id": "refine-search",
+        "title": "Refine a search and keep useful notes",
+        "minutes": 4,
+        "objective": "Use the first results to improve your next question and build a reading list.",
+        "practicePrompt": "What evidence compares spaced practice with massed practice for retaining vocabulary?"
+      },
+      {
+        "id": "write-your-paper",
+        "title": "Draft a paper in the Write editor",
+        "minutes": 6,
+        "objective": "Start a paper from a template, move between the visual and LaTeX editors, and use the AI assistant safely.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "export-and-share",
+        "title": "Export, print, and hand your paper over",
+        "minutes": 5,
+        "objective": "Choose the export that fits the destination and check it before sending anything out.",
+        "practicePrompt": ""
+      }
+    ]
+  },
+  {
+    "id": "read-research",
+    "title": "Read research with confidence",
+    "category": "Critical reading",
+    "description": "Find a paper's main idea, examine its methods and results, and take notes that preserve the meaning of the evidence.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "map-the-paper",
+        "title": "First, map the paper",
+        "minutes": 5,
+        "objective": "Identify the question and contribution before reading every detail.",
+        "practicePrompt": "What are recent advances in dense passage retrieval for open-domain question answering?"
+      },
+      {
+        "id": "evaluate-methods",
+        "title": "Ask whether the methods support the claim",
+        "minutes": 7,
+        "objective": "Evaluate the connection between the study design and the conclusion.",
+        "practicePrompt": "How do differences in evaluation datasets affect comparisons between information retrieval methods?"
+      },
+      {
+        "id": "interpret-results",
+        "title": "Read figures, numbers, and uncertainty",
+        "minutes": 7,
+        "objective": "Describe a result accurately without losing its scale or uncertainty.",
+        "practicePrompt": "How does presenting results as relative or absolute changes affect how readers interpret them?"
+      },
+      {
+        "id": "notes-and-citations",
+        "title": "Take useful notes and cite responsibly",
+        "minutes": 6,
+        "objective": "Create notes that separate a source's finding, its limits, and your own interpretation.",
+        "practicePrompt": "How common are citation and quotation errors in published research papers?"
+      },
+      {
+        "id": "question-the-numbers",
+        "title": "Question the numbers like a reader",
+        "minutes": 7,
+        "objective": "Interpret effect sizes, uncertainty, and significance claims without needing a statistics course.",
+        "practicePrompt": "How common is selective reporting of outcomes in clinical trials?"
+      },
+      {
+        "id": "venue-and-version",
+        "title": "Judge the venue and the version",
+        "minutes": 6,
+        "objective": "Tell preprints, peer-reviewed versions, and corrected or retracted work apart before relying on a paper.",
+        "practicePrompt": "How often do findings change between preprints and their published versions?"
+      }
+    ]
+  },
+  {
+    "id": "systematic-review",
+    "title": "Review the literature systematically",
+    "category": "Evidence synthesis",
+    "description": "Plan, search, screen, appraise, and synthesize a body of research with methods another team could repeat.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "choose-review-type",
+        "title": "Choose the right kind of review",
+        "minutes": 6,
+        "objective": "Match your question to a narrative, scoping, systematic, or rapid review, and know when a meta-analysis fits.",
+        "practicePrompt": "What are the differences between scoping reviews and systematic reviews in health research?"
+      },
+      {
+        "id": "review-protocol",
+        "title": "Write and register a protocol",
+        "minutes": 7,
+        "objective": "Fix the question, eligibility criteria, and methods in advance so results cannot quietly steer the review.",
+        "practicePrompt": "How common are discrepancies between registered protocols and published systematic reviews?"
+      },
+      {
+        "id": "search-strategy",
+        "title": "Build a search others can rerun",
+        "minutes": 8,
+        "objective": "Combine concepts, synonyms, and database syntax into a documented search that finds the studies you already know about.",
+        "practicePrompt": "How many databases should be searched in a systematic review to find most relevant studies?"
+      },
+      {
+        "id": "screening",
+        "title": "Screen studies consistently",
+        "minutes": 7,
+        "objective": "Run two-stage, independent screening and record every decision for the PRISMA flow diagram.",
+        "practicePrompt": "Does single-reviewer screening miss eligible studies compared with dual independent screening in systematic reviews?"
+      },
+      {
+        "id": "extract-and-appraise",
+        "title": "Extract data and appraise risk of bias",
+        "minutes": 8,
+        "objective": "Collect the same information from every study and judge how much each result can be trusted.",
+        "practicePrompt": "How does risk of bias in included trials affect the results of meta-analyses?"
+      },
+      {
+        "id": "synthesize-and-report",
+        "title": "Synthesize and report the evidence",
+        "minutes": 8,
+        "objective": "Combine findings with a meta-analysis or a structured narrative synthesis, rate certainty, and report with PRISMA 2020.",
+        "practicePrompt": "How do reviewers assess heterogeneity in meta-analyses, and what is the role of random-effects models?"
+      }
+    ]
+  },
+  {
+    "id": "statistics-essentials",
+    "title": "Make sense of statistics",
+    "category": "Data & statistics",
+    "description": "Describe data, quantify uncertainty, and read p-values, effect sizes, and regressions without the classic misinterpretations.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "describe-data",
+        "title": "Describe your data before testing it",
+        "minutes": 7,
+        "objective": "Summarize variables with the right measures of center and spread, and plot them before any test.",
+        "practicePrompt": "How does visualizing data reveal patterns that summary statistics hide?"
+      },
+      {
+        "id": "samples-and-uncertainty",
+        "title": "From a sample to a population",
+        "minutes": 8,
+        "objective": "Explain sampling variability, the standard error, and what a confidence interval does and does not say.",
+        "practicePrompt": "How do researchers misinterpret confidence intervals, and how should they be reported?"
+      },
+      {
+        "id": "p-values",
+        "title": "Read and report p-values correctly",
+        "minutes": 7,
+        "objective": "State what a p-value measures, what it does not, and how to report a test result usefully.",
+        "practicePrompt": "What does the American Statistical Association statement on p-values recommend?"
+      },
+      {
+        "id": "effect-size-and-power",
+        "title": "Plan with effect sizes and power",
+        "minutes": 7,
+        "objective": "Express results as effect sizes and choose a sample size that can detect the effect you care about.",
+        "practicePrompt": "How does low statistical power affect the reliability of published research findings?"
+      },
+      {
+        "id": "correlation-and-regression",
+        "title": "Correlation, regression, and confounding",
+        "minutes": 8,
+        "objective": "Interpret correlations and regression coefficients as associations, and recognize when a causal reading needs more.",
+        "practicePrompt": "What methods do observational studies use to address confounding when estimating causal effects?"
+      },
+      {
+        "id": "analysis-pitfalls",
+        "title": "Avoid the classic analysis traps",
+        "minutes": 7,
+        "objective": "Recognize multiple comparisons, flexible analysis, and paradoxes that make chance look like a finding.",
+        "practicePrompt": "Does preregistration reduce false-positive findings in published research?"
+      }
+    ]
+  },
+  {
+    "id": "write-paper",
+    "title": "Write a research paper",
+    "category": "Academic writing",
+    "description": "Turn finished research into a clear paper: one message, a focused introduction, checkable methods and results, an honest discussion, and an abstract that stands alone.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "one-message",
+        "title": "Build the paper around one message",
+        "minutes": 6,
+        "objective": "State your central contribution in two sentences and outline every section around it.",
+        "practicePrompt": "What makes scientific papers clear and highly cited, according to research on scientific writing?"
+      },
+      {
+        "id": "write-introduction",
+        "title": "Write an introduction that sets up the gap",
+        "minutes": 7,
+        "objective": "Move from the established field to a specific gap and end with what your paper contributes.",
+        "practicePrompt": "How do research article introductions establish a research gap, and what are the common rhetorical moves?"
+      },
+      {
+        "id": "methods-and-results",
+        "title": "Report methods and results others can check",
+        "minutes": 8,
+        "objective": "Describe what you did in replicable detail and present results with their size and uncertainty.",
+        "practicePrompt": "Does adherence to reporting guidelines like CONSORT improve the completeness of published trials?"
+      },
+      {
+        "id": "discussion-and-limitations",
+        "title": "Discuss what the results mean, and what they do not",
+        "minutes": 7,
+        "objective": "Interpret the main finding against prior work, state limitations with their consequences, and keep claims proportionate.",
+        "practicePrompt": "How often do research papers overstate their findings, and how does spin appear in abstracts and conclusions?"
+      },
+      {
+        "id": "title-and-abstract",
+        "title": "Write the title and abstract last",
+        "minutes": 6,
+        "objective": "Write a specific title and a self-contained abstract that reports the question, method, key numbers, and conclusion.",
+        "practicePrompt": "What characteristics of titles and abstracts are associated with research papers being read and cited?"
+      },
+      {
+        "id": "edit-for-readers",
+        "title": "Edit paragraphs and sentences for readers",
+        "minutes": 7,
+        "objective": "Make paragraphs flow and sentences clear, keep terms consistent, and use feedback well.",
+        "practicePrompt": ""
+      }
+    ]
+  },
+  {
+    "id": "latex-essentials",
+    "title": "Write papers in LaTeX",
+    "category": "Writing tools",
+    "description": "Learn the LaTeX you need for a paper: structure, equations, figures and tables, BibTeX citations, importing existing work into Write, and fixing common errors.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "latex-anatomy",
+        "title": "Read the anatomy of a LaTeX paper",
+        "minutes": 6,
+        "objective": "Identify the preamble and body of a LaTeX file, structure it with sections and labels, and escape special characters.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "latex-math",
+        "title": "Typeset equations that read well",
+        "minutes": 7,
+        "objective": "Write inline and numbered equations, align multi-line derivations, and reference equations by label.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "latex-figures-tables",
+        "title": "Add figures and tables that float",
+        "minutes": 7,
+        "objective": "Insert figures and tables with captions and labels, let LaTeX place them, and format tables cleanly.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "latex-citations",
+        "title": "Cite sources with BibTeX",
+        "minutes": 7,
+        "objective": "Store references in a .bib file, cite them by key, choose a bibliography style, and check entries for errors.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "latex-import",
+        "title": "Bring existing work into Write",
+        "minutes": 6,
+        "objective": "Import Word, Markdown, and LaTeX projects into Write, and check the result before relying on it.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "latex-troubleshooting",
+        "title": "Fix the LaTeX errors you will meet",
+        "minutes": 7,
+        "objective": "Read error messages from the first one down and fix the most common causes quickly.",
+        "practicePrompt": ""
+      }
+    ]
+  },
+  {
+    "id": "publish-research",
+    "title": "Publish and share your research",
+    "category": "Publishing",
+    "description": "Choose a trustworthy venue, prepare a complete submission, agree authorship, work through peer review, and share your work openly.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "choose-a-venue",
+        "title": "Choose where to submit",
+        "minutes": 7,
+        "objective": "Shortlist journals or conferences that fit your paper, reach your readers, and are run with integrity.",
+        "practicePrompt": "How can researchers identify predatory journals, and how common are they?"
+      },
+      {
+        "id": "prepare-submission",
+        "title": "Prepare a complete submission",
+        "minutes": 7,
+        "objective": "Assemble the manuscript, cover letter, declarations, and supporting files a venue requires.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "authorship-and-credit",
+        "title": "Agree authorship and credit early",
+        "minutes": 6,
+        "objective": "Decide who qualifies as an author, how contributions are described, and how everyone is identified.",
+        "practicePrompt": "How common are honorary and ghost authorship in scientific publications?"
+      },
+      {
+        "id": "peer-review-process",
+        "title": "Understand peer review and decisions",
+        "minutes": 6,
+        "objective": "Know what happens after submission, what reviewers look for, and how to read an editor's decision.",
+        "practicePrompt": "Does double-anonymous peer review reduce bias compared with single-anonymous review?"
+      },
+      {
+        "id": "respond-to-reviewers",
+        "title": "Respond to reviewers",
+        "minutes": 7,
+        "objective": "Write a point-by-point response that answers every comment and makes each change easy to verify.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "open-access-and-sharing",
+        "title": "Share your work openly and widely",
+        "minutes": 7,
+        "objective": "Choose an open access route and license, share data and code, and present the work beyond the paper.",
+        "practicePrompt": "Do open access articles receive more citations than subscription articles?"
+      }
+    ]
+  },
+  {
+    "id": "ai-in-research",
+    "title": "Use AI responsibly in research",
+    "category": "Research integrity",
+    "description": "Get real help from AI tools without fabricated citations, leaked data, hidden use, or irreproducible methods.",
+    "published": true,
+    "lessons": [
+      {
+        "id": "match-tool-to-task",
+        "title": "Match AI tools to research tasks",
+        "minutes": 6,
+        "objective": "Tell tasks where AI assistance is low risk from tasks where its errors are costly or hard to detect.",
+        "practicePrompt": "How accurate are references generated by large language models in academic writing?"
+      },
+      {
+        "id": "verify-ai-output",
+        "title": "Verify every claim and citation",
+        "minutes": 7,
+        "objective": "Check that cited sources exist, say what is claimed, and that numbers and quotes are faithful.",
+        "practicePrompt": "How often do AI chatbots fabricate citations when answering scientific questions?"
+      },
+      {
+        "id": "protect-confidential-data",
+        "title": "Keep confidential material out of AI tools",
+        "minutes": 6,
+        "objective": "Decide what you may share with an AI service, given privacy, consent, and confidentiality obligations.",
+        "practicePrompt": ""
+      },
+      {
+        "id": "disclose-ai-use",
+        "title": "Disclose AI use and keep authorship human",
+        "minutes": 6,
+        "objective": "Describe AI assistance as venue policies require and take full responsibility for the content.",
+        "practicePrompt": "What do academic publishers' policies say about disclosing the use of generative AI in manuscripts?"
+      },
+      {
+        "id": "ai-in-methods",
+        "title": "Use AI as part of a method, reproducibly",
+        "minutes": 7,
+        "objective": "Plan, document, and validate AI use when it screens, codes, or classifies research data.",
+        "practicePrompt": "How well do large language models agree with human reviewers when screening studies for systematic reviews?"
+      },
+      {
+        "id": "bias-and-originality",
+        "title": "Guard against bias and lost originality",
+        "minutes": 6,
+        "objective": "Recognize how AI tools can skew what you find and write, and keep your own judgment at the center.",
+        "practicePrompt": "How reliable are AI-generated text detectors, and are they biased against non-native English writers?"
+      }
+    ]
+  }
+]

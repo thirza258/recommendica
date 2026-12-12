@@ -38,6 +38,9 @@ function TopBar({ status, onHome, onSearch, isLearning, isWriting, onDonate }: T
       </button>
 
       <div className="topbar-actions">
+        <a href="#workspace" className="ghost-button topbar-courses-link">
+          Research workspace
+        </a>
         <a
           href="#write"
           className="ghost-button topbar-courses-link"

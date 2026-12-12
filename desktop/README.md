@@ -248,3 +248,35 @@ keeps the PRD's split: a native shell around the existing React editor.
 | 48 | Error recovery | Done | Exports are written atomically, conversions never modify the source, and editor switches are snapshotted. |
 | 49 | Testing strategy | Partial | Unit, round-trip and end-to-end smoke tests. No golden-file corpus yet. |
 | 54 | Definition of done | Partial | `scripts/smoke.py` runs steps 1–3, 5–7, 10, 11 and 13; the PDF comes from the editor's print. Step 4 edits only a paragraph there; the frontend's round-trip tests cover equations, figures and tables. Step 12 (compiling) needs TeX. Steps 8–9 need Microsoft Word, so the `.docx` is checked by re-import, not opened in Word. |
+
+## Research platform synchronization
+
+The desktop client can authenticate against the web platform and synchronize
+research records without moving local files:
+
+```sh
+# store a token in ~/Recommendica/.platform/token (mode 0600)
+python -m recommendica_desktop.platform_sync login \
+  --server https://recommendica.nevatal.id \
+  --email you@example.com --password '…'
+
+python -m recommendica_desktop.platform_sync projects
+python -m recommendica_desktop.platform_sync pull --project <uuid>
+```
+
+`recommendica_desktop/platform_sync.py` implements:
+
+- token login/logout and the `/auth/me/` identity check;
+- project listing;
+- idempotent push of notes/annotations/manuscript checkpoints/reading progress
+  through `/sync/push/` (client change ids are required);
+- pull through `/sync/pull/` into `~/Recommendica/.platform/sync-cache.json`;
+- conflicts are retained in the cache and surfaced — a pull never deletes a
+  local file, and an operation is never applied over a newer server version.
+
+Environment variables: `RECOMMENDICA_PLATFORM_URL`,
+`RECOMMENDICA_PLATFORM_TOKEN`, `RECOMMENDICA_STATE_DIR`,
+`RECOMMENDICA_DEVICE_ID`.
+
+The PyQt windows are not yet wired to this client; existing local document
+storage, Word/Markdown export and local LaTeX compilation are unchanged.

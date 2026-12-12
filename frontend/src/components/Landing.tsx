@@ -262,6 +262,7 @@ function Landing({ onStart, onDonate, totalPapers: initialTotalPapers }: Landing
         </nav>
 
         <div className="landing-bar-actions">
+          <a href="#workspace" className="ghost-button landing-courses-link">Workspace</a>
           <a href="#write" className="ghost-button landing-courses-link">Write</a>
           <a href="#courses" className="ghost-button landing-courses-link">Courses</a>
           {onDonate && (

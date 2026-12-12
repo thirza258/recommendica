@@ -18,3 +18,6 @@ desktop/build/
 desktop/dist/
 # a packaged build copies frontend/dist-desktop here
 desktop/recommendica_desktop/web/
+backend/private_media/
+backend/db.local.sqlite3
+backend/db.test.sqlite3

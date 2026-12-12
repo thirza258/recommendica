@@ -28,6 +28,38 @@ services:
       MINIO_BUCKET_NAME: "${MINIO_BUCKET_NAME:-recommendica-assets}"
       ASSET_MAX_UPLOAD_BYTES: "${ASSET_MAX_UPLOAD_BYTES:-15000000}"
       ASSET_UPLOAD_THROTTLE_RATE: "${ASSET_UPLOAD_THROTTLE_RATE:-120/hour}"
+      # ── Research platform ──────────────────────────────────────────────
+      # Private uploads are storage-backed and served only by authenticated
+      # views; this path is never exposed by nginx.
+      PLATFORM_MEDIA_ROOT: "/app/private_media"
+      PLATFORM_MAX_DOCUMENT_BYTES: "${PLATFORM_MAX_DOCUMENT_BYTES:-52428800}"
+      PLATFORM_MAX_DATASET_BYTES: "${PLATFORM_MAX_DATASET_BYTES:-209715200}"
+      PLATFORM_STORAGE_QUOTA_BYTES: "${PLATFORM_STORAGE_QUOTA_BYTES:-5368709120}"
+      PLATFORM_EAGER_JOBS: "${PLATFORM_EAGER_JOBS:-False}"
+      # Empty means the in-process worker thread is used. Set to
+      # redis://redis:6379/0 and start the `workers` profile for Celery.
+      CELERY_BROKER_URL: "${CELERY_BROKER_URL:-}"
+      CELERY_RESULT_BACKEND: "${CELERY_RESULT_BACKEND:-}"
+      PLATFORM_EMBEDDING_PROVIDER: "${PLATFORM_EMBEDDING_PROVIDER:-none}"
+      PLATFORM_EMBEDDING_MODEL: "${PLATFORM_EMBEDDING_MODEL:-embeddinggemma}"
+      OLLAMA_EMBEDDING_URL: "${OLLAMA_EMBEDDING_URL:-http://host.docker.internal:11434/api/embeddings}"
+      PLATFORM_RESEARCH_LLM_ENABLED: "${PLATFORM_RESEARCH_LLM_ENABLED:-False}"
+      PLATFORM_REQUIRE_EMAIL_VERIFICATION: "${PLATFORM_REQUIRE_EMAIL_VERIFICATION:-False}"
+      PLATFORM_FRONTEND_URL: "${PLATFORM_FRONTEND_URL:-https://recommendica.nevatal.id}"
+      EMAIL_BACKEND: "${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}"
+      EMAIL_HOST: "${EMAIL_HOST:-}"
+      EMAIL_PORT: "${EMAIL_PORT:-587}"
+      EMAIL_HOST_USER: "${EMAIL_HOST_USER:-}"
+      EMAIL_HOST_PASSWORD: "${EMAIL_HOST_PASSWORD:-}"
+      EMAIL_USE_TLS: "${EMAIL_USE_TLS:-True}"
+      PLATFORM_EMAIL_FROM: "${PLATFORM_EMAIL_FROM:-Recommendica <no-reply@recommendica.local>}"
+      OPENALEX_MAILTO: "${OPENALEX_MAILTO:-}"
+      CROSSREF_MAILTO: "${CROSSREF_MAILTO:-}"
+      SEMANTIC_SCHOLAR_API_KEY: "${SEMANTIC_SCHOLAR_API_KEY:-}"
+      CORE_API_KEY: "${CORE_API_KEY:-}"
+      DOAJ_API_KEY: "${DOAJ_API_KEY:-}"
+      PUBMED_API_KEY: "${PUBMED_API_KEY:-}"
+      PLATFORM_NOTEBOOK_EXECUTION_ENABLED: "${PLATFORM_NOTEBOOK_EXECUTION_ENABLED:-False}"
       OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
       OPENROUTER_BASE_URL: "${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}"
       OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
@@ -136,6 +168,9 @@ services:
     volumes:
       - ./backend:/app
       - backend_static:/app/staticfiles
+      # Uploaded documents, datasets and export packages persist across
+      # container rebuilds and are never part of the public frontend.
+      - private_media:/app/private_media
     extra_hosts:
       - "host.docker.internal:host-gateway"
     # Liveness only — deliberately does not depend on Chroma/Ollama/OpenRouter,
@@ -173,12 +208,60 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    restart: unless-stopped 
+    restart: unless-stopped
     depends_on:
       - backend
     ports:
       - "5156:80"
 
+  # Optional durable workers.  Start with:
+  #   docker compose --profile workers up -d
+  # after setting CELERY_BROKER_URL=redis://redis:6379/0 and
+  # CELERY_RESULT_BACKEND=redis://redis:6379/1 in the environment file.
+  # The default stack keeps working without them via the bounded thread path.
+  redis:
+    image: redis:7-alpine
+    profiles: ["workers"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  celery:
+    profiles: ["workers"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A recommendica worker --loglevel=info --concurrency=2
+    env_file:
+      - .env.production
+    environment:
+      DEVELOPMENT_MODE: "${DEVELOPMENT_MODE:-False}"
+      DB_NAME: "${DB_NAME:-ragdb}"
+      DB_USER: "${DB_USER:-raguser}"
+      DB_PASSWORD: "${DB_PASSWORD:-ragpassword}"
+      DB_HOST: "${DB_HOST:-db}"
+      DB_PORT: "${DB_PORT:-5432}"
+      CELERY_BROKER_URL: "${CELERY_BROKER_URL:-redis://redis:6379/0}"
+      CELERY_RESULT_BACKEND: "${CELERY_RESULT_BACKEND:-redis://redis:6379/1}"
+      PLATFORM_MEDIA_ROOT: "/app/private_media"
+      PLATFORM_EMBEDDING_PROVIDER: "${PLATFORM_EMBEDDING_PROVIDER:-none}"
+      OLLAMA_EMBEDDING_URL: "${OLLAMA_EMBEDDING_URL:-http://host.docker.internal:11434/api/embeddings}"
+    volumes:
+      - ./backend:/app
+      - private_media:/app/private_media
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   backend_static:
   postgres_data:
+  private_media:
