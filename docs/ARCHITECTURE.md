@@ -137,7 +137,25 @@ principle.
   sent.
 - Errors, empty states and loading states are explicit.
 
-## 10. Deployment
+## 10. External agent interface (MCP)
+
+`mcp/server.mjs` is a dependency-free MCP stdio server. It calls the same HTTP API
+with the caller's token and exposes:
+
+- tools for projects, discovery, library, research runs/evidence, reviews and
+  PRISMA, datasets/statistics, manuscripts, gaps, graph and notifications;
+- documentation resources (`recommendica://docs/*`) so external agents can read
+  the specification and implementation status;
+- prompts for orientation, research and safe extension work.
+
+`agentjs/` is a dependency-free MCP client/CLI and optional function-calling
+agent loop. The repository `.mcp.json`, the Claude plugin in
+`plugins/recommendica/` and `.claude/skills/recommendica-platform/` make the
+same capability available to editor agents and skills. The MCP process has no
+database/filesystem access beyond committed docs; authorization remains in the
+HTTP API.
+
+## 11. Deployment
 
 Docker Compose keeps the existing backend/db/frontend services. The optional `workers` profile adds
 Redis and a Celery worker. `private_media` is a named volume. The legacy ChromaDB/MinIO

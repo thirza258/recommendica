@@ -4,6 +4,7 @@
 **Backend suites:** `research_platform` — 94 tests passing; `airecommender` legacy — 419 tests passing.
 **Frontend:** strict TypeScript check and production build passing.
 **Desktop sync client:** 3 unit tests passing (`python -m unittest tests.test_platform_sync`).
+**MCP/AgentJS:** 8 tests passing (`cd agentjs && npm test`).
 **Legacy:** `airecommender` — 419 tests passing; the pipeline code is untouched.
 
 ## 1. Status summary
@@ -66,3 +67,4 @@ cd ../frontend && npx tsc -b && npm run build
 8. Add OAuth (ORCID) and institutional workspace administration.
 9. Add Celery beat for alerts and a dead-letter queue view.
 10. Add OpenTelemetry/Prometheus instrumentation and verified backup/restore automation.
+- External interfaces: MCP server and AgentJS are implemented; see docs/MCP.md.

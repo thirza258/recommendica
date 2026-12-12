@@ -47,7 +47,23 @@ The legacy `airecommender` suite (419 tests) covers adaptive/fast/deep modes, SS
 review, arXiv fallback, Chroma recycling, health, donations and SEO. It must remain green after any
 platform change. The platform does not modify the pipeline modules.
 
-## 4. Frontend verification
+## 4. MCP and AgentJS verification
+
+```sh
+cd agentjs && npm test
+```
+
+Eight tests start a fake Recommendica API and exercise MCP initialize, tools,
+resources, prompts, missing-token errors, unknown-tool errors and the AgentJS
+CLI. A stdio smoke test can be run without a token:
+
+```sh
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+  | node mcp/server.mjs
+```
+
+## 5. Frontend verification
 
 - `tsc -b` must pass (strict mode, unused checks).
 - `npm run build` must produce the workspace chunk.
@@ -55,7 +71,7 @@ platform change. The platform does not modify the pipeline modules.
   research run SSE/evidence, review screening/PRISMA, dataset analysis, manuscript save/conflict/
   validate/export, venue recommendation, Academy progress, notifications, settings.
 
-## 5. Research engine evaluation (planned permanent dataset)
+## 6. Research engine evaluation (planned permanent dataset)
 
 Measure:
 
@@ -70,14 +86,14 @@ Measure:
 Include manually reviewed examples; LLM-as-judge is not the sole evaluator. Record the corpus,
 configuration and date for every evaluation run.
 
-## 6. Security tests
+## 7. Security tests
 
 The suite covers unauthorized access, cross-project access, file download authorization, upload
 validation, audit access and role escalation. Before production, add: malware-scan integration,
 prompt-injection corpus, rate-limit/abuse tests, storage authorization under S3, backup restore
 exercises and dependency vulnerability scanning.
 
-## 7. Test data
+## 8. Test data
 
 Factories create users, tokens, projects, papers and indexed text documents. The sample document
 contains abstract, methods, results, a finding sentence, a limitation and a reference, which

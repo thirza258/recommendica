@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "recommendica": {
+      "command": "node",
+      "args": ["mcp/server.mjs"],
+      "env": {
+        "RECOMMENDICA_API_URL": "${RECOMMENDICA_API_URL}",
+        "RECOMMENDICA_API_TOKEN": "${RECOMMENDICA_API_TOKEN}"
+      }
+    }
+  }
+}

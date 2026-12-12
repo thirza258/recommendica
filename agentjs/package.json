@@ -1,0 +1,21 @@
+{
+  "name": "recommendica-agentjs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free AgentJS client and agent runtime for Recommendica's MCP server.",
+  "bin": {
+    "recommendica-agent": "./agent.mjs"
+  },
+  "exports": {
+    ".": "./lib/mcp-client.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "tools": "node agent.mjs tools",
+    "health": "node agent.mjs health"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

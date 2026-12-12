@@ -737,3 +737,33 @@ cd ../frontend && npx tsc -b && npm run build
 - `docs/modules/` — knowledge graph, literature review, data lab, experiment lab, writing studio,
   publication intelligence, research academy.
 - `docs/decisions/` — architecture decision records.
+- `docs/MCP.md` and `docs/AGENTJS.md` — external agent/MCP integration.
+
+## MCP, AgentJS, plugin and skill
+
+Recommendica can be operated from outside through its Model Context Protocol
+server. External agents can inspect projects, search literature, import papers,
+run evidence workflows, inspect systematic reviews, run statistics, validate
+manuscripts and read the product specification as MCP resources.
+
+```sh
+# token from POST /api/v1/auth/login/ (or Settings → API access)
+export RECOMMENDICA_API_URL=http://127.0.0.1:8056/api/v1
+export RECOMMENDICA_API_TOKEN="…"
+
+node agentjs/agent.mjs health
+node agentjs/agent.mjs tools
+node agentjs/agent.mjs research --project <uuid> --query "How does hybrid retrieval compare?"
+```
+
+- MCP server: `mcp/server.mjs` (stdio JSON-RPC, no dependencies).
+- AgentJS client/CLI: `agentjs/` (`npm test` runs 8 tests).
+- Project registration: `.mcp.json` (Claude Code detects it at the repo root).
+- Plugin: `plugins/recommendica/` (MCP server, `recommendica-platform` skill,
+  `/recommendica-status` command, `recommendica-builder` agent).
+- Project skill: `.claude/skills/recommendica-platform/SKILL.md`.
+- Guides: `docs/MCP.md` and `docs/AGENTJS.md`.
+
+The MCP server calls only the HTTP API; the token inherits the researcher's
+project permissions. It never accesses the database directly and must not be
+exposed as a public service.

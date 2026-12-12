@@ -1,0 +1,18 @@
+{
+  "name": "recommendica",
+  "version": "0.1.0",
+  "description": "Operate and extend Recommendica from any MCP-capable agent. Provides tools for projects, discovery, the private library, evidence-first research runs, systematic reviews, data/experiments, manuscripts, publication, notifications and Academy progress, plus the project's PRD and architecture as resources.",
+  "author": {
+    "name": "thirza258"
+  },
+  "repository": "https://github.com/thirza258/recommendica",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "academic",
+    "mcp",
+    "systematic-review",
+    "rag",
+    "evidence"
+  ]
+}

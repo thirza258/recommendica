@@ -1,4 +1,4 @@
-.PHONY: run run-backend run-frontend dev deploy
+.PHONY: run run-backend run-frontend dev deploy mcp test-agentjs test-platform
 
 run: run-backend
 
@@ -13,3 +13,12 @@ dev:
 
 deploy:
 	@docker compose --env-file .env.production up --build -d
+
+mcp:
+	@node mcp/server.mjs
+
+test-agentjs:
+	@cd agentjs && npm test
+
+test-platform:
+	@cd backend && SQLITE_PATH=db.test.sqlite3 python manage.py test research_platform

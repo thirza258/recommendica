@@ -21,3 +21,5 @@ desktop/recommendica_desktop/web/
 backend/private_media/
 backend/db.local.sqlite3
 backend/db.test.sqlite3
+agentjs/node_modules/
+.claude/settings.local.json

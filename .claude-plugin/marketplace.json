@@ -1,0 +1,14 @@
+{
+  "name": "recommendica",
+  "owner": {
+    "name": "thirza258"
+  },
+  "plugins": [
+    {
+      "name": "recommendica",
+      "source": "./plugins/recommendica",
+      "description": "Operate and extend the Recommendica research platform through its MCP server: projects, discovery, library, evidence, reviews, labs, writing, publication and Academy.",
+      "version": "0.1.0"
+    }
+  ]
+}
