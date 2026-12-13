@@ -1,0 +1,124 @@
+{
+  "landing": {
+    "hero": {
+      "heading": "Sinkronkan literatur ilmiah dengan pengutipan yang diverifikasi.",
+      "lead": "Masukkan pertanyaan penelitian kompleks menggunakan bahasa alami. Recommendica memperluas query melalui taksonomi ilmiah, memfilter paper yang tidak relevans sebelum sintesis, dan memverifikasi setiap klaim yang dihasilkan terhadap literasi yang direview dan preprint arXiv.",
+      "free_badge": "100% Free & Open Access",
+      "free_badge2": "No Account or Card Required"
+    },
+    "nav": {
+      "live_preview": "Live Preview",
+      "free_access": "100% Free",
+      "disciplines": "Disciplines",
+      "methodology": "Architecture",
+      "editor_info": "LaTeX Editor",
+      "comparison": "Comparison",
+      "faq": "FAQ"
+    },
+    "learning": {
+      "title": "Learn with Recommendica · Academic Courses",
+      "subtitle": "Build your research skills, one lesson at a time."
+    },
+    "writing": {
+      "title": "Write with Recommendica · In-Browser LaTeX Studio",
+      "subtitle": "Turn the papers you find into a paper of your own."
+    },
+    "free_access": {
+      "title": "Open Access Promise · 100% Free",
+      "subtitle": "Secara gratis selamanya. Tidak ada langganan, tidak ada paywall, batasan harian, dan akun yang wajib. Ini adalah arti akses terbuka sebenarnya di Recommendica."
+    },
+    "free_features": {
+      "$0_cost": "$0 Cost",
+      "no_subscriptions": "No Subscriptions or Paid Tiers",
+      "no_subscriptions_desc": "Tidak ada paket \"Pro\", tidak ada permintaan kartu kredit, dan tidak ada ujian 14 hari yang kadaluwarsa. Setiap fitur pencarian, sintesis, dan penulisan sepenuhnya gratis untuk semua orang.",
+      "zero_registration": "Zero Registration or Sign-Up",
+      "zero_registration_desc": "Tidak ada pengumpulan email, tidak ada password yang harus dibuat, dan tidak ada antrian menunggu. Anda bisa mulai mencari literatur, mengikuti kursus, atau mengedit paper seketika setelah halaman dimuat.",
+      "no_quotas": "No Usage Quotas or Rate Limits",
+      "no_quotas_desc": "Jalankan seberapa banyak query akademis yang Anda butuhkan. Tidak ada batas pencarian harian, metering token, atau mode deep-analysis terbatas yang menghentikan inquiry Anda.",
+      "full_stack": "Full Stack",
+      "full_stack_desc": "Tiga alat akademis terpenuhi: sintesis AI multi-paper yang grounded dengan citation yang verifikable, semua kursus interaktif dengan quiz self-check, dan studio paper LaTeL lengkap dengan export PDF camera-ready.",
+      "private": "Private",
+      "private_desc": "Zero Ads & Local Privacy: Tidak ada iklan banner, tidak ada result yang disponsor, dan tidak ada jual query penelitian Anda. Draft manuscript dan progress kursus tetap disimpan dengan aman di browser Anda.",
+      "students": "Built for Students & Researchers",
+      "students_desc": "Dibangun under nevatal.id untuk merusak paywall dalam discovery akademis. Donasi sukarela hanya ada untuk membantu offset biaya server hosting, tidak pernah untuk membatasi fitur."
+    },
+    "evidence_demo": {
+      "title": "Bagaimana Recommendica menjawab inquiry penelitian",
+      "subtitle": "Inspektakan bagaimana literature kandidat yang diretrieve dievaluasi, bagaimana klaim dipetakan kembali ke teks sumber, dan bagaimana faithfulness diukur."
+    },
+    "faithfulness": "Faithfulness Score",
+    "pipeline_steps": {
+      "step1": "Multi-Vector Query Expansion",
+      "step1_desc": "Pertanyaan Anda diperluas menggunakan HyDE (Hypothetical Document Embeddings) dan step-back prompting. Ini menjembatani variasi nomenklatur dan menangkap literature yang differently phrased di database interdisciplinary.",
+      "step2": "Autonomous Relevance Filtration",
+      "step2_desc": "An autonomous relevance agent mencoret paper kandidat terhadap inquiry. Kandidat off-topic dipuning. Jika evidence yang mencukup tidak selamat, sistem otomatis memperbaiki parameter search daripada menebak.",
+      "step3": "Clustered Concurrent Synthesis",
+      "step3_desc": "Literature yang selamat dikelompokkan ke dalam kluster semantik yang koheren dan disintesis secara konkuren. Temuan mengalir token-dengan-token dengan delay buffering nol, langsung dipasangkan dengan citation bibliografis yang lengkap.",
+      "step4": "Claim-Level Verification & Scoring",
+      "step4_desc": "Setiap assertion yang dihasilkan diurai menjadi claim atomik dan cross-examined terhadap source text offsets. Empirical faithfulness score kuantifikasikan Kepatuhan terhadap literature yang direferensikan."
+    },
+    "courses_info": {
+      "title": "Interactive research courses",
+      "subtitle": "Beyond automated search, Recommendica provides {count} free, self-paced courses to build research instincts—from question formulation and evidence synthesis to writing, publishing, and responsible use of AI."
+    },
+    "editor_info": {
+      "title": "In-browser LaTeX compiler & paper editor",
+      "subtitle": "Turn synthesized evidence into publication-ready manuscripts with an instant client-side LaTeX compiler, live KaTeX math typesetting, and native BibTeX citation management."
+    },
+    "comparison": {
+      "title": "Why grounded literature synthesis matters",
+      "subtitle": "How Recommendica compares to traditional academic search engines and generic conversational AI chatbots across discovery, methodology, and publishing."
+    },
+    "comparison_table": {
+      "citation_integrity": "Citation Integrity",
+      "recommendica": "Recommendica",
+      "generic_llms": "Generic LLMs (ChatGPT/Claude)",
+      "keyword_search": "Keyword Search (Google Scholar)"
+    }
+  },
+  "faq": {
+    "q1": "How free is Recommendica, and is there any catch or hidden fee?",
+    "a1": "Recommendica is 100% free with no catch, no paid tiers, and no trial periods. There are no credit card forms, no daily query quotas, and no token metering. You do not even need to create an account or provide an email address. The entire research platform—including literature discovery, arXiv federation, {count} full interactive courses, and the in-browser LaTeX manuscript editor—is freely available at $0 to everyone.",
+    "q2": "Why is there a Donate button if the platform is completely free?",
+    "a2": "Recommendica is an open educational initiative built under nevatal.id. The voluntary donation button exists solely for researchers, universities, or supporters who want to help subsidize server hosting, vector store compute, and API federation infrastructure. Donating is strictly optional and never unlocks exclusive features, because 100% of the platform's capabilities are already unlocked for all users.",
+    "q3": "Do I need to sign up or provide an email to use the paper editor or research courses?",
+    "a3": "No account is ever required. You can immediately search literature, write papers in LaTeX or visual WYSIWYG mode, and complete interactive courses with quizzes. All your drafts, bibliography entries, and course progress are saved locally in your own browser via Web Storage, giving you instant access and complete privacy without any sign-in barrier.",
+    "q4": "How does Recommendica determine paper relevance?",
+    "a4": "Unlike keyword matching or pure dense retrieval which return top-k matches regardless of topic alignment, Recommendica deploys an autonomous relevance grading agent. Each candidate paper is evaluated against your specific inquiry. Papers failing strict relevance thresholds are discarded before synthesis. If insufficient evidence survives, the agent automatically refines query parameters rather than fabricating answers.",
+    "q5": "How is the faithfulness score computed?",
+    "a5": "During synthesis evaluation, every assertion generated by the model is decomposed into atomic claims. Each claim is systematically cross-checked against the exact source text of the cited papers. The faithfulness score represents the percentage of claims directly corroborated by retrieved literature (e.g. 96% Faithfulness = 96% of statements explicitly proven in cited documents).",
+    "q6": "What is the in-browser paper editor, and does it require TeX Live?",
+    "a6": "No TeX Live, Docker, or command-line installation is required. Recommendica includes a complete in-browser paper editor with a client-side compiler powered by KaTeX and a background Web Worker. You can write in LaTeX or visual WYSIWYG mode, manage BibTeX citations, format in IEEE or APA styles, and export directly to camera-ready PDF or clean LaTeX archives.",
+    "q7": "What do the research courses cover, and are they free?",
+    "a7": "Recommendica provides {count} free interactive courses covering research questions and proposals, the research workflow, critical paper reading, systematic literature reviews, statistics, academic writing, LaTeX, publishing and peer review, responsible use of AI, and a tutorial for Recommendica itself. Each course has short lessons with worked examples, exercises, further reading, and self-check quizzes. Progress is saved locally in your browser with zero accounts or fees required.",
+    "q8": "Does Recommendica search preprints and live arXiv literature?",
+    "a8": "Yes. Recommendica combines a curated indexed corpus of scientific and academic literature across computer science, biomedicine, physics, and climate science with real-time arXiv API federation fallback. This ensures newly published preprints and emergent research are accessible immediately.",
+    "q9": "How does Recommendica handle queries with no relevant literature?",
+    "a9": "When retrieved papers fail the relevance gate, Recommendica returns an explicit negative coverage notice rather than generating ungrounded or speculative answers. This prevents the confabulation and false confidence common in standard conversational chatbots.",
+    "q10": "Is Recommendica free for academic research and students?",
+    "a10": "Yes. Recommendica is completely free, open access, and requires no account registration, subscriptions, or paywalls. It is engineered to support open scientific discovery for students, teachers, independent researchers, and academic labs across the globe."
+  },
+  "donate": {
+    "title": "Support Recommendica",
+    "lede": "Recommendica is free and has no accounts or ads. Every search runs real embedding and language-model calls — a donation keeps them running. It buys no features and unlocks nothing.",
+    "amount_label": "Amount",
+    "range_text": "Between {min} and {max} {currency}.",
+    "own_amount": "Or enter your own",
+    "note_label": "Note (optional)",
+    "note_placeholder": "Anything you'd like us to know",
+    "continue_payment": "Continue to payment",
+    "opening_checkout": "Opening checkout…",
+    "thanks": {
+      "title": "Thank you",
+      "lede": "Your receipt is on its way by email. Every contribution goes straight into the retrieval and model costs behind each search.",
+      "back": "Back to Recommendica"
+    },
+    "footnote": "Payments are handled by Paddle, the merchant of record. Card details never reach this site."
+  },
+  "topbar": {
+    "home": "Recommendica Home"
+  },
+  "settings": {
+    "preferred_language": "Preferred language"
+  }
+}

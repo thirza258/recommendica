@@ -9,6 +9,7 @@ services:
     environment:
       DEBUG: "${DEBUG:-False}"
       DEVELOPMENT_MODE: "${DEVELOPMENT_MODE:-False}"
+      DATABASE_URL: "${DATABASE_URL:-}"
       SECRET_KEY: "${SECRET_KEY:-your-secret-key}"
       DB_NAME: "${DB_NAME:-ragdb}"
       DB_USER: "${DB_USER:-raguser}"
