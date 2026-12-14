@@ -6,8 +6,7 @@ import ChunksList from "./components/ChunkList";
 import DonateDialog from "./components/DonateDialog";
 import EmptyState from "./components/EmptyState";
 import Legal from "./components/Legal";
-import { viewFromHash } from "./views";
-import type { View } from "./views";
+import { VIEW_TITLES, viewFromHash } from "./views";
 import { AlertTriangleIcon } from "./components/Icons";
 import {
   ChunkResponse,
@@ -20,6 +19,8 @@ import {
 } from "./interface";
 import "./App.css";
 import { readSearchStream } from "./searchStream";
+import { LANGUAGE_TAGS, useTranslation } from "./i18n.ts";
+import { landingPath, stripLanguagePrefix } from "./languages.ts";
 
 // The paper editor carries TipTap, KaTeX and CodeMirror; load it only when used.
 const WriteApp = lazy(() => import("./write/WriteApp"));
@@ -32,19 +33,12 @@ let backendHealthCheckSent = false;
 let donationConfigRequested = false;
 let corpusStatsRequested = false;
 
-const DOC_TITLE: Record<View, string> = {
-  landing: "Recommendica — AI Research Paper Recommendations & Grounded Search",
-  app: "Search papers — Recommendica",
-  courses: "Research courses — Recommendica",
-  write: "Write a paper — Recommendica",
-  legal: "Privacy Policy & Terms of Service — Recommendica",
-  workspace: "Research workspace — Recommendica",
-};
 
 function getRouteLocation(): string {
   if (typeof window === "undefined") return "";
   const hash = window.location.hash;
-  const path = window.location.pathname;
+  // "/id/courses" routes as "/courses": the prefix only names the language.
+  const path = stripLanguagePrefix(window.location.pathname);
   const search = window.location.search;
   if (hash && hash !== "#" && hash !== "#home") return hash;
   if (path && path !== "/") return `${path}${search}`;
@@ -63,6 +57,8 @@ function getInitialPrompt(): string {
 }
 
 function App() {
+  // Home is the landing page in the reader's language: "/" or "/<code>/".
+  const { t, language, requested } = useTranslation();
   const [hash, setHash] = useState(() => getRouteLocation());
   const view = viewFromHash(hash);
   const [prompt, setPrompt] = useState(() => getInitialPrompt());
@@ -161,13 +157,24 @@ function App() {
     void loadDonationConfig();
   }, []);
 
+  // The landing page and the courses are translated, so they take the
+  // reader's language; the rest of the site is English. Courses and Write
+  // title themselves per course, lesson and document.
+  useEffect(() => {
+    document.documentElement.lang =
+      view === "landing" || view === "courses" ? LANGUAGE_TAGS[language] : "en";
+    if (view === "landing") document.title = t("meta.title");
+    else if (view !== "courses" && view !== "write") document.title = VIEW_TITLES[view];
+    // t changes identity every render; language is what changes its output.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, language]);
+
   // ── View transition ───────────────────────────────────────────────────────
   // Entering the app has to move focus to the prompt field: the CTA that
   // triggered the switch unmounts, and focus would otherwise fall back to
   // <body>, leaving a keyboard user to re-traverse the page to reach the one
   // control they just asked for.
   useEffect(() => {
-    if (view !== "courses" && view !== "write") document.title = DOC_TITLE[view];
     if (view !== "app" && abortRef.current) {
       abortRef.current.abort();
       abortRef.current = null;
@@ -179,7 +186,7 @@ function App() {
       window.scrollTo({ top: 0, behavior: "instant" });
       document.getElementById("research-prompt")?.focus();
     } else if (view === "landing") {
-      const path = (typeof window !== "undefined" ? window.location.pathname : "").replace(/^\/+|\/+$/g, "");
+      const path = stripLanguagePrefix(typeof window !== "undefined" ? window.location.pathname : "").replace(/^\/+|\/+$/g, "");
       const hashStr = (typeof window !== "undefined" ? window.location.hash : "").replace(/^#/, "");
       const targetId = hashStr || (path.startsWith("topics") ? "disciplines" : path);
       if (targetId && document.getElementById(targetId)) {
@@ -269,8 +276,8 @@ function App() {
   };
 
   const handleStartFromLanding = (initialPrompt?: string, autoSubmit?: boolean) => {
-    if (window.location.pathname !== "/" && window.location.pathname !== "") {
-      window.history.pushState(null, "", "/");
+    if (window.location.pathname !== landingPath(requested)) {
+      window.history.pushState(null, "", landingPath(requested));
     }
     if (initialPrompt && initialPrompt.trim()) {
       const q = initialPrompt.trim();
@@ -410,8 +417,8 @@ function App() {
         <WriteApp
           route={hash}
           onHome={() => {
-            if (window.location.pathname !== "/" && window.location.pathname !== "") {
-              window.history.pushState(null, "", "/");
+            if (window.location.pathname !== landingPath(requested)) {
+              window.history.pushState(null, "", landingPath(requested));
             }
             window.location.hash = "home";
             setHash("#home");
@@ -441,15 +448,15 @@ function App() {
         <Suspense
           fallback={
             <div className="view-loading" role="status">
-              Opening the courses…
+              {t("courses.loading")}
             </div>
           }
         >
           <Courses
             hash={hash}
             onHome={() => {
-              if (window.location.pathname !== "/" && window.location.pathname !== "") {
-                window.history.pushState(null, "", "/");
+              if (window.location.pathname !== landingPath(requested)) {
+                window.history.pushState(null, "", landingPath(requested));
               }
               window.location.hash = "home";
               setHash("#home");
@@ -486,8 +493,8 @@ function App() {
         status={status}
         onHome={() => {
           if (abortRef.current) cancelSearch();
-          if (window.location.pathname !== "/" && window.location.pathname !== "") {
-            window.history.pushState(null, "", "/");
+          if (window.location.pathname !== landingPath(requested)) {
+            window.history.pushState(null, "", landingPath(requested));
           }
           window.location.hash = "home";
           setHash("#home");

@@ -1,6 +1,7 @@
 import { BookMarkIcon, HeartIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 import { Status } from "../interface";
+import { useTranslation } from "../i18n.ts";
 
 const STATUS_LABEL: Record<Status, string> = {
   idle: "Ready",
@@ -25,13 +26,14 @@ interface TopBarProps {
  * two live regions would double up on screen readers.
  */
 function TopBar({ status, onHome, onSearch, isLearning, isWriting, onDonate }: TopBarProps) {
+  const { t } = useTranslation();
   return (
     <header className="topbar">
       <button
         type="button"
         className="wordmark wordmark-btn"
         onClick={onHome}
-        aria-label="Recommendica Home"
+        aria-label={t("topbar.home")}
       >
         <BookMarkIcon size={28} className="wordmark-mark" />
         <span className="wordmark-text">Recommendica</span>

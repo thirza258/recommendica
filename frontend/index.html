@@ -8,9 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- ── Primary SEO Meta Tags ──────────────────────────────────────────
-         Keep this title in sync with DOC_TITLE.landing in src/App.tsx: the
-         app rewrites document.title on mount, and a mismatch makes the tab
-         flicker between two names on every load. -->
+         The title and descriptions are meta.title, meta.description and
+         meta.social_description in public/locales/en.json; keep
+         them equal (tests/i18n.test.mjs checks). The app sets document.title
+         from meta.title on mount, and the build writes a translated copy of
+         this page for each language (scripts/localize-html.mjs). -->
     <title>Recommendica — AI Research Paper Recommendations &amp; Grounded Search</title>
     <meta
       name="description"
@@ -27,10 +29,21 @@
     <meta name="distribution" content="Global" />
     <meta name="revisit-after" content="7 days" />
 
-    <!-- ── Canonical & Language Alternates ─────────────────────────────── -->
+    <!-- ── Canonical & Language Alternates ─────────────────────────────────
+         The landing page exists at "/" (English) and "/<code>/" per language.
+         Each copy's canonical points at itself; all carry the same hreflang
+         set, which Google requires to be reciprocal. The build rewrites the
+         lines between the i18n markers from src/languages.ts. -->
     <link rel="canonical" href="https://recommendica.nevatal.id/" />
-    <link rel="alternate" href="https://recommendica.nevatal.id/" hreflang="x-default" />
-    <link rel="alternate" href="https://recommendica.nevatal.id/" hreflang="en" />
+    <!-- i18n:alternates -->
+    <link rel="alternate" hreflang="x-default" href="https://recommendica.nevatal.id/" />
+    <link rel="alternate" hreflang="en" href="https://recommendica.nevatal.id/" />
+    <link rel="alternate" hreflang="es" href="https://recommendica.nevatal.id/es/" />
+    <link rel="alternate" hreflang="id" href="https://recommendica.nevatal.id/id/" />
+    <link rel="alternate" hreflang="ja" href="https://recommendica.nevatal.id/ja/" />
+    <link rel="alternate" hreflang="ru" href="https://recommendica.nevatal.id/ru/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://recommendica.nevatal.id/zh/" />
+    <!-- /i18n:alternates -->
 
     <!-- ── Crawlers & Indexing Directives ──────────────────────────────── -->
     <meta
@@ -96,7 +109,14 @@
       property="og:image:alt"
       content="Recommendica: AI research paper recommendations, grounded in real papers."
     />
+    <!-- i18n:og-locale -->
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="id_ID" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <!-- /i18n:og-locale -->
 
     <!-- ── X / Twitter Card Tags ──────────────────────────────────────── -->
     <meta name="twitter:card" content="summary_large_image" />

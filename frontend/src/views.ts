@@ -6,6 +6,18 @@ import { isWriteRoute } from "./write/routes.ts";
  */
 export type View = "landing" | "app" | "courses" | "write" | "legal" | "workspace";
 
+/**
+ * Document titles of the English-only views. The landing page and the
+ * courses take theirs from the messages (meta.title, courses.*_doc_title).
+ * The build writes these into each view's entry page too (src/entryPages.ts).
+ */
+export const VIEW_TITLES: Record<Exclude<View, "landing" | "courses">, string> = {
+  app: "Search papers — Recommendica",
+  write: "Write a paper — Recommendica",
+  legal: "Privacy Policy & Terms of Service — Recommendica",
+  workspace: "Research workspace — Recommendica",
+};
+
 export function viewFromHash(hash: string): View {
   const clean = hash.trim();
   const pathOnly = clean.split("?")[0];

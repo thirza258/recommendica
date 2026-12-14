@@ -1,124 +1,228 @@
 {
+  "meta": {
+    "title": "Recommendica — AIによる論文推薦と根拠に基づく文献検索",
+    "description": "Recommendicaは、あなたの問いに本当に答える論文を見つけます。候補論文を関連性で評価し、査読済み文献に基づいて回答を生成し、すべての出典を忠実度スコアとともに示します。",
+    "social_description": "研究課題を入力すると、関連性が確認された論文だけから組み立てた回答が得られます。出典、著者、忠実度スコア付き。"
+  },
   "landing": {
     "hero": {
-      "heading": "検証済みソース帰属による文学の合成。",
-      "lead": "自然言語で複雑な研究質問を入力します。Recommendicaは科学的タクソノミーに沿ってクエリを拡張し、合成前に無関連の論文をフィルタリングし、生成されたすべての主張を査読済み文献とarXivのプレプリント against 照合します。",
-      "free_badge": "100% Free & Open Access",
-      "free_badge2": "No Account or Card Required"
+      "heading": "検証済みの出典表示で科学文献を統合。",
+      "lead": "複雑な研究課題を自然言語で入力してください。Recommendicaは科学分類体系に沿ってクエリを拡張し、統合前に無関係な論文を除外し、生成されたすべての主張を査読済み文献およびarXivのプレプリントと照合して検証します。",
+      "free_badge": "100% 無料・オープンアクセス",
+      "free_badge2": "アカウントもカードも不要"
     },
     "nav": {
-      "live_preview": "Live Preview",
-      "free_access": "100% Free",
-      "disciplines": "Disciplines",
-      "methodology": "Architecture",
-      "editor_info": "LaTeX Editor",
-      "comparison": "Comparison",
-      "faq": "FAQ"
+      "live_preview": "ライブプレビュー",
+      "free_access": "100% 無料",
+      "disciplines": "分野",
+      "methodology": "仕組み",
+      "courses": "コース",
+      "editor_info": "LaTeX エディタ",
+      "comparison": "比較",
+      "faq": "よくある質問"
     },
     "learning": {
-      "title": "Learn with Recommendica · Academic Courses",
-      "subtitle": "Build your research skills, one lesson at a time."
+      "title": "Recommendica で学ぶ · 研究コース",
+      "subtitle": "1 レッスンずつ、研究のスキルを身につけましょう。",
+      "body": "{count}無料、インタラクティブなクイズでセルフペースのコース: 実行可能な質問を開発し、文学を体系的にレビューし、統計の感覚を作り、研究を批判的に読んで、あなたの仕事を書き、公開し、共有します。",
+      "link": "カリキュラムを見る"
     },
     "writing": {
-      "title": "Write with Recommendica · In-Browser LaTeX Studio",
-      "subtitle": "Turn the papers you find into a paper of your own."
+      "title": "Recommendica で書く · ブラウザ上の LaTeX スタジオ",
+      "subtitle": "見つけた論文を、あなた自身の論文へ。",
+      "body": "完全で100%無料のリサーチペーパーエディタ:ビジュアルWYSIWYGまたはLaTeXソースに書いて、瞬時にKaTeXプレビュー、ビルトインBibTeX引用、会議テンプレート、およびゼロセットアップまたは手数料でPDFエクスポート。",
+      "link": "エディタの機能"
     },
     "free_access": {
-      "title": "Open Access Promise · 100% Free",
-      "subtitle": "Completely free forever. No subscriptions, no paywalls, no daily limits, and no account required. Here is exactly what open access means on Recommendica."
+      "title": "オープンアクセスの約束 · 100% 無料",
+      "heading": "Recommendica はどこまで無料？",
+      "subtitle": "完全無料。 サブスクリプションなし、ペイウォールなし、毎日の制限なし、アカウントは必要ありません。 Recommendicaのオープンアクセス手段はここにあります。"
     },
     "free_features": {
-      "$0_cost": "$0 Cost",
-      "no_subscriptions": "No Subscriptions or Paid Tiers",
-      "no_subscriptions_desc": "There is no \"Pro\" plan, no credit card prompt, and no 14-day trial that expires. Every search, synthesis, and writing feature is completely free for everyone.",
-      "zero_registration": "Zero Registration or Sign-Up",
-      "zero_registration_desc": "No email collection, no password to create, and no waiting list. You can start searching literature, taking courses, or editing papers the moment you land on the page.",
-      "no_quotas": "No Usage Quotas or Rate Limits",
-      "no_quotas_desc": "Run as many academic queries as you need. There are no daily search caps, token metering, or restricted deep-analysis modes holding back your inquiry.",
-      "full_stack": "Full Stack",
-      "full_stack_desc": "All three academic tools included: grounded multi-paper AI synthesis with verifiable citations, all interactive research courses with self-check quizzes, and the full LaTeX paper studio with camera-ready PDF export.",
-      "private": "Private",
-      "private_desc": "Zero Ads & Local Privacy: No banner advertisements, no sponsored results, and no selling your research queries. Manuscript drafts and course progress stay safely stored in your browser.",
-      "students": "Built for Students & Researchers",
-      "students_desc": "Developed under nevatal.id to tear down paywalls in academic discovery. Voluntary donations exist only to help offset server hosting, never to restrict features."
+      "$0_cost": "費用 $0",
+      "no_subscriptions": "サブスクリプションも有料プランもなし",
+      "no_subscriptions_desc": "「Pro」のプラン、クレジットカードのプロンプトなし、14日間のトライアルがない。 すべての検索、合成、ライティング機能は、すべての人に完全に無料です。",
+      "instant_start": "すぐに始められる",
+      "zero_registration": "登録不要",
+      "zero_registration_desc": "電子メール収集、作成するパスワードなし、待機リストなし。 文献を検索したり、コースを服用したり、研究論文を編集したりすることができます。",
+      "unlimited": "無制限",
+      "no_quotas": "利用回数や速度の制限なし",
+      "no_quotas_desc": "必要に応じて多くの学術的なクエリを実行します。 毎日の検索キャップ、トークンのメーターで計ること、またはあなたの照会を支持する深分析モードを制限しません。",
+      "full_stack": "すべて込み",
+      "full_stack_title": "3 つの研究ツールをすべて利用可能",
+      "full_stack_desc": "検証可能な引用、セルフチェッククイズ付きのすべての{count}インタラクティブな研究コース、およびカメラ対応のPDFエクスポートを備えた完全なLaTeXリサーチペーパースタジオ。",
+      "private": "プライベート",
+      "private_title": "広告なし・データはローカルに",
+      "private_desc": "バナー広告、スポンサーなしの結果、および研究の質問を販売していません。 原稿の作成とコースの進捗は、お使いのブラウザに安全に保存されます。",
+      "public_good": "公共のために",
+      "students": "学生と研究者のために",
+      "students_desc": "nevatal.idの下で開発され、学術的な発見でペイウォールを裂きます。 自主寄付は、サーバーのホスティングをオフセットするのにのみ存在し、機能制限を制限しません。"
     },
     "evidence_demo": {
-      "title": "How Recommendica answers a research inquiry",
-      "subtitle": "Inspect how retrieved candidate literature is evaluated, how claims are mapped back to source text, and how faithfulness is measured."
+      "title": "Recommendica が研究の問いに答える仕組み",
+      "subtitle": "候補者の文献が評価される方法、クレームがソーステキストにマッピングされ、どのように忠実度が測定されるかを調べます。"
     },
-    "faithfulness": "Faithfulness Score",
+    "faithfulness": "忠実度スコア",
     "pipeline_steps": {
-      "step1": "Multi-Vector Query Expansion",
-      "step1_desc": "Your question is expanded using HyDE (Hypothetical Document Embeddings) and step-back prompting. This bridges nomenclature variations and captures differently phrased literature across interdisciplinary databases.",
-      "step2": "Autonomous Relevance Filtration",
-      "step2_desc": "An autonomous relevance agent scores candidate papers against the inquiry. Off-topic candidates are pruned. If insufficient evidence survives, the system automatically refines search parameters instead of guessing.",
-      "step3": "Clustered Concurrent Synthesis",
-      "step3_desc": "Surviving literature is grouped into coherent semantic clusters and synthesized concurrently. Findings stream token-by-token with zero buffering delay, paired directly with complete bibliographic citations.",
-      "step4": "Claim-Level Verification & Scoring",
-      "step4_desc": "Every generated assertion is decomposed into atomic claims and cross-examined against source text offsets. An empirical faithfulness score quantifies adherence to cited literature."
+      "title": "根拠に基づく 4 段階の検索パイプライン",
+      "subtitle": "Recommendicaが幻覚を防ぎ、あらゆるステップで検証された生物学的実証を保証します。",
+      "step1": "マルチベクトルのクエリ拡張",
+      "step1_desc": "あなたの質問は、HyDE(Hypothetical Document Embeddings)とステップバックプロンプトを使用して拡大されます。 この橋梁は、学際的なデータベース間で異なるフレーズの文献を収集します。",
+      "step2": "自律的な関連性フィルタリング",
+      "step2_desc": "自己関連性の代理店は照会に対する候補者の研究のペーパーを評価します。 オフトップの候補者は剪定されます。 不十分な証拠が生き残れば、システムは推測の代わりに検索パラメータを自動的に精製します。",
+      "step3": "クラスタ単位の並行合成",
+      "step3_desc": "生存する文献は、一貫性のある皮質クラスターと同時並列にグループ化されます。 バッファの遅延がゼロでトークントークンをストリームし、完全なバイブリグラフの引用と直接ペアリングします。",
+      "step4": "主張ごとの検証とスコアリング",
+      "step4_desc": "生成されたアサーションはすべて原子クレームに分解され、ソーステキストオフセットに対してクロスアザインされます。 名誉ある忠実度スコアは、引用文献の遵守を定量化します。"
     },
     "courses_info": {
-      "title": "Interactive research courses",
-      "subtitle": "Beyond automated search, Recommendica provides {count} free, self-paced courses to build research instincts—from question formulation and evidence synthesis to writing, publishing, and responsible use of AI."
+      "title": "インタラクティブな研究コース",
+      "subtitle": "自動検索を超えて、Recommendicaは{count}の無料、セルフペースのコースを提供し、質問の処方とエビデンス合成からライティング、出版、およびAIの責任ある使用に至るまでの研究の本能を構築します。"
     },
     "editor_info": {
-      "title": "In-browser LaTeX compiler & paper editor",
-      "subtitle": "Turn synthesized evidence into publication-ready manuscripts with an instant client-side LaTeX compiler, live KaTeX math typesetting, and native BibTeX citation management."
+      "title": "ブラウザで動く LaTeX コンパイラ & 論文エディタ",
+      "subtitle": "即時のクライアント・サイドのLaTeXコンパイラ、ライブのKaTeX数学の型設定、およびネイティブのBibTeX引用管理で、公開準備の原稿に合成証拠を回して下さい。"
     },
     "comparison": {
-      "title": "Why grounded literature synthesis matters",
-      "subtitle": "How Recommendica compares to traditional academic search engines and generic conversational AI chatbots across discovery, methodology, and publishing."
+      "title": "根拠に基づく文献統合が重要な理由",
+      "subtitle": "Recommendica は、発見、方法論、出版を通じて、伝統的な学術検索エンジンと一般的な対話型AIチャットボットと比較する方法です。"
     },
     "comparison_table": {
-      "citation_integrity": "Citation Integrity",
+      "capability": "機能",
+      "citation_integrity": "引用の正確さ",
       "recommendica": "Recommendica",
-      "generic_llms": "Generic LLMs (ChatGPT/Claude)",
-      "keyword_search": "Keyword Search (Google Scholar)"
+      "generic_llms": "汎用 LLM (ChatGPT/Claude)",
+      "keyword_search": "キーワード検索 (Google Scholar)"
     }
   },
   "faq": {
-    "q1": "How free is Recommendica, and is there any catch or hidden fee?",
-    "a1": "Recommendica is 100% free with no catch, no paid tiers, and no trial periods. There are no credit card forms, no daily query quotas, and no token metering. You do not even need to create an account or provide an email address. The entire research platform—including literature discovery, arXiv federation, {count} full interactive courses, and the in-browser LaTeX manuscript editor—is freely available at $0 to everyone.",
-    "q2": "Why is there a Donate button if the platform is completely free?",
-    "a2": "Recommendica is an open educational initiative built under nevatal.id. The voluntary donation button exists solely for researchers, universities, or supporters who want to help subsidize server hosting, vector store compute, and API federation infrastructure. Donating is strictly optional and never unlocks exclusive features, because 100% of the platform's capabilities are already unlocked for all users.",
-    "q3": "Do I need to sign up or provide an email to use the paper editor or research courses?",
-    "a3": "No account is ever required. You can immediately search literature, write papers in LaTeX or visual WYSIWYG mode, and complete interactive courses with quizzes. All your drafts, bibliography entries, and course progress are saved locally in your own browser via Web Storage, giving you instant access and complete privacy without any sign-in barrier.",
-    "q4": "How does Recommendica determine paper relevance?",
-    "a4": "Unlike keyword matching or pure dense retrieval which return top-k matches regardless of topic alignment, Recommendica deploys an autonomous relevance grading agent. Each candidate paper is evaluated against your specific inquiry. Papers failing strict relevance thresholds are discarded before synthesis. If insufficient evidence survives, the agent automatically refines query parameters rather than fabricating answers.",
-    "q5": "How is the faithfulness score computed?",
-    "a5": "During synthesis evaluation, every assertion generated by the model is decomposed into atomic claims. Each claim is systematically cross-checked against the exact source text of the cited papers. The faithfulness score represents the percentage of claims directly corroborated by retrieved literature (e.g. 96% Faithfulness = 96% of statements explicitly proven in cited documents).",
-    "q6": "What is the in-browser paper editor, and does it require TeX Live?",
-    "a6": "No TeX Live, Docker, or command-line installation is required. Recommendica includes a complete in-browser paper editor with a client-side compiler powered by KaTeX and a background Web Worker. You can write in LaTeX or visual WYSIWYG mode, manage BibTeX citations, format in IEEE or APA styles, and export directly to camera-ready PDF or clean LaTeX archives.",
-    "q7": "What do the research courses cover, and are they free?",
-    "a7": "Recommendica provides {count} free interactive courses covering research questions and proposals, the research workflow, critical paper reading, systematic literature reviews, statistics, academic writing, LaTeX, publishing and peer review, responsible use of AI, and a tutorial for Recommendica itself. Each course has short lessons with worked examples, exercises, further reading, and self-check quizzes. Progress is saved locally in your browser with zero accounts or fees required.",
-    "q8": "Does Recommendica search preprints and live arXiv literature?",
-    "a8": "Yes. Recommendica combines a curated indexed corpus of scientific and academic literature across computer science, biomedicine, physics, and climate science with real-time arXiv API federation fallback. This ensures newly published preprints and emergent research are accessible immediately.",
-    "q9": "How does Recommendica handle queries with no relevant literature?",
-    "a9": "When retrieved papers fail the relevance gate, Recommendica returns an explicit negative coverage notice rather than generating ungrounded or speculative answers. This prevents the confabulation and false confidence common in standard conversational chatbots.",
-    "q10": "Is Recommendica free for academic research and students?",
-    "a10": "Yes. Recommendica is completely free, open access, and requires no account registration, subscriptions, or paywalls. It is engineered to support open scientific discovery for students, teachers, independent researchers, and academic labs across the globe."
+    "heading": "技術的な詳細と研究者向けガイドライン",
+    "q1": "Recommendica はどこまで無料ですか？ 落とし穴や隠れた費用はありますか？",
+    "a1": "Recommendicaは100%無料で、キャッチなし、有料ティアなし、トライアル期間はありません。 クレジットカードの形態はなく、毎日の問い合わせのクォータ無し、トークンメーター無し。 アカウントを作成したり、メールアドレスを提供したりする必要はありません。 文献の発見、arXivフェデレーション、{count}フルインタラクティブコース、およびインブラウザLaTeXマヌスクリプトエディタを含む、すべての研究プラットフォームは、すべての人に自由に利用できます。",
+    "q2": "完全無料なのに、なぜ寄付ボタンがあるのですか？",
+    "a2": "Recommendicaは、nevatal.idの下で構築されたオープンな教育イニシアティブです。 自発的な寄付ボタンは、サーバーホスティング、ベクターストアコンピューティング、およびAPIフェデレーションインフラストラクチャを補助したい研究者、大学、またはサポーターにとってのみ存在します。 プラットフォームの機能の100%がすでにすべてのユーザーのためにロック解除されているため、Donatingは厳密にオプションであり、排他的な機能をロック解除しません。",
+    "q3": "研究論文の編集者や研究コースを使用するために電子メールをサインアップまたは提供する必要がありますか?",
+    "a3": "口座は必要ありません。 LaTeX や WYSIWYG モードでの研究論文をすぐに検索し、クイズでインタラクティブなコースを完了することができます。 ドラフト、伝記エントリ、およびコースの進捗は、Webストレージを介して独自のブラウザに保存され、任意のサインイン障壁なしで即座にアクセスし、プライバシーを完了することができます。",
+    "q4": "Recommendica は論文の関連性をどう判断しますか？",
+    "a4": "トピックアライメントに関係なく、キーワードマッチングや純粋な密接な検索とは異なり、Recommendica は、自律的な関連性を上げるエージェントをデプロイします。 各候補研究論文は、特定のお問い合わせに対して評価されます。 厳密な関連しきい値に失敗する研究論文は、合成前に廃棄されます。 不十分な証拠が生き残る場合、エージェントは回答を製作するのではなく、クエリパラメータを自動的に精製します。",
+    "q5": "忠実度スコアはどのように算出されますか？",
+    "a5": "合成評価中、モデルによって生成されるすべてのアサーションは原子クレームに分解されます。 各クレームは、引用された研究論文の正確なソーステキストに対して体系的にクロスチェックされます。 忠実度スコアは、取得された文献(例えば96%の信仰=引用文書で明示的に証明されたステートメントの96%)によって直接侵害されたクレームの割合を表します。",
+    "q6": "ブラウザ上の論文エディタとは何ですか？ TeX Live は必要ですか？",
+    "a6": "TeX Live、Docker、またはコマンドラインのインストールは必要ありません。 Recommendica には、KaTeX とバックグラウンド Web ワーカーによるクライアント・サイド・コンパイラを備えた完全なイン・ブラウザ・リサーチ・ペーパー・エディタが含まれています。 LaTeX またはビジュアル WYSIWYG モードで書き、IEEE または APA スタイルで BibTeX の引用、フォーマットを管理し、カメラ対応の PDF に直接エクスポートするか、 LaTeX アーカイブをクリーンにすることができます。",
+    "q7": "研究コースでは何を学べますか？ 無料ですか？",
+    "a7": "Recommendicaは、研究の質問と提案、研究のワークフロー、重要な研究論文の読書、系統的な文献レビュー、統計、学術執筆、LaTeX、出版およびピアレビュー、AIの責任ある使用、およびRecommendica自体のチュートリアルをカバーする{count}の無料インタラクティブコースを提供しています。 各コースでは、実例、演習、さらに読書、セルフチェックのクイズで短いレッスンがあります。 お使いのブラウザで、アカウントや手数料がゼロで保存されます。",
+    "q8": "Recommendica はプレプリントや arXiv の最新文献も検索しますか？",
+    "a8": "はい。 Recommendica は、コンピュータサイエンス、バイオメディシン、物理、気候科学をリアルタイム arXiv API フェデレーションフォールバックで横断した科学的および学術文献のキュレーションされた索引を結合します。 これは、新しく公開されたプレプリントと緊急の研究がすぐにアクセスできるようにします。",
+    "q9": "関連する文献がない質問に、Recommendica はどう対応しますか？",
+    "a9": "リサーチペーパーを回収すると、関連するゲートに失敗すると、Recommendica は、非接地または分光的な回答を生成するのではなく、明示的な負のカバレッジ通知を返します。 これは、標準の会話チャットボットで共通する混乱と偽の自信を防ぐことができます。",
+    "q10": "Recommendica は学術研究や学生にとって無料ですか？",
+    "a10": "はい。 Recommendica は、完全に無料、オープンアクセスであり、アカウント登録、サブスクリプション、またはペイウォールを必要としません。 世界中の学生、教師、独立した研究者、および学術研究室のオープンな科学的発見をサポートするために設計されています。"
   },
   "donate": {
-    "title": "Support Recommendica",
-    "lede": "Recommendica is free and has no accounts or ads. Every search runs real embedding and language-model calls — a donation keeps them running. It buys no features and unlocks nothing.",
-    "amount_label": "Amount",
-    "range_text": "Between {min} and {max} {currency}.",
-    "own_amount": "Or enter your own",
-    "note_label": "Note (optional)",
-    "note_placeholder": "Anything you'd like us to know",
-    "continue_payment": "Continue to payment",
-    "opening_checkout": "Opening checkout…",
+    "title": "Recommendica を支援する",
+    "lede": "Recommendicaは無料でアカウントや広告はありません。 すべての検索は、実際の埋め込みと言語モデルの呼び出しを実行します。 — 寄付は実行し続ける。 それは特徴を買い、何も鍵を開けません。",
+    "close_label": "寄付ダイアログを閉じる",
+    "amount_label": "金額",
+    "range_text": "{min}〜{max} {currency}",
+    "own_amount": "または金額を入力",
+    "currency_label": "通貨",
+    "note_label": "メモ（任意）",
+    "note_placeholder": "伝えたいことがあればどうぞ",
+    "continue_payment": "支払いへ進む",
+    "opening_checkout": "決済画面を開いています…",
+    "not_now": "今はしない",
+    "error_enter_amount": "金額を入力してください。",
+    "error_range": "{min}〜{max} {currency} の金額を選んでください。",
+    "error_checkout": "決済を開始できませんでした。",
+    "error_checkout_status": "決済を開始できませんでした（{status}）。",
+    "error_window": "支払い画面を開けませんでした。もう一度お試しください。",
     "thanks": {
-      "title": "Thank you",
-      "lede": "Your receipt is on its way by email. Every contribution goes straight into the retrieval and model costs behind each search.",
-      "back": "Back to Recommendica"
+      "title": "ありがとうございます",
+      "lede": "あなたのレシートは、電子メールでその方法です。 すべての貢献は、検索の背後にある検索とモデルのコストに直進します。",
+      "back": "Recommendica に戻る"
     },
-    "footnote": "Payments are handled by Paddle, the merchant of record. Card details never reach this site."
+    "footnote": "支払いはPaddle、レコードの商人によって処理されます。 カードの詳細は、このサイトにアクセスしません。",
+    "sandbox_note": "テストモード：実際の請求は発生しません。"
+  },
+  "courses": {
+    "doc_title": "研究コース — Recommendica",
+    "course_doc_title": "{course} — 研究コース — Recommendica",
+    "lesson_doc_title": "{lesson} — {course} — Recommendica",
+    "loading": "コースを開いています…",
+    "skip_link": "コースの内容へスキップ",
+    "missing_lesson": "このレッスンへのリンクは利用できません。下のコースから選んで続けてください。",
+    "eyebrow": "Recommendica の教室",
+    "hero_line1": "よりよい研究は、",
+    "hero_line2": "少しの練習から始まります。",
+    "intro": "最初の問いから論文の出版まで。研究の計画、エビデンスのレビューと分析、執筆、そして Recommendica と AI ツールを上手に使うためのスキルを身につけましょう。",
+    "meta_courses": "{count} の無料コース",
+    "meta_lessons": "{count} の実践レッスン",
+    "meta_pace": "自分のペースで学べます",
+    "start_eyebrow": "Recommendica は初めてですか？",
+    "start_title": "最初の検索を実りあるものに。",
+    "start_body": "焦点を絞った問いから、回答の根拠となる論文まで、ガイド付きで一通り体験しましょう。",
+    "start_link": "サイトのチュートリアルを始める",
+    "progress_label": "学習の進み具合",
+    "progress_all": "すべてのコースを修了しました",
+    "progress_keep": "この調子で続けましょう",
+    "progress_journey": "あなたの研究の道のり",
+    "progress_count": "{total} レッスン中 {done} 完了",
+    "progress_bar": "レッスン全体の完了率",
+    "catalog_heading": "次の一歩を見つけましょう",
+    "catalog_subtitle": "どこから始めても大丈夫。どのコースも初心者向けです。",
+    "card_eyebrow": "コース {number} / {category}",
+    "card_lessons": "{count} レッスン",
+    "card_minutes": "約 {count} 分",
+    "outcome": "修了時に得られるもの",
+    "completed": "完了",
+    "card_count": "{done}/{total} 完了",
+    "start_course": "コースを始める",
+    "continue_course": "コースを続ける",
+    "review_course": "コースを復習する",
+    "start_course_label": "{title} を始める",
+    "continue_course_label": "{title} を続ける",
+    "review_course_label": "{title} を復習する",
+    "storage_unavailable": "ブラウザのストレージを利用できません。このコース画面を開いている間は進み具合が保持されますが、離れると保存されません。",
+    "storage_note": "完了したレッスンはこのブラウザに保存されます。アカウントは不要です。ブラウザのデータを消去すると進み具合も消えます。",
+    "breadcrumb": "現在地",
+    "all_courses": "すべてのコース",
+    "outline": "コースの構成",
+    "completion_label": "{title} の進み具合",
+    "lessons_nav": "レッスン",
+    "minutes": "{count} 分",
+    "outline_tip": "読んで、演習に取り組み、理解を確かめましょう。どのレッスンにもいつでも戻れます。",
+    "lesson_of": "レッスン {number}/{total}",
+    "worked_example": "具体例",
+    "in_practice": "実践では",
+    "make_it_yours": "自分でやってみよう",
+    "exercise_heading": "ちょっとした演習",
+    "try_in_search": "検索で試す",
+    "check_understanding": "理解度チェック",
+    "check_answer": "答え合わせ",
+    "correct": "正解です。",
+    "incorrect": "惜しい。もう一度見直してみましょう。",
+    "lesson_completed": "レッスン完了。いつでも復習できます。",
+    "mark_complete": "レッスンを完了にする",
+    "passed_hint": "演習は終わりましたか？進み具合を保存して次へ進みましょう。",
+    "quiz_hint": "理解度チェックに正解すると、このレッスンを完了にできます。",
+    "finished_heading": "コース修了。さっそく実践しましょう。",
+    "finished_body": "{title} のすべてのレッスンを修了しました。新しいスキルを次の研究課題に生かしましょう。",
+    "explore_other": "ほかのコースを見る",
+    "lesson_navigation": "レッスン間の移動",
+    "previous_lesson": "前のレッスン",
+    "next_lesson": "次のレッスン",
+    "back_to_courses": "コース一覧に戻る",
+    "further_reading": "参考資料",
+    "continue_reading": "さらに読む",
+    "new_tab": "（新しいタブで開きます）"
   },
   "topbar": {
-    "home": "Recommendica Home"
+    "home": "Recommendica ホーム"
   },
   "settings": {
-    "preferred_language": "Preferred language"
+    "preferred_language": "使用言語"
+  },
+  "language": {
+    "label": "言語"
   }
 }

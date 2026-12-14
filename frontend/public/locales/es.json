@@ -1,124 +1,228 @@
 {
+  "meta": {
+    "title": "Recommendica — Recomendaciones de artículos científicos con IA y búsqueda fundamentada",
+    "description": "Recommendica encuentra artículos científicos que realmente responden a su pregunta: candidatos evaluados por relevancia, respuestas basadas en literatura revisada por pares y cada fuente citada con puntuaciones de fidelidad.",
+    "social_description": "Haga una pregunta de investigación y obtenga respuestas construidas solo con artículos evaluados como relevantes, con fuentes, autores y puntuaciones de fidelidad."
+  },
   "landing": {
     "hero": {
-      "heading": "Sintetizar literatura científica con atribución de fuentes verificada.",
-      "lead": "Haga preguntas de investigación complejas en lenguaje natural. Recommendica amplía las consultas a través de taxonomías científicas, filtra papers irrelevantes antes de la síntesis y verifica cada afirmación generada contra literatura revisada por pares y preprints de arXiv.",
-      "free_badge": "100% Free & Open Access",
-      "free_badge2": "No Account or Card Required"
+      "heading": "Sintetiza literatura científica con atribución verificada de las fuentes.",
+      "lead": "Haga preguntas de investigación complejas en lenguaje natural. Recommendica amplía las consultas a través de taxonomías científicas, filtra los artículos irrelevantes antes de la síntesis y verifica cada afirmación generada frente a literatura revisada por pares y preprints de arXiv.",
+      "free_badge": "100 % gratis y de acceso abierto",
+      "free_badge2": "Sin cuenta ni tarjeta"
     },
     "nav": {
-      "live_preview": "Live Preview",
-      "free_access": "100% Free",
-      "disciplines": "Disciplines",
-      "methodology": "Architecture",
-      "editor_info": "LaTeX Editor",
-      "comparison": "Comparison",
-      "faq": "FAQ"
+      "live_preview": "Demostración en vivo",
+      "free_access": "100 % gratis",
+      "disciplines": "Disciplinas",
+      "methodology": "Arquitectura",
+      "courses": "Cursos",
+      "editor_info": "Editor LaTeX",
+      "comparison": "Comparativa",
+      "faq": "Preguntas frecuentes"
     },
     "learning": {
-      "title": "Learn with Recommendica · Academic Courses",
-      "subtitle": "Build your research skills, one lesson at a time."
+      "title": "Aprende con Recommendica · Cursos académicos",
+      "subtitle": "Desarrolla tus habilidades de investigación, lección a lección.",
+      "body": "{count} cursos gratuitos de autopacidad con preguntas interactivas: desarrollar preguntas viables, revisar la literatura sistemáticamente, tener sentido de las estadísticas, leer la investigación críticamente, y escribir, publicar y compartir su trabajo.",
+      "link": "Ver el temario"
     },
     "writing": {
-      "title": "Write with Recommendica · In-Browser LaTeX Studio",
-      "subtitle": "Turn the papers you find into a paper of your own."
+      "title": "Escribe con Recommendica · Estudio LaTeX en el navegador",
+      "subtitle": "Convierte los artículos que encuentras en un artículo propio.",
+      "body": "Un editor de artículo completo y 100% libre: escriba en la fuente WYSIWYG visual o LaTeX con una vista previa instantánea KaTeX, citas BibTeX incorporadas, plantillas de conferencia y exportación de PDF con cero configuración o tarifas.",
+      "link": "Funciones del editor"
     },
     "free_access": {
-      "title": "Open Access Promise · 100% Free",
-      "subtitle": "Completely free forever. No subscriptions, no paywalls, no daily limits, and no account required. Here is exactly what open access means on Recommendica."
+      "title": "Compromiso de acceso abierto · 100 % gratis",
+      "heading": "¿Hasta qué punto es gratis Recommendica?",
+      "subtitle": "Completamente gratis para siempre. Sin suscripciones, sin pagarwalls, sin límites diarios y sin cuenta requerida. Esto es exactamente lo que el acceso abierto significa en Recommendica."
     },
     "free_features": {
-      "$0_cost": "$0 Cost",
-      "no_subscriptions": "No Subscriptions or Paid Tiers",
-      "no_subscriptions_desc": "There is no \"Pro\" plan, no credit card prompt, and no 14-day trial that expires. Every search, synthesis, and writing feature is completely free for everyone.",
-      "zero_registration": "Zero Registration or Sign-Up",
-      "zero_registration_desc": "No email collection, no password to create, and no waiting list. You can start searching literature, taking courses, or editing papers the moment you land on the page.",
-      "no_quotas": "No Usage Quotas or Rate Limits",
-      "no_quotas_desc": "Run as many academic queries as you need. There are no daily search caps, token metering, or restricted deep-analysis modes holding back your inquiry.",
-      "full_stack": "Full Stack",
-      "full_stack_desc": "All three academic tools included: grounded multi-paper AI synthesis with verifiable citations, all interactive research courses with self-check quizzes, and the full LaTeX paper studio with camera-ready PDF export.",
-      "private": "Private",
-      "private_desc": "Zero Ads & Local Privacy: No banner advertisements, no sponsored results, and no selling your research queries. Manuscript drafts and course progress stay safely stored in your browser.",
-      "students": "Built for Students & Researchers",
-      "students_desc": "Developed under nevatal.id to tear down paywalls in academic discovery. Voluntary donations exist only to help offset server hosting, never to restrict features."
+      "$0_cost": "Coste 0 $",
+      "no_subscriptions": "Sin suscripciones ni planes de pago",
+      "no_subscriptions_desc": "No hay un plan \"Pro\", ningún aviso de tarjeta de crédito, y ningún juicio de 14 días que expira. Cada función de búsqueda, síntesis y escritura es completamente libre para todos.",
+      "instant_start": "Empieza al instante",
+      "zero_registration": "Sin registro",
+      "zero_registration_desc": "Ninguna colección de correo electrónico, ninguna contraseña para crear, y ninguna lista de espera. Puedes empezar a buscar literatura, tomar cursos o editar artículos en el momento en que aterrizas en la página.",
+      "unlimited": "Ilimitado",
+      "no_quotas": "Sin cuotas de uso ni límites de frecuencia",
+      "no_quotas_desc": "Ejecute tantas consultas académicas como usted necesita. No hay tapas de búsqueda diarias, medición de token, o modos de análisis profundo restringidos manteniendo su investigación.",
+      "full_stack": "Todo incluido",
+      "full_stack_title": "Las tres herramientas académicas incluidas",
+      "full_stack_desc": "Sintesis de IA basada en múltiples partículas con citas verificables, todos los cursos de investigación interactivos {count} con cuestionarios de autocontrol, y el estudio completo de artículo LaTeX con exportación de PDF lista para cámaras.",
+      "private": "Privado",
+      "private_title": "Sin anuncios y con privacidad local",
+      "private_desc": "Sin anuncios de banners, sin resultados patrocinados, y sin vender sus consultas de investigación. Los borradores del manuscrito y el progreso del curso permanecen almacenados de forma segura en su navegador.",
+      "public_good": "Bien común",
+      "students": "Pensado para estudiantes e investigadores",
+      "students_desc": "Desarrollado bajo nevatal.id para derribar los muros de pago en el descubrimiento académico. Las donaciones voluntarias existen sólo para ayudar a offset servidor hosting, nunca para restringir las características."
     },
     "evidence_demo": {
-      "title": "How Recommendica answers a research inquiry",
-      "subtitle": "Inspect how retrieved candidate literature is evaluated, how claims are mapped back to source text, and how faithfulness is measured."
+      "title": "Cómo responde Recommendica a una pregunta de investigación",
+      "subtitle": "Inspeccione cómo se evalúa la literatura candidata recuperada, cómo las reclamaciones se mapean de nuevo al texto fuente, y cómo se mide la fidelidad."
     },
-    "faithfulness": "Faithfulness Score",
+    "faithfulness": "Puntuación de fidelidad",
     "pipeline_steps": {
-      "step1": "Multi-Vector Query Expansion",
-      "step1_desc": "Your question is expanded using HyDE (Hypothetical Document Embeddings) and step-back prompting. This bridges nomenclature variations and captures differently phrased literature across interdisciplinary databases.",
-      "step2": "Autonomous Relevance Filtration",
-      "step2_desc": "An autonomous relevance agent scores candidate papers against the inquiry. Off-topic candidates are pruned. If insufficient evidence survives, the system automatically refines search parameters instead of guessing.",
-      "step3": "Clustered Concurrent Synthesis",
-      "step3_desc": "Surviving literature is grouped into coherent semantic clusters and synthesized concurrently. Findings stream token-by-token with zero buffering delay, paired directly with complete bibliographic citations.",
-      "step4": "Claim-Level Verification & Scoring",
-      "step4_desc": "Every generated assertion is decomposed into atomic claims and cross-examined against source text offsets. An empirical faithfulness score quantifies adherence to cited literature."
+      "title": "El proceso de recuperación fundamentada en cuatro etapas",
+      "subtitle": "Cómo Recommendica previene alucinaciones y garantiza la procedencia bibliográfica verificada a cada paso.",
+      "step1": "Expansión de consultas multivectorial",
+      "step1_desc": "Su pregunta se expande utilizando HyDE (Hypothetical Document Embeddings) e impulso de retroceso. Esto puentes nomenclature variaciones y captura literatura diferentemente fraseda en bases de datos interdisciplinarias.",
+      "step2": "Filtrado autónomo por relevancia",
+      "step2_desc": "Un agente autónomo valora los artículos candidatos contra la investigación. Los candidatos fuera del tema son podados. Si la evidencia insuficiente sobrevive, el sistema refina automáticamente los parámetros de búsqueda en lugar de adivinar.",
+      "step3": "Síntesis concurrente por grupos",
+      "step3_desc": "La literatura sobreviviente se agrupa en grupos semánticos coherentes y se sintetiza simultáneamente. Encontrars stream token-by-token con cero retraso de amortiguación, emparejado directamente con citas bibliográficas completas.",
+      "step4": "Verificación y puntuación de cada afirmación",
+      "step4_desc": "Todas las afirmaciones generadas se descomponen en reclamaciones atómicas y se examinan cruzadamente contra las compensaciones de texto de origen. Una puntuación de fidelidad empírica cuantifica la adhesión a la literatura citada."
     },
     "courses_info": {
-      "title": "Interactive research courses",
-      "subtitle": "Beyond automated search, Recommendica provides {count} free, self-paced courses to build research instincts—from question formulation and evidence synthesis to writing, publishing, and responsible use of AI."
+      "title": "Cursos de investigación interactivos",
+      "subtitle": "Más allá de la búsqueda automatizada, Recommendica ofrece cursos libres de {count} para crear instintos de investigación, desde la formulación de preguntas y la síntesis de pruebas hasta la escritura, publicación y uso responsable de AI."
     },
     "editor_info": {
-      "title": "In-browser LaTeX compiler & paper editor",
-      "subtitle": "Turn synthesized evidence into publication-ready manuscripts with an instant client-side LaTeX compiler, live KaTeX math typesetting, and native BibTeX citation management."
+      "title": "Compilador LaTeX y editor de artículos en el navegador",
+      "subtitle": "Convierta evidencia sintetizada en manuscritos listos para la publicación con un compilador LaTeX del lado cliente instantáneo, manténgase en vivo KaTeX math typesetting y la gestión nativa de citas BibTeX."
     },
     "comparison": {
-      "title": "Why grounded literature synthesis matters",
-      "subtitle": "How Recommendica compares to traditional academic search engines and generic conversational AI chatbots across discovery, methodology, and publishing."
+      "title": "Por qué importa una síntesis de la literatura fundamentada",
+      "subtitle": "Cómo Recommendica compara con los motores de búsqueda académicos tradicionales y los chatbots de AI de conversación genérica a través del descubrimiento, la metodología y la publicación."
     },
     "comparison_table": {
-      "citation_integrity": "Citation Integrity",
+      "capability": "Capacidad",
+      "citation_integrity": "Integridad de las citas",
       "recommendica": "Recommendica",
-      "generic_llms": "Generic LLMs (ChatGPT/Claude)",
-      "keyword_search": "Keyword Search (Google Scholar)"
+      "generic_llms": "LLM genéricos (ChatGPT/Claude)",
+      "keyword_search": "Búsqueda por palabras clave (Google Scholar)"
     }
   },
   "faq": {
-    "q1": "How free is Recommendica, and is there any catch or hidden fee?",
-    "a1": "Recommendica is 100% free with no catch, no paid tiers, and no trial periods. There are no credit card forms, no daily query quotas, and no token metering. You do not even need to create an account or provide an email address. The entire research platform—including literature discovery, arXiv federation, {count} full interactive courses, and the in-browser LaTeX manuscript editor—is freely available at $0 to everyone.",
-    "q2": "Why is there a Donate button if the platform is completely free?",
-    "a2": "Recommendica is an open educational initiative built under nevatal.id. The voluntary donation button exists solely for researchers, universities, or supporters who want to help subsidize server hosting, vector store compute, and API federation infrastructure. Donating is strictly optional and never unlocks exclusive features, because 100% of the platform's capabilities are already unlocked for all users.",
-    "q3": "Do I need to sign up or provide an email to use the paper editor or research courses?",
-    "a3": "No account is ever required. You can immediately search literature, write papers in LaTeX or visual WYSIWYG mode, and complete interactive courses with quizzes. All your drafts, bibliography entries, and course progress are saved locally in your own browser via Web Storage, giving you instant access and complete privacy without any sign-in barrier.",
-    "q4": "How does Recommendica determine paper relevance?",
-    "a4": "Unlike keyword matching or pure dense retrieval which return top-k matches regardless of topic alignment, Recommendica deploys an autonomous relevance grading agent. Each candidate paper is evaluated against your specific inquiry. Papers failing strict relevance thresholds are discarded before synthesis. If insufficient evidence survives, the agent automatically refines query parameters rather than fabricating answers.",
-    "q5": "How is the faithfulness score computed?",
-    "a5": "During synthesis evaluation, every assertion generated by the model is decomposed into atomic claims. Each claim is systematically cross-checked against the exact source text of the cited papers. The faithfulness score represents the percentage of claims directly corroborated by retrieved literature (e.g. 96% Faithfulness = 96% of statements explicitly proven in cited documents).",
-    "q6": "What is the in-browser paper editor, and does it require TeX Live?",
-    "a6": "No TeX Live, Docker, or command-line installation is required. Recommendica includes a complete in-browser paper editor with a client-side compiler powered by KaTeX and a background Web Worker. You can write in LaTeX or visual WYSIWYG mode, manage BibTeX citations, format in IEEE or APA styles, and export directly to camera-ready PDF or clean LaTeX archives.",
-    "q7": "What do the research courses cover, and are they free?",
-    "a7": "Recommendica provides {count} free interactive courses covering research questions and proposals, the research workflow, critical paper reading, systematic literature reviews, statistics, academic writing, LaTeX, publishing and peer review, responsible use of AI, and a tutorial for Recommendica itself. Each course has short lessons with worked examples, exercises, further reading, and self-check quizzes. Progress is saved locally in your browser with zero accounts or fees required.",
-    "q8": "Does Recommendica search preprints and live arXiv literature?",
-    "a8": "Yes. Recommendica combines a curated indexed corpus of scientific and academic literature across computer science, biomedicine, physics, and climate science with real-time arXiv API federation fallback. This ensures newly published preprints and emergent research are accessible immediately.",
-    "q9": "How does Recommendica handle queries with no relevant literature?",
-    "a9": "When retrieved papers fail the relevance gate, Recommendica returns an explicit negative coverage notice rather than generating ungrounded or speculative answers. This prevents the confabulation and false confidence common in standard conversational chatbots.",
-    "q10": "Is Recommendica free for academic research and students?",
-    "a10": "Yes. Recommendica is completely free, open access, and requires no account registration, subscriptions, or paywalls. It is engineered to support open scientific discovery for students, teachers, independent researchers, and academic labs across the globe."
+    "heading": "Detalles técnicos y pautas para investigadores",
+    "q1": "¿Hasta qué punto es gratis Recommendica? ¿Hay alguna trampa o coste oculto?",
+    "a1": "Recommendica es 100% libre sin captura, sin títulos pagados y sin periodos de prueba. No hay formularios de tarjeta de crédito, no hay cuotas de consulta diarias y no hay medición de token. Ni siquiera necesita crear una cuenta o proporcionar una dirección de correo electrónico. Toda la plataforma de investigación, incluyendo el descubrimiento de literatura, la federación arXiv, los cursos interactivos completos {count} y el editor manuscrito LaTeX en el navegador, está disponible libremente en $0 para todos.",
+    "q2": "¿Por qué hay un botón de donación si la plataforma es totalmente gratuita?",
+    "a2": "Recommendica es una iniciativa educativa abierta construida bajo nevatal.id. El botón de donación voluntaria existe únicamente para investigadores, universidades o simpatizantes que quieren ayudar a subvencionar el hosting de servidores, computación de tiendas vectoriales y infraestructura de federación de API. Donar es estrictamente opcional y nunca desbloquea funciones exclusivas, porque el 100% de las capacidades de la plataforma ya están desbloqueadas para todos los usuarios.",
+    "q3": "¿Necesito registrarse o proporcionar un correo electrónico para usar el editor de artículos o cursos de investigación?",
+    "a3": "Nunca se requiere cuenta. Usted puede buscar inmediatamente literatura, escribir artículos en LaTeX o modo WYSIWYG visual, y completar cursos interactivos con cuestionarios. Todos sus borradores, entradas de bibliografía y progreso del curso se guardan localmente en su propio navegador a través de Almacenamiento Web, dándole acceso instantáneo y privacidad completa sin ninguna barrera de registro.",
+    "q4": "¿Cómo determina Recommendica la relevancia de un artículo?",
+    "a4": "A diferencia de la palabra clave que coincide o pura recuperación densa que devuelve los partidos de top-k independientemente de la alineación del tema, Recommendica implementa un agente de clasificación de relevancia autónomo. Cada artículo candidato se evalúa contra su investigación específica. Los artículos que fallan umbrales de relevancia estrictos se descartan antes de la síntesis. Si la evidencia insuficiente sobrevive, el agente refina automáticamente los parámetros de consulta en lugar de fabricar respuestas.",
+    "q5": "¿Cómo se calcula la puntuación de fidelidad?",
+    "a5": "Durante la evaluación de síntesis, toda afirmación generada por el modelo se descompone en reclamaciones atómicas. Cada reclamación se revisa sistemáticamente contra el texto de la fuente exacta de los artículos citados. La puntuación de fidelidad representa el porcentaje de afirmaciones corroboradas directamente por la literatura recuperada (por ejemplo, 96% Fidelidad = 96% de declaraciones explícitamente comprobadas en documentos citados).",
+    "q6": "¿Qué es el editor de artículos en el navegador? ¿Necesita TeX Live?",
+    "a6": "No se requiere instalación TeX Live, Docker o línea de comandos. Recommendica incluye un editor completo de artículos en el navegador con un compilador del lado cliente alimentado por KaTeX y un desarrollador web de fondo. Puede escribir en LaTeX o modo WYSIWYG visual, gestionar citas BibTeX, formato en estilos IEEE o APA, y exportar directamente a archivos PDF con cámara o archivos LaTeX limpios.",
+    "q7": "¿Qué cubren los cursos de investigación y son gratuitos?",
+    "a7": "Recommendica ofrece cursos interactivos gratuitos {count} que abarcan preguntas y propuestas de investigación, flujo de trabajo de investigación, lectura crítica de artículos, revisiones sistemáticas de literatura, estadísticas, escritura académica, LaTeX, publicación y revisión de pares, uso responsable de AI, y un tutorial para Recommendica en sí. Cada curso tiene lecciones cortas con ejemplos trabajados, ejercicios, lecturas adicionales y concursos de autocontrol. El progreso se guarda localmente en su navegador con cero cuentas o tarifas requeridas.",
+    "q8": "¿Busca Recommendica en preprints y en arXiv en tiempo real?",
+    "a8": "Sí. Recommendica combina un cuerpo indizado curado de la literatura científica y académica a través de la ciencia informática, la biomedicina, la física y la ciencia climática con el retroceso de federación arXiv API en tiempo real. Esto asegura que los preimpresiones recién publicados y la investigación emergente sean accesibles inmediatamente.",
+    "q9": "¿Qué hace Recommendica cuando no hay literatura relevante para una consulta?",
+    "a9": "Cuando los artículos recuperados fallan en la puerta de relevancia, Recommendica devuelve un aviso de cobertura negativa explícito en lugar de generar respuestas infundadas o especulativas. Esto evita la confabulación y la falsa confianza común en los chatbots de conversación estándar.",
+    "q10": "¿Es Recommendica gratis para la investigación académica y los estudiantes?",
+    "a10": "Sí. Recommendica es completamente libre, acceso abierto, y no requiere registro de cuenta, suscripciones o paywalls. Está diseñado para apoyar el descubrimiento científico abierto para estudiantes, maestros, investigadores independientes y laboratorios académicos de todo el mundo."
   },
   "donate": {
-    "title": "Support Recommendica",
-    "lede": "Recommendica is free and has no accounts or ads. Every search runs real embedding and language-model calls — a donation keeps them running. It buys no features and unlocks nothing.",
-    "amount_label": "Amount",
-    "range_text": "Between {min} and {max} {currency}.",
-    "own_amount": "Or enter your own",
-    "note_label": "Note (optional)",
-    "note_placeholder": "Anything you'd like us to know",
-    "continue_payment": "Continue to payment",
-    "opening_checkout": "Opening checkout…",
+    "title": "Apoya a Recommendica",
+    "lede": "Recommendica es libre y no tiene cuentas ni anuncios. Cada búsqueda se ejecuta real embedding y llamadas de estilo de lenguaje - una donación los mantiene corriendo. No compra características ni desbloquea nada.",
+    "close_label": "Cerrar el cuadro de donación",
+    "amount_label": "Importe",
+    "range_text": "Entre {min} y {max} {currency}.",
+    "own_amount": "O indica otro importe",
+    "currency_label": "Moneda",
+    "note_label": "Nota (opcional)",
+    "note_placeholder": "Lo que quieras contarnos",
+    "continue_payment": "Continuar al pago",
+    "opening_checkout": "Abriendo el pago…",
+    "not_now": "Ahora no",
+    "error_enter_amount": "Introduce un importe.",
+    "error_range": "Elige un importe entre {min} y {max} {currency}.",
+    "error_checkout": "No se pudo iniciar el pago.",
+    "error_checkout_status": "No se pudo iniciar el pago ({status}).",
+    "error_window": "No se pudo abrir la ventana de pago. Inténtalo de nuevo.",
     "thanks": {
-      "title": "Thank you",
-      "lede": "Your receipt is on its way by email. Every contribution goes straight into the retrieval and model costs behind each search.",
-      "back": "Back to Recommendica"
+      "title": "Gracias",
+      "lede": "Su recibo está en camino por correo electrónico. Cada contribución va directamente a los costos de recuperación y modelo detrás de cada búsqueda.",
+      "back": "Volver a Recommendica"
     },
-    "footnote": "Payments are handled by Paddle, the merchant of record. Card details never reach this site."
+    "footnote": "Los pagos son manejados por Paddle, el comerciante de registros. Los detalles de la tarjeta nunca llegan a este sitio.",
+    "sandbox_note": "Modo de prueba: no se realiza ningún cargo real."
+  },
+  "courses": {
+    "doc_title": "Cursos de investigación — Recommendica",
+    "course_doc_title": "{course} — Cursos de investigación — Recommendica",
+    "lesson_doc_title": "{lesson} — {course} — Recommendica",
+    "loading": "Abriendo los cursos…",
+    "skip_link": "Saltar al contenido del curso",
+    "missing_lesson": "Este enlace a la lección no está disponible. Elige un curso a continuación para seguir.",
+    "eyebrow": "El aula de Recommendica",
+    "hero_line1": "Una mejor investigación empieza",
+    "hero_line2": "con un poco de práctica.",
+    "intro": "De tu primera pregunta a tu artículo publicado. Desarrolla las habilidades para planificar una investigación, revisar y analizar la evidencia, redactarla y usar bien Recommendica y las herramientas de IA.",
+    "meta_courses": "{count} cursos gratuitos",
+    "meta_lessons": "{count} lecciones prácticas",
+    "meta_pace": "Aprende a tu ritmo",
+    "start_eyebrow": "¿Nuevo en Recommendica?",
+    "start_title": "Saca el máximo partido a tu primera búsqueda.",
+    "start_body": "Haz un recorrido guiado desde una pregunta concreta hasta los artículos que respaldan una respuesta.",
+    "start_link": "Empezar el tutorial del sitio",
+    "progress_label": "Tu progreso",
+    "progress_all": "Todos los cursos completados",
+    "progress_keep": "Sigue aprendiendo",
+    "progress_journey": "Tu camino en la investigación",
+    "progress_count": "{done} de {total} lecciones completadas",
+    "progress_bar": "Lecciones completadas en total",
+    "catalog_heading": "Encuentra tu siguiente paso",
+    "catalog_subtitle": "Empieza por donde quieras. Todos los cursos son aptos para principiantes.",
+    "card_eyebrow": "Curso {number} / {category}",
+    "card_lessons": "{count} lecciones",
+    "card_minutes": "Unos {count} min",
+    "outcome": "Al terminar tendrás",
+    "completed": "Completado",
+    "card_count": "{done}/{total} completadas",
+    "start_course": "Empezar el curso",
+    "continue_course": "Continuar el curso",
+    "review_course": "Repasar el curso",
+    "start_course_label": "Empezar {title}",
+    "continue_course_label": "Continuar {title}",
+    "review_course_label": "Repasar {title}",
+    "storage_unavailable": "El almacenamiento del navegador no está disponible. Tu progreso se conserva mientras esta sección de cursos esté abierta, pero no se podrá guardar al salir.",
+    "storage_note": "Las lecciones completadas se guardan en este navegador. No necesitas cuenta. Si borras los datos del navegador, se borra tu progreso.",
+    "breadcrumb": "Ruta de navegación",
+    "all_courses": "Todos los cursos",
+    "outline": "Índice del curso",
+    "completion_label": "Progreso de {title}",
+    "lessons_nav": "Lecciones",
+    "minutes": "{count} min",
+    "outline_tip": "Lee, haz el ejercicio y luego comprueba lo que has entendido. Puedes volver a cualquier lección.",
+    "lesson_of": "Lección {number} de {total}",
+    "worked_example": "Ejemplo resuelto",
+    "in_practice": "En la práctica",
+    "make_it_yours": "Hazlo tuyo",
+    "exercise_heading": "Un pequeño ejercicio",
+    "try_in_search": "Probar en la búsqueda",
+    "check_understanding": "Comprueba lo que has entendido",
+    "check_answer": "Comprobar respuesta",
+    "correct": "¡Correcto!",
+    "incorrect": "No exactamente. Vuelve a mirarlo.",
+    "lesson_completed": "Lección completada. Puedes repasarla cuando quieras.",
+    "mark_complete": "Marcar la lección como completada",
+    "passed_hint": "¿Has terminado el ejercicio? Guarda tu progreso y continúa.",
+    "quiz_hint": "Responde correctamente a la pregunta de comprobación para marcar esta lección como completada.",
+    "finished_heading": "Curso completado. Ponlo en práctica.",
+    "finished_body": "Has completado todas las lecciones de {title}. Lleva tus nuevas habilidades a tu próxima pregunta de investigación.",
+    "explore_other": "Explorar los demás cursos",
+    "lesson_navigation": "Navegación entre lecciones",
+    "previous_lesson": "Lección anterior",
+    "next_lesson": "Siguiente lección",
+    "back_to_courses": "Volver a los cursos",
+    "further_reading": "Lecturas recomendadas",
+    "continue_reading": "Para seguir leyendo",
+    "new_tab": "(se abre en una pestaña nueva)"
   },
   "topbar": {
-    "home": "Recommendica Home"
+    "home": "Inicio de Recommendica"
   },
   "settings": {
-    "preferred_language": "Preferred language"
+    "preferred_language": "Idioma preferido"
+  },
+  "language": {
+    "label": "Idioma"
   }
 }

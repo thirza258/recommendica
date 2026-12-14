@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node --experimental-strip-types scripts/localize-html.mjs",
     "build:desktop": "tsc -b && vite build --config vite.desktop.config.ts",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "courses:sync": "node --experimental-strip-types scripts/sync-courses.mjs",
+    "translate": "node --experimental-strip-types scripts/translate.mjs && npm run courses:sync",
     "preview": "vite preview"
   },
   "dependencies": {

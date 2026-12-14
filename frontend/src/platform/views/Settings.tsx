@@ -4,11 +4,13 @@ import { api, clearToken, formatDate, getToken, patch, post } from "../api";
 import { useWorkspace } from "../context";
 import type { Page } from "../types";
 import { ErrorBox, Field, Loading, Panel } from "../ui";
+import { LANGUAGES, LANGUAGE_NAMES, normalizeLanguage, setLanguage, useTranslation } from "../../i18n.ts";
 
 type Row = Record<string, any>;
 
 export default function Settings() {
   const { user, logout } = useWorkspace();
+  const { t, requested } = useTranslation();
   const [displayName, setDisplayName] = useState(user.profile?.display_name || user.display_name);
   const [institution, setInstitution] = useState(user.profile?.institution || "");
   const [academicField, setAcademicField] = useState(user.profile?.academic_field || "");
@@ -17,7 +19,10 @@ export default function Settings() {
   const [publicProfile, setPublicProfile] = useState(user.profile?.public_visibility || false);
   const [theme, setTheme] = useState(user.preferences?.theme || "system");
   const [citationStyle, setCitationStyle] = useState(user.preferences?.citation_style || "apa");
-  const [language, setLanguage] = useState(user.preferences?.preferred_language || "en");
+  // Starts from the saved preference, else the language the site is shown in.
+  const [language, setLanguageChoice] = useState<string>(
+    normalizeLanguage(user.preferences?.preferred_language) ?? requested,
+  );
   const [llmConsent, setLlmConsent] = useState(
     Boolean(user.preferences?.default_research_settings?.external_llm_consent),
   );
@@ -159,10 +164,23 @@ export default function Settings() {
             />
             Allow optional external LLM polish of research-run excerpts
           </label>
-          <Field label="Preferred language">
-            <select value={language} onChange={(event) => setLanguage(event.target.value)}>
-              <option value="en">English</option>
-              <option value="id">Bahasa Indonesia</option>
+          <Field label={t("settings.preferred_language")}>
+            <select
+              value={language}
+              onChange={(event) => {
+                setLanguageChoice(event.target.value);
+                // Shown at once, as the site's own picker does; saving stores
+                // it on the account. Not applied on save: the backend default
+                // is "en", which would undo a choice made on the site.
+                const next = normalizeLanguage(event.target.value);
+                if (next) setLanguage(next);
+              }}
+            >
+              {LANGUAGES.map((code) => (
+                <option key={code} value={code} lang={code}>
+                  {LANGUAGE_NAMES[code]}
+                </option>
+              ))}
             </select>
           </Field>
           <Field label="Interface theme preference">

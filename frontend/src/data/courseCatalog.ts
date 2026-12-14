@@ -11,6 +11,10 @@ export interface CourseSummary {
   description: string;
   lessons: number;
   minutes: number;
+  /** The text in each translated language, by language code. */
+  localized: Partial<
+    Record<string, { title: string; category: string; description: string }>
+  >;
 }
 
 export const COURSE_CATALOG: CourseSummary[] = [
@@ -21,6 +25,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Turn an interesting topic into a focused question, a useful literature review, and a realistic research proposal.",
     lessons: 6,
     minutes: 39,
+    localized: {"es":{"title":"Crear su primer proyecto de investigación","category":"Fundamentos","description":"Convertir un tema interesante en una cuestión enfocada, una revisión útil de la literatura, y una propuesta de investigación realista."},"id":{"title":"Buat proyek penelitian pertama Anda","category":"Dasar-dasar","description":"Mengubah topik menarik menjadi pertanyaan fokus, tinjauan literatur yang berguna, dan proposal penelitian yang realistis."},"ja":{"title":"最初の研究プロジェクトを作成する","category":"基礎","description":"興味深いトピックを集中した質問、有用な文献レビュー、および現実的な研究提案に変えます。"},"ru":{"title":"Создайте свой первый исследовательский проект","category":"Основы","description":"Превратите интересную тему в сфокусированный вопрос, полезный обзор литературы и реалистичное исследовательское предложение."},"zh":{"title":"创建您的第一个研究项目","category":"基础","description":"把一个有趣的话题变成一个突出重点的问题,一个有用的文献评论,以及一个现实的研究建议."}},
   },
   {
     id: "research-step-by-step",
@@ -29,6 +34,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Move from a proposal to a documented study, a careful analysis, and a research paper someone else can follow.",
     lessons: 6,
     minutes: 42,
+    localized: {"es":{"title":"Hacer investigación, paso a paso","category":"Flujo de trabajo de investigación","description":"Pasar de una propuesta a un estudio documentado, un análisis cuidadoso, y un artículo de investigación que alguien más puede seguir."},"id":{"title":"Lakukan penelitian, langkah demi langkah","category":"Alur kerja penelitian","description":"Pindah dari proposal ke penelitian yang didokumentasikan, analisis yang cermat, dan artikel penelitian yang orang lain bisa ikuti."},"ja":{"title":"研究をステップバイステップで進める","category":"研究ワークフロー","description":"提案から文書化された研究、慎重な分析、研究論文に他者が従うことができる。"},"ru":{"title":"Исследование шаг за шагом","category":"Ход исследования","description":"Перейдите от предложения к документальному исследованию, тщательному анализу и исследовательской статье, которой может следовать кто-то другой."},"zh":{"title":"一步一步做研究","category":"研究工作流程","description":"从提案到有文献记载的研究,仔细的分析,还有别人可以遵循的研究论文."}},
   },
   {
     id: "website-tutorial",
@@ -37,6 +43,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Walk through your first search, understand the answers, inspect the source papers, and refine your next question.",
     lessons: 6,
     minutes: 29,
+    localized: {"es":{"title":"Empieza con Recommendica","category":"Tutorial del sitio web","description":"Camine por su primera búsqueda, entienda las respuestas, inspeccione los artículos de la fuente y refina su próxima pregunta."},"id":{"title":"Mulailah dengan Recommendica","category":"Tutorial situs web","description":"Berjalan melalui pencarian pertama Anda, memahami jawaban, memeriksa artikel sumber, dan memperbaiki pertanyaan berikutnya."},"ja":{"title":"Recommendicaを始めよう","category":"ウェブサイトのチュートリアル","description":"あなたの最初の検索を通過し、回答を理解し、ソース研究論文を検査し、次の質問を精製します。"},"ru":{"title":"Начать работу с Recommendica","category":"Руководство по сайту","description":"Пройдите свой первый поиск, поймите ответы, проверьте исходные статьи и уточните свой следующий вопрос."},"zh":{"title":"Recommendica 入门","category":"网站教程","description":"通过你的第一次搜索,了解答案,检查源研究论文,完善你的下一个问题."}},
   },
   {
     id: "read-research",
@@ -45,6 +52,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Find a paper's main idea, examine its methods and results, and take notes that preserve the meaning of the evidence.",
     lessons: 6,
     minutes: 38,
+    localized: {"es":{"title":"Leer investigación con confianza","category":"Lectura crítica","description":"Encuentre la idea principal de un artículo, examine sus métodos y resultados, y tome notas que preserven el significado de la evidencia."},"id":{"title":"Baca penelitian dengan keyakinan","category":"Membaca kritis","description":"Cari ide utama sebuah artikel, periksa metode dan hasilnya, dan catat bahwa menyimpan arti dari bukti."},"ja":{"title":"自信を持って研究を読む","category":"批判的読解","description":"研究論文の主な考えを見つけて、その方法と結果を確認し、証拠の意味を維持するメモを取ります。"},"ru":{"title":"Читайте исследования с уверенностью","category":"Критическое чтение","description":"Найдите основную идею статьи, изучите ее методы и результаты и сделайте заметки, которые сохраняют смысл доказательств."},"zh":{"title":"自信地阅读研究","category":"批判性阅读","description":"找一份研究论文的主要想法,检查其方法和结果,并作出保留证据含义的笔记."}},
   },
   {
     id: "systematic-review",
@@ -53,6 +61,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Plan, search, screen, appraise, and synthesize a body of research with methods another team could repeat.",
     lessons: 6,
     minutes: 44,
+    localized: {"es":{"title":"Revisar la literatura sistemáticamente","category":"Síntesis de la evidencia","description":"Planear, buscar, revisar, evaluar y sintetizar un cuerpo de investigación con métodos que otro equipo podría repetir."},"id":{"title":"Tinjau literatur secara sistematis","category":"Sintesis bukti","description":"Rencana, pencarian, layar, apkup, dan sintesis tubuh penelitian dengan metode tim lain bisa berulang."},"ja":{"title":"文献を体系的にレビューする","category":"エビデンスの統合","description":"計画、検索、画面、評価、およびメソッド別のチームとの研究の体を合成することで、繰り返すことができます。"},"ru":{"title":"Систематический обзор литературы","category":"Синтез доказательств","description":"Планируйте, ищите, экранируйте, оценивайте и синтезируйте результаты исследований с помощью методов, которые может повторить другая команда."},"zh":{"title":"系统地审查文献","category":"证据综合","description":"计划、搜索、筛选、评估和综合一组研究,再由另一团队重复。"}},
   },
   {
     id: "statistics-essentials",
@@ -61,6 +70,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Describe data, quantify uncertainty, and read p-values, effect sizes, and regressions without the classic misinterpretations.",
     lessons: 6,
     minutes: 44,
+    localized: {"es":{"title":"Entender la estadística","category":"Datos y estadística","description":"Describir datos, cuantificar la incertidumbre y leer valores p, tamaños de efectos y regresiones sin las interpretaciones erróneas clásicas."},"id":{"title":"Memahami statistik","category":"Data & statistik","description":"Jelaskan data, mengukur ketidakpastian, dan membaca nilai-nilai p-, efek ukuran, dan penyesalan tanpa interpretasi klasik."},"ja":{"title":"統計を理解する","category":"データと統計","description":"データの記述、不確実性を定量化し、p値、効果サイズ、およびレグレッションを古典的な誤解釈なしで読みます。"},"ru":{"title":"Понять смысл статистики","category":"Данные и статистика","description":"Описывать данные, количественно оценивать неопределенность и читать p-значения, размеры эффектов и регрессии без классических неправильных интерпретаций."},"zh":{"title":"读懂统计","category":"数据与统计","description":"描述数据,量化不确定性,并读出p值,效果大小,回归,而不会出现经典的误解."}},
   },
   {
     id: "write-paper",
@@ -69,6 +79,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Turn finished research into a clear paper: one message, a focused introduction, checkable methods and results, an honest discussion, and an abstract that stands alone.",
     lessons: 6,
     minutes: 41,
+    localized: {"es":{"title":"Escribe un artículo de investigación","category":"Redacción académica","description":"Convierta la investigación final en un artículo claro: un mensaje, una introducción enfocada, métodos y resultados verificables, una discusión honesta, y un resumen que permanece solo."},"id":{"title":"Menulis artikel penelitian","category":"Penulisan akademik","description":"Mengubah penelitian selesai menjadi artikel yang jelas: satu pesan, pengenalan fokus, metode dan hasil yang bisa diperiksa, diskusi yang jujur, dan abstrak yang berdiri sendiri."},"ja":{"title":"研究論文を書く","category":"アカデミックライティング","description":"完成した研究をクリアな研究論文に変える:一つのメッセージ、焦点を絞った導入、チェック可能な方法と結果、正直な議論、そして単独で立っている抽象。"},"ru":{"title":"Написать исследовательскую статью","category":"Академическое письмо","description":"Превратите законченное исследование в четкую статью: одно сообщение, целенаправленное введение, проверяемые методы и результаты, честное обсуждение и реферат, который стоит особняком."},"zh":{"title":"写一篇研究论文","category":"学术写作","description":"将完成的研究变成一份明确的研究论文:一个信息,一个集中的介绍,可核查的方法和结果,一个诚实的讨论,一个孤立的抽象."}},
   },
   {
     id: "latex-essentials",
@@ -77,6 +88,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Learn the LaTeX you need for a paper: structure, equations, figures and tables, BibTeX citations, importing existing work into Write, and fixing common errors.",
     lessons: 6,
     minutes: 40,
+    localized: {"es":{"title":"Escribe artículos en LaTeX","category":"Herramientas de escritura","description":"Aprenda el LaTeX que necesita para un artículo: estructura, ecuaciones, figuras y tablas, citas BibTeX, importación de trabajo existente en Escribir, y fijación de errores comunes."},"id":{"title":"Menulis artikel dengan LaTeX","category":"Alat menulis","description":"Pelajari LaTeX yang Anda butuhkan untuk sebuah artikel: struktur, persamaan, angka, dan tabel, kutipan BibTeX, mengimpor pekerjaan yang ada ke dalam Menulis, dan memperbaiki kesalahan umum."},"ja":{"title":"LaTeXで研究論文を書く","category":"執筆ツール","description":"研究論文に必要なLaTeX:構造、方程式、図表、BibTeXの引用、既存の作業を書き込みにインポートし、一般的なエラーを修正します。"},"ru":{"title":"Пишите статьи в LaTeX","category":"Инструменты для письма","description":"Изучите LaTeX, который вам нужен для статьи: структура, уравнения, цифры и таблицы, цитаты из BibTeX, импорт существующих работ в Write и исправление распространенных ошибок."},"zh":{"title":"用 LaTeX 写论文","category":"写作工具","description":"学习 LaTeX 您需要一份研究论文 : 结构、 方程式、 数字和表格、 BibTeX 引用、 将已有的工作导入到 Write 中, 以及修正常见错误。"}},
   },
   {
     id: "publish-research",
@@ -85,6 +97,7 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Choose a trustworthy venue, prepare a complete submission, agree authorship, work through peer review, and share your work openly.",
     lessons: 6,
     minutes: 40,
+    localized: {"es":{"title":"Publicar y compartir su investigación","category":"Publicación","description":"Elige un lugar confiable, prepara una presentación completa, acepta la autoría, trabaja a través de revisión por pares y comparte tu trabajo abiertamente."},"id":{"title":"Terbitkan dan bagikan penelitian Anda","category":"Penerbitan","description":"Pilih tempat yang dapat dipercaya, siapkan penyerahan lengkap, setuju otorship, bekerja melalui review rekan, dan berbagi pekerjaan Anda secara terbuka."},"ja":{"title":"研究の公開と共有","category":"出版","description":"信頼できる場所を選択し、完全な投稿を準備し、著者シップに同意し、同僚のレビューを通して作業を行い、あなたの仕事をオープンに共有します。"},"ru":{"title":"Опубликуйте и поделитесь своими исследованиями","category":"Публикация","description":"Выберите надежное место, подготовьте полное представление, согласуйте авторство, работайте через экспертную оценку и открыто делитесь своей работой."},"zh":{"title":"出版和分享你的研究成果","category":"出版","description":"选择值得信赖的地点,准备完整的呈文,同意作者身份,通过同行评审工作,公开分享你的工作."}},
   },
   {
     id: "ai-in-research",
@@ -93,5 +106,6 @@ export const COURSE_CATALOG: CourseSummary[] = [
     description: "Get real help from AI tools without fabricated citations, leaked data, hidden use, or irreproducible methods.",
     lessons: 6,
     minutes: 38,
+    localized: {"es":{"title":"Usar la IA de forma responsable en la investigación","category":"Integridad de la investigación","description":"Obtenga ayuda real de herramientas de inteligencia artificial sin citas fabricadas, datos filtrados, uso oculto o métodos irreproducibles."},"id":{"title":"Menggunakan AI secara bertanggung jawab dalam penelitian","category":"Integritas penelitian","description":"Dapatkan bantuan nyata dari alat AI tanpa kutipan palsu, data bocor, penggunaan tersembunyi, atau metode yang tidak dapat direproduksi."},"ja":{"title":"AIを研究で責任をもって使用","category":"研究公正","description":"製造された引用、漏れたデータ、隠し使用、または不可解な方法なしでAIツールから本当の助けを得る。"},"ru":{"title":"Используйте ИИ ответственно в исследованиях","category":"Научная добросовестность","description":"Получите реальную помощь от инструментов ИИ без сфабрикованных цитат, утечек данных, скрытого использования или невоспроизводимых методов."},"zh":{"title":"在研究中负责任地使用 AI","category":"科研诚信","description":"获得AI工具的真正帮助,无需编造引用,泄露数据,隐藏使用,或无法制作的方法."}},
   },
 ];

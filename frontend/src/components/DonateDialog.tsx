@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { initializePaddle, type Paddle } from "@paddle/paddle-js";
 import { DonationCheckout, DonationSettings } from "../interface";
 import { CrossIcon, HeartIcon, SpinnerIcon } from "./Icons";
+import { LANGUAGE_TAGS, useTranslation } from "../i18n.ts";
 
 /**
  * Paddle.js is a CDN-loaded singleton, so the instance is memoised at module
@@ -65,6 +66,7 @@ interface DonateDialogProps {
  * — this form deliberately asks for none of them.
  */
 function DonateDialog({ settings, onClose }: DonateDialogProps) {
+  const { t, language } = useTranslation();
   const [amount, setAmount] = useState(settings.presets[0] ?? "5");
   const [currency, setCurrency] = useState(settings.currency);
   const [message, setMessage] = useState("");
@@ -114,11 +116,11 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
 
     const parsed = Number(amount);
     if (!Number.isFinite(parsed) || parsed <= 0) {
-      setError("Enter an amount.");
+      setError(t("donate.error_enter_amount"));
       return;
     }
     if (parsed < min || parsed > max) {
-      setError(`Choose an amount between ${min} and ${max} ${currency}.`);
+      setError(t("donate.error_range", { min, max, currency }));
       return;
     }
 
@@ -133,7 +135,7 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
         throw new Error(
-          errorMessage(payload, `Could not start the checkout (${response.status}).`)
+          errorMessage(payload, t("donate.error_checkout_status", { status: response.status }))
         );
       }
 
@@ -152,10 +154,10 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
         setPhase("form");
         return;
       }
-      throw new Error("The payment window could not be opened. Please try again.");
+      throw new Error(t("donate.error_window"));
     } catch (err) {
       setPhase("form");
-      setError(err instanceof Error ? err.message : "Could not start the checkout.");
+      setError(err instanceof Error ? err.message : t("donate.error_checkout"));
     }
   };
 
@@ -168,6 +170,8 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
     >
       <div
         className="donate-dialog"
+        // Translated even over English-only views, so it names its own language.
+        lang={LANGUAGE_TAGS[language]}
         role="dialog"
         aria-modal="true"
         aria-labelledby="donate-title"
@@ -176,7 +180,7 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
           type="button"
           className="donate-close"
           onClick={onClose}
-          aria-label="Close donation dialog"
+          aria-label={t("donate.close_label")}
         >
           <CrossIcon size={18} />
         </button>
@@ -185,30 +189,23 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
           <div className="donate-thanks">
             <HeartIcon size={32} className="donate-thanks-icon" />
             <h2 id="donate-title" className="donate-title">
-              Thank you
+              {t("donate.thanks.title")}
             </h2>
-            <p className="donate-lede">
-              Your receipt is on its way by email. Every contribution goes
-              straight into the retrieval and model costs behind each search.
-            </p>
+            <p className="donate-lede">{t("donate.thanks.lede")}</p>
             <button type="button" className="primary-button" onClick={onClose}>
-              Back to Recommendica
+              {t("donate.thanks.back")}
             </button>
           </div>
         ) : (
           <form onSubmit={submit}>
             <h2 id="donate-title" className="donate-title">
               <HeartIcon size={20} />
-              <span>Support Recommendica</span>
+              <span>{t("donate.title")}</span>
             </h2>
-            <p className="donate-lede">
-              Recommendica is free and has no accounts or ads. Every search runs
-              real embedding and language-model calls — a donation keeps them
-              running. It buys no features and unlocks nothing.
-            </p>
+            <p className="donate-lede">{t("donate.lede")}</p>
 
             <fieldset className="donate-amounts" disabled={phase === "submitting"}>
-              <legend className="donate-label">Amount</legend>
+              <legend className="donate-label">{t("donate.amount_label")}</legend>
               {settings.presets.map((preset) => (
                 <button
                   key={preset}
@@ -225,7 +222,7 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
             <div className="donate-row">
               <div className="donate-field">
                 <label className="donate-label" htmlFor="donate-amount">
-                  Or enter your own
+                  {t("donate.own_amount")}
                 </label>
                 <input
                   id="donate-amount"
@@ -240,14 +237,18 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
                   aria-describedby="donate-bounds"
                 />
                 <p className="donate-hint" id="donate-bounds">
-                  Between {settings.min_amount} and {settings.max_amount} {currency}.
+                  {t("donate.range_text", {
+                    min: settings.min_amount,
+                    max: settings.max_amount,
+                    currency,
+                  })}
                 </p>
               </div>
 
               {settings.currencies.length > 1 && (
                 <div className="donate-field donate-field-currency">
                   <label className="donate-label" htmlFor="donate-currency">
-                    Currency
+                    {t("donate.currency_label")}
                   </label>
                   <select
                     id="donate-currency"
@@ -268,7 +269,7 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
 
             <div className="donate-field">
               <label className="donate-label" htmlFor="donate-message">
-                Note (optional)
+                {t("donate.note_label")}
               </label>
               <input
                 id="donate-message"
@@ -277,7 +278,7 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
                 maxLength={280}
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
-                placeholder="Anything you'd like us to know"
+                placeholder={t("donate.note_placeholder")}
                 disabled={phase === "submitting"}
               />
             </div>
@@ -298,18 +299,17 @@ function DonateDialog({ settings, onClose }: DonateDialogProps) {
                   <SpinnerIcon size={16} className="button-spinner" />
                 )}
                 <span>
-                  {phase === "submitting" ? "Opening checkout…" : "Continue to payment"}
+                  {phase === "submitting" ? t("donate.opening_checkout") : t("donate.continue_payment")}
                 </span>
               </button>
               <button type="button" className="ghost-button" onClick={onClose}>
-                Not now
+                {t("donate.not_now")}
               </button>
             </div>
 
             <p className="donate-foot">
-              Payments are handled by Paddle, the merchant of record. Card
-              details never reach this site.
-              {settings.environment === "sandbox" && " Sandbox mode — no real charge."}
+              {t("donate.footnote")}
+              {settings.environment === "sandbox" && ` ${t("donate.sandbox_note")}`}
             </p>
           </form>
         )}

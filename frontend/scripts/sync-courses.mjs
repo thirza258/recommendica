@@ -1,23 +1,32 @@
-// Regenerates everything derived from the curriculum in src/data/courses.ts:
+// Regenerates everything derived from the curriculum in src/data/courses.ts
+// and its translations in src/data/curriculum/translations/:
 //
 //   - src/data/courseCatalog.ts: the lightweight summary the landing page
 //     imports, so the main bundle does not carry every lesson's text;
 //   - the per-course <url> sections of public/sitemap.xml and
-//     public/sitemap-courses.xml, and their dates in public/sitemap-index.xml;
+//     public/sitemap-courses.xml, one entry per page per language, each with
+//     the page's full hreflang set; the catalog's entries ("/courses" and
+//     "/<code>/courses"); and the sitemaps' dates in public/sitemap-index.xml;
 //   - the same sections inside the backend's sitemap strings
 //     (../backend/recommendica/urls.py), when the backend is checked out.
 //
 // Run `npm run courses:sync` after adding, removing, or retiming a course or
-// lesson. `npm run courses:sync -- --check` only reports stale files, and the
+// lesson, and after `npm run translate`. `npm run courses:sync -- --check` only reports stale files, and the
 // curriculum tests fail while any file is stale.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { COURSES } from "../src/data/courses.ts";
+import { localizeCourses } from "../src/data/courseText.ts";
+import {
+  LANGUAGES,
+  SITE_ORIGIN as SITE,
+  hreflangCluster,
+  localizedPath,
+} from "../src/languages.ts";
 
-const SITE = "https://recommendica.nevatal.id";
 /** Bump when course content changes so crawlers revisit the course pages. */
-export const COURSES_LASTMOD = "2026-11-09T00:00:00+00:00";
+export const COURSES_LASTMOD = "2026-12-14T00:00:00+00:00";
 
 const frontend = new URL("../", import.meta.url);
 const fromFrontend = (relative) => fileURLToPath(new URL(relative, frontend));
@@ -30,20 +39,45 @@ const SITEMAP_FILES = [
 const SITEMAP_INDEX = fromFrontend("public/sitemap-index.xml");
 const BACKEND_URLS = fromFrontend("../backend/recommendica/urls.py");
 const BACKEND_SITEMAPS = ["SITEMAP_XML_CONTENT", "SITEMAP_COURSES_XML_CONTENT"];
+const TRANSLATIONS = fromFrontend("src/data/curriculum/translations/");
 
-export function courseSummaries(courses = COURSES) {
-  return courses.map((course) => ({
+/** Each translated language's string table, as `npm run translate` wrote it. */
+export function translationTables() {
+  const tables = {};
+  for (const code of LANGUAGES) {
+    const file = `${TRANSLATIONS}${code}.json`;
+    if (code !== "en" && existsSync(file)) tables[code] = JSON.parse(readFileSync(file, "utf8"));
+  }
+  return tables;
+}
+
+export function courseSummaries(courses = COURSES, tables = translationTables()) {
+  const localized = Object.entries(tables).map(([code, table]) => [
+    code,
+    localizeCourses(courses, table),
+  ]);
+  return courses.map((course, index) => ({
     id: course.id,
     title: course.title,
     category: course.category,
     description: course.description,
     lessons: course.lessons.length,
     minutes: course.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0),
+    localized: Object.fromEntries(
+      localized.map(([code, list]) => [
+        code,
+        {
+          title: list[index].title,
+          category: list[index].category,
+          description: list[index].description,
+        },
+      ]),
+    ),
   }));
 }
 
-export function catalogModule(courses = COURSES) {
-  const entries = courseSummaries(courses).map((summary) => {
+export function catalogModule(courses = COURSES, tables = translationTables()) {
+  const entries = courseSummaries(courses, tables).map((summary) => {
     const fields = Object.entries(summary).map(
       ([key, value]) => `    ${key}: ${JSON.stringify(value)},`,
     );
@@ -63,6 +97,10 @@ export function catalogModule(courses = COURSES) {
     "  description: string;",
     "  lessons: number;",
     "  minutes: number;",
+    "  /** The text in each translated language, by language code. */",
+    "  localized: Partial<",
+    "    Record<string, { title: string; category: string; description: string }>",
+    "  >;",
     "}",
     "",
     "export const COURSE_CATALOG: CourseSummary[] = [",
@@ -72,17 +110,26 @@ export function catalogModule(courses = COURSES) {
   ].join("\n");
 }
 
-function urlEntry(loc, priority) {
-  return [
-    "  <url>",
-    `    <loc>${loc}</loc>`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${loc}" />`,
-    `    <xhtml:link rel="alternate" hreflang="en" href="${loc}" />`,
-    `    <lastmod>${COURSES_LASTMOD}</lastmod>`,
-    "    <changefreq>monthly</changefreq>",
-    `    <priority>${priority}</priority>`,
-    "  </url>",
-  ].join("\n");
+function alternateLines(path) {
+  return hreflangCluster(path).map(
+    ([hreflang, href]) =>
+      `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`,
+  );
+}
+
+/** One <url> per language for the page at path, each listing all of them. */
+function urlEntries(path, priority, changefreq = "monthly") {
+  return LANGUAGES.map((code) =>
+    [
+      "  <url>",
+      `    <loc>${SITE}${localizedPath(path, code)}</loc>`,
+      ...alternateLines(path),
+      `    <lastmod>${COURSES_LASTMOD}</lastmod>`,
+      `    <changefreq>${changefreq}</changefreq>`,
+      `    <priority>${priority}</priority>`,
+      "  </url>",
+    ].join("\n"),
+  );
 }
 
 function sectionRule(label) {
@@ -96,9 +143,9 @@ export function courseSections(courses = COURSES) {
     .map((course, index) =>
       [
         sectionRule(`Course ${index + 1}: ${course.title}`),
-        urlEntry(`${SITE}/courses/${course.id}`, "0.8"),
-        ...course.lessons.map((lesson) =>
-          urlEntry(`${SITE}/courses/${course.id}/${lesson.id}`, "0.7"),
+        ...urlEntries(`/courses/${course.id}`, "0.8"),
+        ...course.lessons.flatMap((lesson) =>
+          urlEntries(`/courses/${course.id}/${lesson.id}`, "0.7"),
         ),
       ].join("\n"),
     )
@@ -120,10 +167,32 @@ export function syncSitemap(xml, courses = COURSES) {
   const following = xml.slice(start + end.index + 1);
   const gap = following.startsWith("</urlset>") ? "\n" : "\n\n";
   const synced = xml.slice(0, start) + courseSections(courses) + gap + following;
-  return bumpLastmod(synced, `${SITE}/courses`);
+  return syncCatalog(bumpLastmod(synced, `${SITE}/courses`));
 }
 
 const escapeRegExp = (text) => text.replace(/[.*+?^$()|[\]{}\\]/g, "\\$&");
+
+/**
+ * Gives the English catalog entry the catalog's full hreflang set and puts
+ * the translated catalogs' entries right after it, replacing any already
+ * there.
+ */
+function syncCatalog(xml) {
+  const translated = new RegExp(
+    `\\n  <url>\\n    <loc>${escapeRegExp(SITE)}/(?:${LANGUAGES.join("|")})/courses</loc>[\\s\\S]*?</url>`,
+    "g",
+  );
+  const english = new RegExp(
+    `(  <url>\\n    <loc>${escapeRegExp(`${SITE}/courses`)}</loc>\\n)(?:    <xhtml:link [^\\n]*\\n)*([\\s\\S]*?</url>)`,
+  );
+  const cleaned = xml.replace(translated, "");
+  if (!english.test(cleaned)) throw new Error("Sitemap has no /courses entry.");
+  return cleaned.replace(english, (_, open, rest) => {
+    const entry = `${open}${alternateLines("/courses").join("\n")}\n${rest}`;
+    const others = urlEntries("/courses", "0.8", "weekly").slice(1);
+    return [entry, ...others].join("\n");
+  });
+}
 
 /** Moves an entry's <lastmod> forward to COURSES_LASTMOD, never backward. */
 function bumpLastmod(xml, loc) {

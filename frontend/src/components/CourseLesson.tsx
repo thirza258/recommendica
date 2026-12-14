@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import type { Course, CourseLesson } from "../data/courses";
+import { useTranslation } from "../i18n";
 import { lessonHref, lessonKey } from "../learning";
 import {
   ArrowRightIcon,
@@ -27,6 +28,7 @@ function CourseLessonReader({
   const [answer, setAnswer] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const nextLessonRef = useRef<HTMLAnchorElement>(null);
+  const { t } = useTranslation();
   const index = course.lessons.findIndex((item) => item.id === lesson.id);
   const isComplete = completed.includes(lessonKey(course.id, lesson.id));
   const completedCount = course.lessons.filter((item) =>
@@ -40,24 +42,27 @@ function CourseLessonReader({
 
   return (
     <>
-      <nav className="learning-breadcrumb" aria-label="Breadcrumb">
-        <a href="#courses">All courses</a>
+      <nav className="learning-breadcrumb" aria-label={t("courses.breadcrumb")}>
+        <a href="#courses">{t("courses.all_courses")}</a>
         <ChevronRightIcon />
         <span>{course.title}</span>
       </nav>
       <div className="lesson-layout">
-        <aside className="course-outline" aria-label="Course outline">
+        <aside className="course-outline" aria-label={t("courses.outline")}>
           <p className="learning-eyebrow">{course.category}</p>
           <h2>{course.title}</h2>
           <p className="course-outline-progress">
-            {completedCount} of {course.lessons.length} lessons completed
+            {t("courses.progress_count", {
+              done: completedCount,
+              total: course.lessons.length,
+            })}
           </p>
           <progress
-            aria-label={`${course.title} completion`}
+            aria-label={t("courses.completion_label", { title: course.title })}
             value={completedCount}
             max={course.lessons.length}
           />
-          <nav aria-label="Lessons">
+          <nav aria-label={t("courses.lessons_nav")}>
             <ol>
               {course.lessons.map((item, lessonIndex) => {
                 const done = completed.includes(lessonKey(course.id, item.id));
@@ -79,7 +84,8 @@ function CourseLessonReader({
                       <span>
                         {item.title}
                         <small>
-                          {item.minutes} min{done ? " · Completed" : ""}
+                          {t("courses.minutes", { count: item.minutes })}
+                          {done ? ` · ${t("courses.completed")}` : ""}
                         </small>
                       </span>
                     </a>
@@ -88,17 +94,18 @@ function CourseLessonReader({
               })}
             </ol>
           </nav>
-          <p className="course-outline-tip">
-            Read, try the exercise, then check your understanding. You can
-            revisit any lesson.
-          </p>
+          <p className="course-outline-tip">{t("courses.outline_tip")}</p>
         </aside>
 
         <article className="lesson-article">
           <header className="lesson-header">
             <p className="learning-eyebrow">
-              Lesson {index + 1} of {course.lessons.length}{" "}
-              <span aria-hidden="true">/</span> {lesson.minutes} min
+              {t("courses.lesson_of", {
+                number: index + 1,
+                total: course.lessons.length,
+              })}{" "}
+              <span aria-hidden="true">/</span>{" "}
+              {t("courses.minutes", { count: lesson.minutes })}
             </p>
             <h1 id="learning-heading" tabIndex={-1}>
               {lesson.title}
@@ -118,8 +125,11 @@ function CourseLessonReader({
               )}
             </section>
           ))}
-          <aside className="lesson-example" aria-label="Worked example">
-            <p className="learning-eyebrow">In practice</p>
+          <aside
+            className="lesson-example"
+            aria-label={t("courses.worked_example")}
+          >
+            <p className="learning-eyebrow">{t("courses.in_practice")}</p>
             <h2>{lesson.example.title}</h2>
             <p>{lesson.example.text}</p>
           </aside>
@@ -128,9 +138,9 @@ function CourseLessonReader({
             aria-labelledby="exercise-heading"
           >
             <p className="learning-eyebrow">
-              <GraduationCapIcon size={18} /> Make it yours
+              <GraduationCapIcon size={18} /> {t("courses.make_it_yours")}
             </p>
-            <h2 id="exercise-heading">A small exercise</h2>
+            <h2 id="exercise-heading">{t("courses.exercise_heading")}</h2>
             <p>{lesson.exercise}</p>
             {practicePrompt && (
               <button
@@ -138,7 +148,7 @@ function CourseLessonReader({
                 type="button"
                 onClick={() => onSearch(practicePrompt)}
               >
-                Try this in search <ArrowRightIcon />
+                {t("courses.try_in_search")} <ArrowRightIcon />
               </button>
             )}
           </section>
@@ -149,7 +159,9 @@ function CourseLessonReader({
               if (answer !== null) setChecked(true);
             }}
           >
-            <p className="learning-eyebrow">Check your understanding</p>
+            <p className="learning-eyebrow">
+              {t("courses.check_understanding")}
+            </p>
             <fieldset aria-describedby={checked ? "quiz-feedback" : undefined}>
               <legend>{lesson.quiz.question}</legend>
               {lesson.quiz.options.map((option, optionIndex) => (
@@ -176,7 +188,7 @@ function CourseLessonReader({
               className="ghost-button"
               disabled={answer === null}
             >
-              Check answer
+              {t("courses.check_answer")}
             </button>
             {checked && (
               <div
@@ -185,7 +197,7 @@ function CourseLessonReader({
                 role="status"
               >
                 <strong>
-                  {passed ? "That’s right." : "Not quite. Take another look."}
+                  {passed ? t("courses.correct") : t("courses.incorrect")}
                 </strong>
                 <p>{lesson.quiz.explanation}</p>
               </div>
@@ -194,8 +206,7 @@ function CourseLessonReader({
           <div className="lesson-completion" aria-live="polite">
             {isComplete ? (
               <p className="learning-completed">
-                <CheckIcon size={20} /> Lesson completed. You can review it
-                anytime.
+                <CheckIcon size={20} /> {t("courses.lesson_completed")}
               </p>
             ) : (
               <>
@@ -208,12 +219,10 @@ function CourseLessonReader({
                     nextLessonRef.current?.focus();
                   }}
                 >
-                  Mark lesson complete <CheckIcon size={18} />
+                  {t("courses.mark_complete")} <CheckIcon size={18} />
                 </button>
                 <p>
-                  {passed
-                    ? "Finished the exercise? Save your progress and continue."
-                    : "Answer the knowledge check correctly to mark this lesson complete."}
+                  {passed ? t("courses.passed_hint") : t("courses.quiz_hint")}
                 </p>
               </>
             )}
@@ -225,36 +234,41 @@ function CourseLessonReader({
             >
               <GraduationCapIcon size={28} />
               <h2 id="course-finished-heading">
-                Course complete. Put it into practice.
+                {t("courses.finished_heading")}
               </h2>
-              <p>
-                You’ve worked through every lesson in {course.title}. Bring your
-                new skills to your next research question.
-              </p>
+              <p>{t("courses.finished_body", { title: course.title })}</p>
               <a href="#courses" className="learning-text-link">
-                Explore the other courses <ArrowRightIcon />
+                {t("courses.explore_other")} <ArrowRightIcon />
               </a>
             </section>
           )}
-          <nav className="lesson-pagination" aria-label="Lesson navigation">
+          <nav
+            className="lesson-pagination"
+            aria-label={t("courses.lesson_navigation")}
+          >
             {previous ? (
-              <a href={lessonHref(course.id, previous.id)}>← Previous lesson</a>
+              <a href={lessonHref(course.id, previous.id)}>
+                ← {t("courses.previous_lesson")}
+              </a>
             ) : (
-              <a href="#courses">← All courses</a>
+              <a href="#courses">← {t("courses.all_courses")}</a>
             )}
             {next ? (
               <a ref={nextLessonRef} href={lessonHref(course.id, next.id)}>
-                Next lesson <ArrowRightIcon />
+                {t("courses.next_lesson")} <ArrowRightIcon />
               </a>
             ) : (
               <a ref={nextLessonRef} href="#courses">
-                Back to courses <ArrowRightIcon />
+                {t("courses.back_to_courses")} <ArrowRightIcon />
               </a>
             )}
           </nav>
           {course.resources.length > 0 && (
-            <aside className="lesson-resources" aria-label="Further reading">
-              <h2>Continue reading</h2>
+            <aside
+              className="lesson-resources"
+              aria-label={t("courses.further_reading")}
+            >
+              <h2>{t("courses.continue_reading")}</h2>
               <ul>
                 {course.resources.map((resource) => (
                   <li key={resource.url}>
@@ -263,11 +277,12 @@ function CourseLessonReader({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {resource.title}
+                      {/* Titles of English pages; never translated. */}
+                      <span lang="en">{resource.title}</span>
                       <ExternalLinkIcon />
                       <span className="visually-hidden">
                         {" "}
-                        (opens in a new tab)
+                        {t("courses.new_tab")}
                       </span>
                     </a>
                   </li>

@@ -43,11 +43,19 @@ class TestSeoEndpoints(SimpleTestCase):
         }
 
         urls = [elem.text for elem in root.findall("sm:url/sm:loc", namespaces)]
-        self.assertEqual(len(urls), 104)
+        # 38 site pages, plus the course catalog, 10 courses and 60 lessons
+        # in each of 6 languages.
+        self.assertEqual(len(urls), 464)
 
         expected_urls = [
             # Core Application
             "https://recommendica.nevatal.id/",
+            # The landing page in each other language
+            "https://recommendica.nevatal.id/es/",
+            "https://recommendica.nevatal.id/id/",
+            "https://recommendica.nevatal.id/ja/",
+            "https://recommendica.nevatal.id/ru/",
+            "https://recommendica.nevatal.id/zh/",
             "https://recommendica.nevatal.id/search",
             "https://recommendica.nevatal.id/courses",
             "https://recommendica.nevatal.id/write",
@@ -99,6 +107,10 @@ class TestSeoEndpoints(SimpleTestCase):
             "https://recommendica.nevatal.id/courses/publish-research",
             "https://recommendica.nevatal.id/courses/ai-in-research",
             "https://recommendica.nevatal.id/courses/ai-in-research/verify-ai-output",
+            # The courses in each other language
+            "https://recommendica.nevatal.id/id/courses",
+            "https://recommendica.nevatal.id/zh/courses/write-paper",
+            "https://recommendica.nevatal.id/ja/courses/statistics-essentials/p-values",
         ]
 
         for expected in expected_urls:
@@ -122,9 +134,11 @@ class TestSeoEndpoints(SimpleTestCase):
             "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
         }
         urls = [elem.text for elem in root.findall("sm:url/sm:loc", namespaces)]
-        self.assertEqual(len(urls), 71)
+        # The catalog, 10 courses and 60 lessons, in each of 6 languages.
+        self.assertEqual(len(urls), 426)
         self.assertIn("https://recommendica.nevatal.id/courses", urls)
         self.assertIn("https://recommendica.nevatal.id/courses/create-research/research-question", urls)
+        self.assertIn("https://recommendica.nevatal.id/es/courses/create-research/research-question", urls)
         self.assertNotIn("https://recommendica.nevatal.id/", urls)
         self.assertNotIn("https://recommendica.nevatal.id/search", urls)
 

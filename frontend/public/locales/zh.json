@@ -1,124 +1,228 @@
 {
+  "meta": {
+    "title": "Recommendica — AI 论文推荐与有据可依的文献检索",
+    "description": "Recommendica 帮你找到真正回答问题的研究论文：候选论文经过相关性评估，回答基于同行评审文献，每个来源都附有忠实度评分。",
+    "social_description": "提出研究问题，获得仅基于经评估相关论文的回答，并附有来源、作者和忠实度评分。"
+  },
   "landing": {
     "hero": {
-      "heading": "验证来源的文献综合。",
-      "lead": "用自然语言输入复杂的研究问题。Recommendica按科学分类扩展查询，在综合前过滤无关文献，并将生成的每个声明与同行评审文献和arXiv预印本进行核实。",
-      "free_badge": "100% Free & Open Access",
-      "free_badge2": "No Account or Card Required"
+      "heading": "综合科学文献，并提供经过验证的来源标注。",
+      "lead": "用自然语言提出复杂的研究问题。Recommendica 按科学分类体系扩展查询，在综合前过滤无关论文，并将生成的每一项论断与同行评审文献和 arXiv 预印本进行核实。",
+      "free_badge": "100% 免费，开放获取",
+      "free_badge2": "无需账号或银行卡"
     },
     "nav": {
-      "live_preview": "Live Preview",
-      "free_access": "100% Free",
-      "disciplines": "Disciplines",
-      "methodology": "Architecture",
-      "editor_info": "LaTeX Editor",
-      "comparison": "Comparison",
-      "faq": "FAQ"
+      "live_preview": "实时预览",
+      "free_access": "100% 免费",
+      "disciplines": "学科",
+      "methodology": "架构",
+      "courses": "课程",
+      "editor_info": "LaTeX 编辑器",
+      "comparison": "对比",
+      "faq": "常见问题"
     },
     "learning": {
-      "title": "Learn with Recommendica · Academic Courses",
-      "subtitle": "Build your research skills, one lesson at a time."
+      "title": "用 Recommendica 学习 · 学术课程",
+      "subtitle": "一课一课，提升你的研究能力。",
+      "body": "{count}免费,自定进度的课程用交互式的问答:开发可行的问题,系统审查文献,讲解统计,批判地阅读研究,写作,出版,分享你的工作.",
+      "link": "查看课程体系"
     },
     "writing": {
-      "title": "Write with Recommendica · In-Browser LaTeX Studio",
-      "subtitle": "Turn the papers you find into a paper of your own."
+      "title": "用 Recommendica 写作 · 浏览器内 LaTeX 工作室",
+      "subtitle": "把找到的论文，变成你自己的论文。",
+      "body": "一个完整,100%的自由研究论文编辑器:用视觉WYSIWYG或LaTeX源头写上即时的KaTeX预览,内置的BibTeX引文,会议模板,以及PDF导出,设置或收费为零.",
+      "link": "编辑器功能"
     },
     "free_access": {
-      "title": "Open Access Promise · 100% Free",
-      "subtitle": "Completely free forever. No subscriptions, no paywalls, no daily limits, and no account required. Here is exactly what open access means on Recommendica."
+      "title": "开放获取承诺 · 100% 免费",
+      "heading": "Recommendica 到底有多免费？",
+      "subtitle": "永远自由 不订阅,不付费墙,不限日用,不需户口. 这就是Recommendica上开放访问的含义."
     },
     "free_features": {
-      "$0_cost": "$0 Cost",
-      "no_subscriptions": "No Subscriptions or Paid Tiers",
-      "no_subscriptions_desc": "There is no \"Pro\" plan, no credit card prompt, and no 14-day trial that expires. Every search, synthesis, and writing feature is completely free for everyone.",
-      "zero_registration": "Zero Registration or Sign-Up",
-      "zero_registration_desc": "No email collection, no password to create, and no waiting list. You can start searching literature, taking courses, or editing papers the moment you land on the page.",
-      "no_quotas": "No Usage Quotas or Rate Limits",
-      "no_quotas_desc": "Run as many academic queries as you need. There are no daily search caps, token metering, or restricted deep-analysis modes holding back your inquiry.",
-      "full_stack": "Full Stack",
-      "full_stack_desc": "All three academic tools included: grounded multi-paper AI synthesis with verifiable citations, all interactive research courses with self-check quizzes, and the full LaTeX paper studio with camera-ready PDF export.",
-      "private": "Private",
-      "private_desc": "Zero Ads & Local Privacy: No banner advertisements, no sponsored results, and no selling your research queries. Manuscript drafts and course progress stay safely stored in your browser.",
-      "students": "Built for Students & Researchers",
-      "students_desc": "Developed under nevatal.id to tear down paywalls in academic discovery. Voluntary donations exist only to help offset server hosting, never to restrict features."
+      "$0_cost": "费用 $0",
+      "no_subscriptions": "无订阅，无付费套餐",
+      "no_subscriptions_desc": "没有\"Pro\"计划,没有信用卡提示,也没有14天的审判到期. 每一个搜索,综合,和写作的功能都是完全免费的.",
+      "instant_start": "即刻开始",
+      "zero_registration": "无需注册",
+      "zero_registration_desc": "没有邮件收藏, 没有创建密码, 没有等待列表。 你可以开始搜索文献,学习课程,或编辑研究论文 当你降落在页面上的那一刻。",
+      "unlimited": "不限量",
+      "no_quotas": "无使用配额或频率限制",
+      "no_quotas_desc": "随你需要多少学术查询 没有每日的搜索封顶,标志性计量, 或限制的深度分析模式 阻碍你的询问。",
+      "full_stack": "全套功能",
+      "full_stack_title": "三大学术工具全部包含",
+      "full_stack_desc": "基础多研究论文AI合成可核查引文,所有{count}交互式研究课程都有自查试题,完整的LaTeX研究论文工作室有相机准备的PDF导出.",
+      "private": "隐私",
+      "private_title": "零广告，本地隐私",
+      "private_desc": "没有横幅广告, 没有赞助结果, 也不出售你的研究查询。 手稿草稿和课程进度都安全保存在您的浏览器中。",
+      "public_good": "公益",
+      "students": "为学生和研究者打造",
+      "students_desc": "在Nevatal.id下开发,在学术发现中拆掉付费墙. 自愿捐赠的存在只是为了帮助抵消服务器主机,从不限制功能."
     },
     "evidence_demo": {
-      "title": "How Recommendica answers a research inquiry",
-      "subtitle": "Inspect how retrieved candidate literature is evaluated, how claims are mapped back to source text, and how faithfulness is measured."
+      "title": "Recommendica 如何回答研究问题",
+      "subtitle": "考察如何评价检索的候选文献,如何将权利要求映射回源文本,以及如何衡量忠诚度。"
     },
-    "faithfulness": "Faithfulness Score",
+    "faithfulness": "忠实度评分",
     "pipeline_steps": {
-      "step1": "Multi-Vector Query Expansion",
-      "step1_desc": "Your question is expanded using HyDE (Hypothetical Document Embeddings) and step-back prompting. This bridges nomenclature variations and captures differently phrased literature across interdisciplinary databases.",
-      "step2": "Autonomous Relevance Filtration",
-      "step2_desc": "An autonomous relevance agent scores candidate papers against the inquiry. Off-topic candidates are pruned. If insufficient evidence survives, the system automatically refines search parameters instead of guessing.",
-      "step3": "Clustered Concurrent Synthesis",
-      "step3_desc": "Surviving literature is grouped into coherent semantic clusters and synthesized concurrently. Findings stream token-by-token with zero buffering delay, paired directly with complete bibliographic citations.",
-      "step4": "Claim-Level Verification & Scoring",
-      "step4_desc": "Every generated assertion is decomposed into atomic claims and cross-examined against source text offsets. An empirical faithfulness score quantifies adherence to cited literature."
+      "title": "四阶段有据检索流程",
+      "subtitle": "Recommendica如何防止幻觉,并确保每个步骤都有经过核实的书目来源.",
+      "step1": "多向量查询扩展",
+      "step1_desc": "您的问题使用 HyDE( Hypothetical Document Embeddings) 和后退提示来扩展。 这种桥梁的术语变化和从跨学科数据库中获取不同措辞的文献。",
+      "step2": "自主相关性筛选",
+      "step2_desc": "一个自主相关代理人对候选人的研究论文进行评分,反对调查。 非专题候选人被查处。 如果证据不足存活下来,系统会自动完善搜索参数而不是猜测.",
+      "step3": "分簇并行综合",
+      "step3_desc": "幸存的文献被组合成连贯的语义集群并同时合成. 以零缓冲延迟方式逐字串排列结果,直接与完整的书目引用对齐。",
+      "step4": "逐条论断核验与评分",
+      "step4_desc": "每个产生的断言都被分解为原子主张,并与源文本抵消进行交叉审查。 实证忠诚的分数是对所引用文献的遵守。"
     },
     "courses_info": {
-      "title": "Interactive research courses",
-      "subtitle": "Beyond automated search, Recommendica provides {count} free, self-paced courses to build research instincts—from question formulation and evidence synthesis to writing, publishing, and responsible use of AI."
+      "title": "互动式研究课程",
+      "subtitle": "除了自动搜索之外,Recommendica还提供免费的{count}自定进度的课程来构建研究本能——从问题配制和证据综合到写作,出版,以及负责任地使用AI."
     },
     "editor_info": {
-      "title": "In-browser LaTeX compiler & paper editor",
-      "subtitle": "Turn synthesized evidence into publication-ready manuscripts with an instant client-side LaTeX compiler, live KaTeX math typesetting, and native BibTeX citation management."
+      "title": "浏览器内 LaTeX 编译器与论文编辑器",
+      "subtitle": "将合成的证据转化为出版准备手稿,并配有即时客户端-LaTeX编译器,现场KaTeX数学排字,以及本土BibTeX引用管理."
     },
     "comparison": {
-      "title": "Why grounded literature synthesis matters",
-      "subtitle": "How Recommendica compares to traditional academic search engines and generic conversational AI chatbots across discovery, methodology, and publishing."
+      "title": "为什么有据可依的文献综合很重要",
+      "subtitle": "Recommendica如何与传统的学术搜索引擎和通用对话的AI聊天机器人相比,跨越发现,方法和出版."
     },
     "comparison_table": {
-      "citation_integrity": "Citation Integrity",
+      "capability": "能力",
+      "citation_integrity": "引用可靠性",
       "recommendica": "Recommendica",
-      "generic_llms": "Generic LLMs (ChatGPT/Claude)",
-      "keyword_search": "Keyword Search (Google Scholar)"
+      "generic_llms": "通用大语言模型 (ChatGPT/Claude)",
+      "keyword_search": "关键词搜索 (Google Scholar)"
     }
   },
   "faq": {
-    "q1": "How free is Recommendica, and is there any catch or hidden fee?",
-    "a1": "Recommendica is 100% free with no catch, no paid tiers, and no trial periods. There are no credit card forms, no daily query quotas, and no token metering. You do not even need to create an account or provide an email address. The entire research platform—including literature discovery, arXiv federation, {count} full interactive courses, and the in-browser LaTeX manuscript editor—is freely available at $0 to everyone.",
-    "q2": "Why is there a Donate button if the platform is completely free?",
-    "a2": "Recommendica is an open educational initiative built under nevatal.id. The voluntary donation button exists solely for researchers, universities, or supporters who want to help subsidize server hosting, vector store compute, and API federation infrastructure. Donating is strictly optional and never unlocks exclusive features, because 100% of the platform's capabilities are already unlocked for all users.",
-    "q3": "Do I need to sign up or provide an email to use the paper editor or research courses?",
-    "a3": "No account is ever required. You can immediately search literature, write papers in LaTeX or visual WYSIWYG mode, and complete interactive courses with quizzes. All your drafts, bibliography entries, and course progress are saved locally in your own browser via Web Storage, giving you instant access and complete privacy without any sign-in barrier.",
-    "q4": "How does Recommendica determine paper relevance?",
-    "a4": "Unlike keyword matching or pure dense retrieval which return top-k matches regardless of topic alignment, Recommendica deploys an autonomous relevance grading agent. Each candidate paper is evaluated against your specific inquiry. Papers failing strict relevance thresholds are discarded before synthesis. If insufficient evidence survives, the agent automatically refines query parameters rather than fabricating answers.",
-    "q5": "How is the faithfulness score computed?",
-    "a5": "During synthesis evaluation, every assertion generated by the model is decomposed into atomic claims. Each claim is systematically cross-checked against the exact source text of the cited papers. The faithfulness score represents the percentage of claims directly corroborated by retrieved literature (e.g. 96% Faithfulness = 96% of statements explicitly proven in cited documents).",
-    "q6": "What is the in-browser paper editor, and does it require TeX Live?",
-    "a6": "No TeX Live, Docker, or command-line installation is required. Recommendica includes a complete in-browser paper editor with a client-side compiler powered by KaTeX and a background Web Worker. You can write in LaTeX or visual WYSIWYG mode, manage BibTeX citations, format in IEEE or APA styles, and export directly to camera-ready PDF or clean LaTeX archives.",
-    "q7": "What do the research courses cover, and are they free?",
+    "heading": "技术细节与研究者指南",
+    "q1": "Recommendica 有多免费？有没有附加条件或隐藏费用？",
+    "a1": "Recommendica是100%免费的,没有渔获物,没有付费等级,没有试用期. 没有信用卡表格,没有每日查询配额,也没有象征性计量。 您甚至不需要创建账户或提供电子邮件地址。 整个研究平台——包括文献发现,arXiv Federation,{count}完全互动课程,以及内浏览器LaTeX手稿编辑器——以0美元的价格免费提供给每个人.",
+    "q2": "平台完全免费，为什么还有捐赠按钮？",
+    "a2": "Recommendica是在nevatal.id下建立的一个开放教育举措. 自愿捐赠按钮仅供研究人员、大学或支持者使用,他们希望帮助补贴服务器托管、矢量商店计算和API Federation基础设施。 捐赠是严格可选的,从不解锁独家功能,因为平台100%的能力已经为所有用户解锁.",
+    "q3": "我是否需要报名或提供电子邮件来使用研究论文编辑或研究课程?",
+    "a3": "从来没有要求帐户。 您可以立即搜索文献,用LaTeX或视觉WYSIWYG模式撰写研究论文,并用问答方式完成互动课程. 您的所有草稿、 书目条目和课程进度都通过 Web 存储器在本地保存在您的浏览器中, 允许您即时访问, 并没有任何登录障碍。",
+    "q4": "Recommendica 如何判断论文的相关性？",
+    "a4": "Recommendica 与关键字匹配或纯密检索不同,它会返回顶端- k匹配,而不管主题是否对齐,它会部署一个自主的相关分级代理. 每份候选研究论文都要根据你的具体调查进行评估。 缺乏严格相关性阈值的研究论文在合成之前被抛弃。 如果证据不足存活下来,该剂会自动完善查询参数,而不是捏造答案.",
+    "q5": "忠实度评分是如何计算的？",
+    "a5": "在综合评价中,模型产生的每一个断言都被分解为原子主张. 每项指控都与所引述研究论文的确切来源文本进行系统核对。 忠诚度分数代表了被检索文献直接证实的权利要求的百分比(例如,96%的忠诚度=引用文件中明确证明的陈述的96%)。",
+    "q6": "浏览器内论文编辑器是什么？需要安装 TeX Live 吗？",
+    "a6": "不需要TeX Live,Docker,或命令行安装. Recommendica包括一个完整的内浏览器研究论文编辑器,由KaTeX供电的客户端编译器和一个背景Web Worker. 您可以以 LaTeX 或视觉 WYSIWYG 模式写入,管理 BibTeX 引用,格式为 IEEE 或 APA 样式,并直接导出到相机准备的 PDF 或干净的 LaTeX 档案.",
+    "q7": "研究课程包括哪些内容？是免费的吗？",
     "a7": "Recommendica provides {count} free interactive courses covering research questions and proposals, the research workflow, critical paper reading, systematic literature reviews, statistics, academic writing, LaTeX, publishing and peer review, responsible use of AI, and a tutorial for Recommendica itself. Each course has short lessons with worked examples, exercises, further reading, and self-check quizzes. Progress is saved locally in your browser with zero accounts or fees required.",
-    "q8": "Does Recommendica search preprints and live arXiv literature?",
-    "a8": "Yes. Recommendica combines a curated indexed corpus of scientific and academic literature across computer science, biomedicine, physics, and climate science with real-time arXiv API federation fallback. This ensures newly published preprints and emergent research are accessible immediately.",
-    "q9": "How does Recommendica handle queries with no relevant literature?",
-    "a9": "When retrieved papers fail the relevance gate, Recommendica returns an explicit negative coverage notice rather than generating ungrounded or speculative answers. This prevents the confabulation and false confidence common in standard conversational chatbots.",
-    "q10": "Is Recommendica free for academic research and students?",
-    "a10": "Yes. Recommendica is completely free, open access, and requires no account registration, subscriptions, or paywalls. It is engineered to support open scientific discovery for students, teachers, independent researchers, and academic labs across the globe."
+    "q8": "Recommendica 会检索预印本和 arXiv 实时文献吗？",
+    "a8": "对 Recommendica将计算机科学,生物医学,物理,气候科学等科学与学术文献的编译索引集与实时arXiv API Foundation的回落结合. 这确保了新出版的预印本和即兴研究能立即获得.",
+    "q9": "没有相关文献时，Recommendica 如何处理查询？",
+    "a9": "当检索到的研究论文失败相关性门时,Recommendica返回一个明确的负面覆盖通知,而不是产生无根据或推测性的答案. 这可以防止标准对话聊天器中常见的猜疑和虚假信任.",
+    "q10": "Recommendica 对学术研究和学生免费吗？",
+    "a10": "对 Recommendica是完全免费的,开放的接入,不需要账户注册,订阅,或付费墙. 它的设计是为了支持面向全球学生、教师、独立研究人员和学术实验室的公开科学发现。"
   },
   "donate": {
-    "title": "Support Recommendica",
-    "lede": "Recommendica is free and has no accounts or ads. Every search runs real embedding and language-model calls — a donation keeps them running. It buys no features and unlocks nothing.",
-    "amount_label": "Amount",
-    "range_text": "Between {min} and {max} {currency}.",
-    "own_amount": "Or enter your own",
-    "note_label": "Note (optional)",
-    "note_placeholder": "Anything you'd like us to know",
-    "continue_payment": "Continue to payment",
-    "opening_checkout": "Opening checkout…",
+    "title": "支持 Recommendica",
+    "lede": "Recommendica是免费的,没有账户或广告. 每一次搜索都会运行真正的嵌入式和语言模型调用——一次捐赠使得它们运行. 它没有购买任何特性,也没有解锁任何东西。",
+    "close_label": "关闭捐赠对话框",
+    "amount_label": "金额",
+    "range_text": "{min} 至 {max} {currency}。",
+    "own_amount": "或输入自定义金额",
+    "currency_label": "币种",
+    "note_label": "备注（可选）",
+    "note_placeholder": "想对我们说的话",
+    "continue_payment": "继续付款",
+    "opening_checkout": "正在打开付款页面…",
+    "not_now": "以后再说",
+    "error_enter_amount": "请输入金额。",
+    "error_range": "请选择 {min} 至 {max} {currency} 之间的金额。",
+    "error_checkout": "无法开始付款。",
+    "error_checkout_status": "无法开始付款（{status}）。",
+    "error_window": "无法打开付款窗口，请重试。",
     "thanks": {
-      "title": "Thank you",
-      "lede": "Your receipt is on its way by email. Every contribution goes straight into the retrieval and model costs behind each search.",
-      "back": "Back to Recommendica"
+      "title": "谢谢",
+      "lede": "你的收据正在通过电子邮件的路上 每一笔捐款都直接计入检索和每次搜索背后的模型成本。",
+      "back": "返回 Recommendica"
     },
-    "footnote": "Payments are handled by Paddle, the merchant of record. Card details never reach this site."
+    "footnote": "付款由唱片商Paddle处理。 卡片细节从未到达这个网站.",
+    "sandbox_note": "沙盒模式——不会真实扣款。"
+  },
+  "courses": {
+    "doc_title": "研究课程 — Recommendica",
+    "course_doc_title": "{course} — 研究课程 — Recommendica",
+    "lesson_doc_title": "{lesson} — {course} — Recommendica",
+    "loading": "正在打开课程…",
+    "skip_link": "跳到课程内容",
+    "missing_lesson": "此课程链接不可用。请从下方选择一门课程继续。",
+    "eyebrow": "Recommendica 课堂",
+    "hero_line1": "更好的研究，",
+    "hero_line2": "从一点练习开始。",
+    "intro": "从第一个研究问题到发表论文。培养规划研究、审阅与分析证据、撰写成文，以及用好 Recommendica 和 AI 工具的能力。",
+    "meta_courses": "{count} 门免费课程",
+    "meta_lessons": "{count} 节实用课",
+    "meta_pace": "按自己的节奏学习",
+    "start_eyebrow": "初次使用 Recommendica？",
+    "start_title": "让第一次搜索就有收获。",
+    "start_body": "跟随导览，从一个聚焦的问题一路看到答案背后的论文。",
+    "start_link": "开始网站教程",
+    "progress_label": "你的学习进度",
+    "progress_all": "所有课程已完成",
+    "progress_keep": "继续学习吧",
+    "progress_journey": "你的研究之旅",
+    "progress_count": "已完成 {done}/{total} 节课",
+    "progress_bar": "课程总体完成度",
+    "catalog_heading": "找到你的下一步",
+    "catalog_subtitle": "从任何一门开始都可以。每门课程都适合初学者。",
+    "card_eyebrow": "课程 {number} / {category}",
+    "card_lessons": "{count} 节课",
+    "card_minutes": "约 {count} 分钟",
+    "outcome": "学完你将获得",
+    "completed": "已完成",
+    "card_count": "已完成 {done}/{total}",
+    "start_course": "开始课程",
+    "continue_course": "继续课程",
+    "review_course": "复习课程",
+    "start_course_label": "开始 {title}",
+    "continue_course_label": "继续 {title}",
+    "review_course_label": "复习 {title}",
+    "storage_unavailable": "浏览器存储不可用。课程区域打开期间会保留进度，但离开后无法保存。",
+    "storage_note": "已完成的课程保存在此浏览器中，无需账号。清除浏览器数据会清除你的进度。",
+    "breadcrumb": "导航路径",
+    "all_courses": "所有课程",
+    "outline": "课程大纲",
+    "completion_label": "{title} 完成度",
+    "lessons_nav": "课时",
+    "minutes": "{count} 分钟",
+    "outline_tip": "先阅读，再做练习，然后检验理解。任何一课都可以随时回看。",
+    "lesson_of": "第 {number} 课，共 {total} 课",
+    "worked_example": "示例",
+    "in_practice": "实际应用",
+    "make_it_yours": "动手试试",
+    "exercise_heading": "小练习",
+    "try_in_search": "在搜索中试试",
+    "check_understanding": "检验理解",
+    "check_answer": "核对答案",
+    "correct": "回答正确。",
+    "incorrect": "不太对，再看一遍吧。",
+    "lesson_completed": "本课已完成，可随时复习。",
+    "mark_complete": "标记为已完成",
+    "passed_hint": "完成练习了吗？保存进度，继续学习。",
+    "quiz_hint": "答对检验题后即可将本课标记为已完成。",
+    "finished_heading": "课程已完成，去实践吧。",
+    "finished_body": "你已学完 {title} 的全部课程。把新技能用到下一个研究问题上吧。",
+    "explore_other": "浏览其他课程",
+    "lesson_navigation": "课程导航",
+    "previous_lesson": "上一课",
+    "next_lesson": "下一课",
+    "back_to_courses": "返回课程列表",
+    "further_reading": "延伸阅读",
+    "continue_reading": "继续阅读",
+    "new_tab": "（在新标签页中打开）"
   },
   "topbar": {
-    "home": "Recommendica Home"
+    "home": "Recommendica 首页"
   },
   "settings": {
-    "preferred_language": "Preferred language"
+    "preferred_language": "首选语言"
+  },
+  "language": {
+    "label": "语言"
   }
 }

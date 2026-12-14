@@ -1,0 +1,24 @@
+/* The ghost-button pill, as a select: the native arrow is replaced by a
+   chevron drawn in the current text colour, so it follows the theme. The
+   doubled class outranks .ghost-button and its :hover, whose background
+   shorthand would otherwise erase the chevron. */
+.ghost-button.language-select {
+  appearance: none;
+  min-height: 38px;
+  padding-right: calc(var(--space-4) + 14px);
+  font-family: inherit;
+}
+
+.ghost-button.language-select,
+.ghost-button.language-select:hover {
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.ghost-button.language-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

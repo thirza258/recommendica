@@ -1,124 +1,228 @@
 {
+  "meta": {
+    "title": "Recommendica — Rekomendasi Artikel Ilmiah dengan AI & Pencarian Berbasis Bukti",
+    "description": "Recommendica menemukan artikel ilmiah yang benar-benar menjawab pertanyaan Anda: kandidat dinilai relevansinya, jawaban berlandaskan literatur yang telah ditelaah sejawat, dan setiap sumber dikutip dengan skor faithfulness.",
+    "social_description": "Ajukan pertanyaan penelitian dan dapatkan jawaban yang disusun hanya dari artikel yang dinilai relevan — lengkap dengan sumber, penulis, dan skor faithfulness."
+  },
   "landing": {
     "hero": {
-      "heading": "Sinkronkan literatur ilmiah dengan pengutipan yang diverifikasi.",
-      "lead": "Masukkan pertanyaan penelitian kompleks menggunakan bahasa alami. Recommendica memperluas query melalui taksonomi ilmiah, memfilter paper yang tidak relevans sebelum sintesis, dan memverifikasi setiap klaim yang dihasilkan terhadap literasi yang direview dan preprint arXiv.",
-      "free_badge": "100% Free & Open Access",
-      "free_badge2": "No Account or Card Required"
+      "heading": "Sintesis literatur ilmiah dengan atribusi sumber yang terverifikasi.",
+      "lead": "Ajukan pertanyaan penelitian yang kompleks dalam bahasa alami. Recommendica memperluas kueri melintasi taksonomi ilmiah, menyaring artikel yang tidak relevan sebelum sintesis, dan memverifikasi setiap klaim yang dihasilkan terhadap literatur yang telah ditelaah sejawat (peer-reviewed) dan preprint arXiv.",
+      "free_badge": "100% gratis & akses terbuka",
+      "free_badge2": "Tanpa akun atau kartu"
     },
     "nav": {
-      "live_preview": "Live Preview",
-      "free_access": "100% Free",
-      "disciplines": "Disciplines",
-      "methodology": "Architecture",
-      "editor_info": "LaTeX Editor",
-      "comparison": "Comparison",
-      "faq": "FAQ"
+      "live_preview": "Pratinjau langsung",
+      "free_access": "100% gratis",
+      "disciplines": "Disiplin ilmu",
+      "methodology": "Arsitektur",
+      "courses": "Kursus",
+      "editor_info": "Editor LaTeX",
+      "comparison": "Perbandingan",
+      "faq": "Tanya jawab"
     },
     "learning": {
-      "title": "Learn with Recommendica · Academic Courses",
-      "subtitle": "Build your research skills, one lesson at a time."
+      "title": "Belajar bersama Recommendica · Kursus akademik",
+      "subtitle": "Bangun keterampilan riset Anda, satu pelajaran demi satu pelajaran.",
+      "body": "{count} gratis, kursus pribadi dengan kuis interaktif: mengembangkan pertanyaan yang layak, tinjauan literatur secara sistematis, masuk akal statistik, membaca penelitian kritis, dan menulis, mempublikasikan, dan berbagi pekerjaan Anda.",
+      "link": "Lihat kurikulum"
     },
     "writing": {
-      "title": "Write with Recommendica · In-Browser LaTeX Studio",
-      "subtitle": "Turn the papers you find into a paper of your own."
+      "title": "Menulis dengan Recommendica · Studio LaTeX di peramban",
+      "subtitle": "Ubah artikel yang Anda temukan menjadi artikel Anda sendiri.",
+      "body": "Sebuah editor artikel gratis 100% lengkap: tulis dalam cuplikan visual WYSIWYG atau sumber LaTeX dengan pratinjau instan KaTeX, built -in BibTeX, template konferensi, dan ekspor PDF dengan pengaturan atau biaya kosong.",
+      "link": "Fitur editor"
     },
     "free_access": {
-      "title": "Open Access Promise · 100% Free",
-      "subtitle": "Secara gratis selamanya. Tidak ada langganan, tidak ada paywall, batasan harian, dan akun yang wajib. Ini adalah arti akses terbuka sebenarnya di Recommendica."
+      "title": "Janji akses terbuka · 100% gratis",
+      "heading": "Seberapa gratis Recommendica?",
+      "subtitle": "Gratis selamanya. Tanpa langganan, tanpa paywall, tanpa batas harian, dan tanpa kewajiban membuat akun. Inilah arti akses terbuka yang sesungguhnya di Recommendica."
     },
     "free_features": {
-      "$0_cost": "$0 Cost",
-      "no_subscriptions": "No Subscriptions or Paid Tiers",
-      "no_subscriptions_desc": "Tidak ada paket \"Pro\", tidak ada permintaan kartu kredit, dan tidak ada ujian 14 hari yang kadaluwarsa. Setiap fitur pencarian, sintesis, dan penulisan sepenuhnya gratis untuk semua orang.",
-      "zero_registration": "Zero Registration or Sign-Up",
-      "zero_registration_desc": "Tidak ada pengumpulan email, tidak ada password yang harus dibuat, dan tidak ada antrian menunggu. Anda bisa mulai mencari literatur, mengikuti kursus, atau mengedit paper seketika setelah halaman dimuat.",
-      "no_quotas": "No Usage Quotas or Rate Limits",
-      "no_quotas_desc": "Jalankan seberapa banyak query akademis yang Anda butuhkan. Tidak ada batas pencarian harian, metering token, atau mode deep-analysis terbatas yang menghentikan inquiry Anda.",
-      "full_stack": "Full Stack",
-      "full_stack_desc": "Tiga alat akademis terpenuhi: sintesis AI multi-paper yang grounded dengan citation yang verifikable, semua kursus interaktif dengan quiz self-check, dan studio paper LaTeL lengkap dengan export PDF camera-ready.",
-      "private": "Private",
-      "private_desc": "Zero Ads & Local Privacy: Tidak ada iklan banner, tidak ada result yang disponsor, dan tidak ada jual query penelitian Anda. Draft manuscript dan progress kursus tetap disimpan dengan aman di browser Anda.",
-      "students": "Built for Students & Researchers",
-      "students_desc": "Dibangun under nevatal.id untuk merusak paywall dalam discovery akademis. Donasi sukarela hanya ada untuk membantu offset biaya server hosting, tidak pernah untuk membatasi fitur."
+      "$0_cost": "Biaya $0",
+      "no_subscriptions": "Tanpa langganan atau paket berbayar",
+      "no_subscriptions_desc": "Tidak ada paket \"Pro\", tidak ada permintaan kartu kredit, dan tidak ada masa uji coba 14 hari yang kedaluwarsa. Semua fitur pencarian, sintesis, dan penulisan sepenuhnya gratis untuk semua orang.",
+      "instant_start": "Langsung mulai",
+      "zero_registration": "Tanpa pendaftaran",
+      "zero_registration_desc": "Tanpa pengumpulan email, tanpa kata sandi yang harus dibuat, dan tanpa daftar tunggu. Anda bisa langsung mencari literatur, mengikuti kursus, atau menyunting makalah begitu halaman terbuka.",
+      "unlimited": "Tanpa batas",
+      "no_quotas": "Tanpa kuota atau batas pemakaian",
+      "no_quotas_desc": "Jalankan kueri akademis sebanyak yang Anda perlukan. Tidak ada batas pencarian harian, penghitungan token, atau mode analisis mendalam yang dibatasi dan menghambat penelusuran Anda.",
+      "full_stack": "Lengkap",
+      "full_stack_title": "Ketiga alat akademik sudah termasuk",
+      "full_stack_desc": "Sintesis AI multi-artikel yang berbasis bukti dengan sitasi yang dapat diverifikasi, seluruh {count} kursus riset interaktif dengan kuis evaluasi mandiri, serta studio makalah LaTeX lengkap dengan ekspor PDF siap terbit (camera-ready).",
+      "private": "Privat",
+      "private_title": "Tanpa iklan & privasi lokal",
+      "private_desc": "Tanpa iklan banner, tanpa hasil bersponsor, dan kueri penelitian Anda tidak pernah dijual. Draf naskah dan progres kursus tersimpan aman di peramban Anda.",
+      "public_good": "Untuk kepentingan umum",
+      "students": "Dibuat untuk mahasiswa & peneliti",
+      "students_desc": "Dikembangkan di bawah nevatal.id untuk meruntuhkan paywall dalam penelusuran akademis. Donasi sukarela hanya membantu menutup biaya hosting server, tidak pernah untuk membatasi fitur."
     },
     "evidence_demo": {
-      "title": "Bagaimana Recommendica menjawab inquiry penelitian",
-      "subtitle": "Inspektakan bagaimana literature kandidat yang diretrieve dievaluasi, bagaimana klaim dipetakan kembali ke teks sumber, dan bagaimana faithfulness diukur."
+      "title": "Bagaimana Recommendica menjawab pertanyaan penelitian",
+      "subtitle": "Lihat bagaimana literatur kandidat yang ditemukan dievaluasi, bagaimana klaim dipetakan kembali ke teks sumber, dan bagaimana faithfulness (kesetiaan terhadap sumber) diukur."
     },
-    "faithfulness": "Faithfulness Score",
+    "faithfulness": "Skor kesetiaan",
     "pipeline_steps": {
-      "step1": "Multi-Vector Query Expansion",
-      "step1_desc": "Pertanyaan Anda diperluas menggunakan HyDE (Hypothetical Document Embeddings) dan step-back prompting. Ini menjembatani variasi nomenklatur dan menangkap literature yang differently phrased di database interdisciplinary.",
-      "step2": "Autonomous Relevance Filtration",
-      "step2_desc": "An autonomous relevance agent mencoret paper kandidat terhadap inquiry. Kandidat off-topic dipuning. Jika evidence yang mencukup tidak selamat, sistem otomatis memperbaiki parameter search daripada menebak.",
-      "step3": "Clustered Concurrent Synthesis",
-      "step3_desc": "Literature yang selamat dikelompokkan ke dalam kluster semantik yang koheren dan disintesis secara konkuren. Temuan mengalir token-dengan-token dengan delay buffering nol, langsung dipasangkan dengan citation bibliografis yang lengkap.",
-      "step4": "Claim-Level Verification & Scoring",
-      "step4_desc": "Setiap assertion yang dihasilkan diurai menjadi claim atomik dan cross-examined terhadap source text offsets. Empirical faithfulness score kuantifikasikan Kepatuhan terhadap literature yang direferensikan."
+      "title": "Alur temu kembali terlandasi empat tahap",
+      "subtitle": "Bagaimana Recommendica mencegah halusinasi dan memastikan provenance bibliographic diverifikasi di setiap langkah.",
+      "step1": "Perluasan kueri multivektor",
+      "step1_desc": "Pertanyaan Anda diperluas dengan HyDE (Hypothetical Document Embeddings) dan step-back prompting. Cara ini menjembatani perbedaan nomenklatur dan menangkap literatur yang dirumuskan secara berbeda di berbagai basis data lintas disiplin.",
+      "step2": "Penyaringan relevansi otomatis",
+      "step2_desc": "Agen relevansi otonom menilai setiap artikel kandidat terhadap pertanyaan Anda. Kandidat yang tidak relevan disisihkan. Jika bukti yang tersisa tidak mencukupi, sistem otomatis menyempurnakan parameter pencarian alih-alih menebak.",
+      "step3": "Sintesis paralel berkelompok",
+      "step3_desc": "Literatur yang lolos dikelompokkan ke dalam klaster semantik yang koheren dan disintesis secara paralel. Temuan dialirkan token demi token tanpa jeda buffering, langsung disertai sitasi bibliografis yang lengkap.",
+      "step4": "Verifikasi & penilaian tiap klaim",
+      "step4_desc": "Setiap pernyataan yang dihasilkan diurai menjadi klaim atomik dan diperiksa silang terhadap posisi teks sumber. Skor faithfulness empiris mengukur seberapa setia jawaban terhadap literatur yang dikutip."
     },
     "courses_info": {
-      "title": "Interactive research courses",
-      "subtitle": "Beyond automated search, Recommendica provides {count} free, self-paced courses to build research instincts—from question formulation and evidence synthesis to writing, publishing, and responsible use of AI."
+      "title": "Kursus riset interaktif",
+      "subtitle": "Selain pencarian otomatis, Recommendica menyediakan {count} gratis, kursus paced sendiri untuk membangun naluri penelitian - dari pertanyaan formulasi dan bukti sintesis untuk menulis, menerbitkan, dan bertanggung jawab penggunaan AI."
     },
     "editor_info": {
-      "title": "In-browser LaTeX compiler & paper editor",
-      "subtitle": "Turn synthesized evidence into publication-ready manuscripts with an instant client-side LaTeX compiler, live KaTeX math typesetting, and native BibTeX citation management."
+      "title": "Kompiler LaTeX & editor artikel di peramban",
+      "subtitle": "Mengubah bukti disintesis menjadi publikasi - naskah siap dengan cepat penyusun klien - sisi LaTeX kompiler, aktif KaTeX matematika typesetting, dan asli BibTeX kutasi manajemen."
     },
     "comparison": {
-      "title": "Why grounded literature synthesis matters",
-      "subtitle": "How Recommendica compares to traditional academic search engines and generic conversational AI chatbots across discovery, methodology, and publishing."
+      "title": "Mengapa sintesis literatur yang terlandasi itu penting",
+      "subtitle": "Bagaimana Recommendica dibandingkan dengan mesin pencari akademik tradisional dan percakapan umum Al chatbot melintasi penemuan, metodologi, dan penerbitan."
     },
     "comparison_table": {
-      "citation_integrity": "Citation Integrity",
+      "capability": "Kemampuan",
+      "citation_integrity": "Integritas sitasi",
       "recommendica": "Recommendica",
-      "generic_llms": "Generic LLMs (ChatGPT/Claude)",
-      "keyword_search": "Keyword Search (Google Scholar)"
+      "generic_llms": "LLM umum (ChatGPT/Claude)",
+      "keyword_search": "Pencarian kata kunci (Google Scholar)"
     }
   },
   "faq": {
-    "q1": "How free is Recommendica, and is there any catch or hidden fee?",
-    "a1": "Recommendica is 100% free with no catch, no paid tiers, and no trial periods. There are no credit card forms, no daily query quotas, and no token metering. You do not even need to create an account or provide an email address. The entire research platform—including literature discovery, arXiv federation, {count} full interactive courses, and the in-browser LaTeX manuscript editor—is freely available at $0 to everyone.",
-    "q2": "Why is there a Donate button if the platform is completely free?",
-    "a2": "Recommendica is an open educational initiative built under nevatal.id. The voluntary donation button exists solely for researchers, universities, or supporters who want to help subsidize server hosting, vector store compute, and API federation infrastructure. Donating is strictly optional and never unlocks exclusive features, because 100% of the platform's capabilities are already unlocked for all users.",
-    "q3": "Do I need to sign up or provide an email to use the paper editor or research courses?",
-    "a3": "No account is ever required. You can immediately search literature, write papers in LaTeX or visual WYSIWYG mode, and complete interactive courses with quizzes. All your drafts, bibliography entries, and course progress are saved locally in your own browser via Web Storage, giving you instant access and complete privacy without any sign-in barrier.",
-    "q4": "How does Recommendica determine paper relevance?",
-    "a4": "Unlike keyword matching or pure dense retrieval which return top-k matches regardless of topic alignment, Recommendica deploys an autonomous relevance grading agent. Each candidate paper is evaluated against your specific inquiry. Papers failing strict relevance thresholds are discarded before synthesis. If insufficient evidence survives, the agent automatically refines query parameters rather than fabricating answers.",
-    "q5": "How is the faithfulness score computed?",
-    "a5": "During synthesis evaluation, every assertion generated by the model is decomposed into atomic claims. Each claim is systematically cross-checked against the exact source text of the cited papers. The faithfulness score represents the percentage of claims directly corroborated by retrieved literature (e.g. 96% Faithfulness = 96% of statements explicitly proven in cited documents).",
-    "q6": "What is the in-browser paper editor, and does it require TeX Live?",
-    "a6": "No TeX Live, Docker, or command-line installation is required. Recommendica includes a complete in-browser paper editor with a client-side compiler powered by KaTeX and a background Web Worker. You can write in LaTeX or visual WYSIWYG mode, manage BibTeX citations, format in IEEE or APA styles, and export directly to camera-ready PDF or clean LaTeX archives.",
-    "q7": "What do the research courses cover, and are they free?",
-    "a7": "Recommendica provides {count} free interactive courses covering research questions and proposals, the research workflow, critical paper reading, systematic literature reviews, statistics, academic writing, LaTeX, publishing and peer review, responsible use of AI, and a tutorial for Recommendica itself. Each course has short lessons with worked examples, exercises, further reading, and self-check quizzes. Progress is saved locally in your browser with zero accounts or fees required.",
-    "q8": "Does Recommendica search preprints and live arXiv literature?",
-    "a8": "Yes. Recommendica combines a curated indexed corpus of scientific and academic literature across computer science, biomedicine, physics, and climate science with real-time arXiv API federation fallback. This ensures newly published preprints and emergent research are accessible immediately.",
-    "q9": "How does Recommendica handle queries with no relevant literature?",
-    "a9": "When retrieved papers fail the relevance gate, Recommendica returns an explicit negative coverage notice rather than generating ungrounded or speculative answers. This prevents the confabulation and false confidence common in standard conversational chatbots.",
-    "q10": "Is Recommendica free for academic research and students?",
-    "a10": "Yes. Recommendica is completely free, open access, and requires no account registration, subscriptions, or paywalls. It is engineered to support open scientific discovery for students, teachers, independent researchers, and academic labs across the globe."
+    "heading": "Detail teknis & panduan bagi peneliti",
+    "q1": "Seberapa gratis Recommendica, dan adakah syarat atau biaya tersembunyi?",
+    "a1": "Recommendica adalah 100% bebas tanpa menangkap, tidak ada tiers dibayar, dan tidak ada periode percobaan. Tidak ada bentuk kartu kredit, tidak ada kuota kueri sehari-hari, dan tidak ada tanda meter. Anda bahkan tidak perlu membuat akun atau memberikan alamat email. Seluruh platform penelitian - termasuk penemuan sastra, arXiv federasi, {count} kursus interaktif penuh, dan peramban dalam LaTeX editor naskah - tersedia bebas di $0 untuk semua orang.",
+    "q2": "Mengapa ada tombol Donasi jika platform ini sepenuhnya gratis?",
+    "a2": "Recommendica adalah inisiatif pendidikan terbuka yang dibangun di bawah nevatal.id.id. terbuka. Tombol sumbangan sukarela hanya ada untuk peneliti, universitas, atau pendukung yang ingin membantu mensubsidi host server, vektor toko menghitung, dan infrastruktur federasi API. Sumbangan secara ketat opsional dan tidak pernah membuka fitur eksklusif, karena 100% dari kemampuan platform sudah terbuka bagi semua pengguna.",
+    "q3": "Apakah saya perlu mendaftar atau menyediakan email untuk menggunakan editor artikel atau kursus penelitian?",
+    "a3": "Tak ada akun yang diperlukan. Anda dapat langsung mencari sastra, menulis artikel dalam mode LaTeX atau visual WYSIWYG, dan kursus interaktif lengkap dengan kuis. Semua gambaran, entri bibliografi Anda, dan kemajuan kursus disimpan secara lokal di peramban Anda melalui Penyimpanan Web, memberi Anda akses instan dan lengkap privasi tanpa adanya tanda-tanda di penghalang.",
+    "q4": "Bagaimana Recommendica menentukan relevansi artikel?",
+    "a4": "Tidak seperti pencocokan kata kunci atau penerimaan padat murni yang kembali top-k cocok terlepas dari topik alignmen, Recommendica menyebarkan sebuah relevansi otonom agen penilaian. Setiap artikel kandidat dievaluasi terhadap penyelidikan spesifik Anda. Pasal gagal relevansi batas ambang dibuang sebelum sintesis. Jika bukti tidak cukup bertahan, agen secara otomatis membersihkan parameter query daripada memalsukan jawaban.",
+    "q5": "Bagaimana skor kesetiaan dihitung?",
+    "a5": "Selama evaluasi sintesis, setiap pernyataan yang dihasilkan oleh model adalah membusuk menjadi klaim atom. Setiap klaim secara sistematis silang diperiksa terhadap teks sumber yang tepat dari artikel yang dikutip. Nilai kesetiaan mewakili persentase klaim secara langsung didukung oleh literatur diambil (misalnya 96% Faithness = 96% dari pernyataan secara eksplisit terbukti dalam dokumen yang dikutip).",
+    "q6": "Apa itu editor artikel di peramban, dan apakah memerlukan TeX Live?",
+    "a6": "Tidak ada TeX Live, Docker, atau instalasi baris perintah diperlukan. Recommendica menyertakan penyunting artikel in- browser lengkap dengan kompiler sisi-klien yang didukung oleh KaTeX dan Worker Web latar belakang. Anda dapat menulis dalam mode LaTeX atau visual WYSIWYG, mengelola kutipan BibTeX, format dalam gaya IEEE atau APA, dan ekspor langsung ke kamera-siap PDF atau arsip LaTeX bersih.",
+    "q7": "Apa saja isi kursus riset, dan apakah gratis?",
+    "a7": "Recommendica menyediakan kursus interaktif gratis {count} yang meliput pertanyaan dan proposal penelitian, alur kerja, artikel penting, tinjauan sastra sistematis, statistik, akademik, LaTeX, penerbitan dan peninjauan rekan kerja, penggunaan AI yang bertanggung jawab, dan tutorial untuk Recommendica itu sendiri. Setiap kursus memiliki pelajaran singkat dengan contoh yang bekerja, latihan, membaca lebih lanjut, dan sendiri-cek kuis. Kemajuan disimpan secara lokal di browser Anda dengan nol rekening atau biaya yang diperlukan.",
+    "q8": "Apakah Recommendica mencari preprint dan literatur arXiv secara langsung?",
+    "a8": "Ya. Recommendica menggabungkan sebuah kurator indeks corpus ilmiah dan sastra akademik di seluruh ilmu komputer, biodicine, fisika, dan ilmu iklim dengan real-waktu arXiv API federasi fallback. Ini memastikan pracetak yang baru diterbitkan dan penelitian darurat dapat diakses segera.",
+    "q9": "Bagaimana Recommendica menangani pertanyaan tanpa literatur yang relevan?",
+    "a9": "Ketika artikel diambil gagal gerbang relevansi, Recommendica kembali sebuah eksplisit negatif cakupan pemberitahuan daripada menghasilkan unlanded atau spekulatif jawaban. Hal ini mencegah pertemuan dan kepercayaan diri palsu umum dalam percakapan standar chatbot.",
+    "q10": "Apakah Recommendica gratis untuk riset akademik dan mahasiswa?",
+    "a10": "Ya. Recommendica benar-benar bebas, akses terbuka, dan tidak memerlukan pendaftaran akun, subscriptions, atau paywalls. Hal ini direkayasa untuk mendukung penemuan ilmiah terbuka bagi siswa, guru, peneliti independen, dan laboratorium akademik di seluruh dunia."
   },
   "donate": {
-    "title": "Support Recommendica",
-    "lede": "Recommendica is free and has no accounts or ads. Every search runs real embedding and language-model calls — a donation keeps them running. It buys no features and unlocks nothing.",
-    "amount_label": "Amount",
-    "range_text": "Between {min} and {max} {currency}.",
-    "own_amount": "Or enter your own",
-    "note_label": "Note (optional)",
-    "note_placeholder": "Anything you'd like us to know",
-    "continue_payment": "Continue to payment",
-    "opening_checkout": "Opening checkout…",
+    "title": "Dukung Recommendica",
+    "lede": "Recommendica gratis dan tidak memiliki akun atau iklan. Setiap pencarian berjalan nyata embedding dan lesu - panggilan model - sumbangan membuat mereka berjalan. Tidak membeli fitur dan membuka apa-apa.",
+    "close_label": "Tutup dialog donasi",
+    "amount_label": "Jumlah",
+    "range_text": "Antara {min} dan {max} {currency}.",
+    "own_amount": "Atau masukkan jumlah sendiri",
+    "currency_label": "Mata uang",
+    "note_label": "Catatan (opsional)",
+    "note_placeholder": "Apa pun yang ingin Anda sampaikan",
+    "continue_payment": "Lanjut ke pembayaran",
+    "opening_checkout": "Membuka pembayaran…",
+    "not_now": "Lain kali",
+    "error_enter_amount": "Masukkan jumlah.",
+    "error_range": "Pilih jumlah antara {min} dan {max} {currency}.",
+    "error_checkout": "Pembayaran tidak dapat dimulai.",
+    "error_checkout_status": "Pembayaran tidak dapat dimulai ({status}).",
+    "error_window": "Jendela pembayaran tidak dapat dibuka. Silakan coba lagi.",
     "thanks": {
-      "title": "Thank you",
-      "lede": "Your receipt is on its way by email. Every contribution goes straight into the retrieval and model costs behind each search.",
-      "back": "Back to Recommendica"
+      "title": "Terima kasih",
+      "lede": "Tanda terimanya dalam perjalanan melalui email. Setiap kontribusi akan langsung ke pengambilan dan biaya model belakang setiap pencarian.",
+      "back": "Kembali ke Recommendica"
     },
-    "footnote": "Payments are handled by Paddle, the merchant of record. Card details never reach this site."
+    "footnote": "Pembayaran ditangani oleh Paddle, pedagang catatan. Rincian kartu tidak pernah mencapai situs ini.",
+    "sandbox_note": "Mode uji coba — tidak ada tagihan sungguhan."
+  },
+  "courses": {
+    "doc_title": "Kursus riset — Recommendica",
+    "course_doc_title": "{course} — Kursus riset — Recommendica",
+    "lesson_doc_title": "{lesson} — {course} — Recommendica",
+    "loading": "Membuka kursus…",
+    "skip_link": "Lompat ke isi kursus",
+    "missing_lesson": "Tautan pelajaran ini tidak tersedia. Pilih kursus di bawah untuk melanjutkan.",
+    "eyebrow": "Kelas Recommendica",
+    "hero_line1": "Riset yang lebih baik dimulai",
+    "hero_line2": "dengan sedikit latihan.",
+    "intro": "Dari pertanyaan pertama hingga artikel yang terbit. Bangun keterampilan untuk merencanakan riset, menelaah dan menganalisis bukti, menuliskannya, serta memakai Recommendica dan alat AI dengan baik.",
+    "meta_courses": "{count} kursus gratis",
+    "meta_lessons": "{count} pelajaran praktis",
+    "meta_pace": "Belajar sesuai kecepatan Anda",
+    "start_eyebrow": "Baru mengenal Recommendica?",
+    "start_title": "Jadikan pencarian pertama Anda bermakna.",
+    "start_body": "Ikuti tur terpandu dari pertanyaan yang terfokus hingga artikel di balik sebuah jawaban.",
+    "start_link": "Mulai tutorial situs",
+    "progress_label": "Kemajuan belajar Anda",
+    "progress_all": "Semua kursus selesai",
+    "progress_keep": "Terus belajar",
+    "progress_journey": "Perjalanan riset Anda",
+    "progress_count": "{done} dari {total} pelajaran selesai",
+    "progress_bar": "Penyelesaian pelajaran secara keseluruhan",
+    "catalog_heading": "Temukan langkah berikutnya",
+    "catalog_subtitle": "Mulai dari mana saja. Setiap kursus ramah pemula.",
+    "card_eyebrow": "Kursus {number} / {category}",
+    "card_lessons": "{count} pelajaran",
+    "card_minutes": "Sekitar {count} mnt",
+    "outcome": "Yang Anda dapatkan",
+    "completed": "Selesai",
+    "card_count": "{done}/{total} selesai",
+    "start_course": "Mulai kursus",
+    "continue_course": "Lanjutkan kursus",
+    "review_course": "Ulas kembali kursus",
+    "start_course_label": "Mulai {title}",
+    "continue_course_label": "Lanjutkan {title}",
+    "review_course_label": "Ulas kembali {title}",
+    "storage_unavailable": "Penyimpanan peramban tidak tersedia. Kemajuan disimpan selama area kursus ini terbuka, tetapi tidak bisa disimpan setelah Anda keluar.",
+    "storage_note": "Pelajaran yang selesai disimpan di peramban ini. Tidak perlu akun. Menghapus data peramban juga menghapus kemajuan Anda.",
+    "breadcrumb": "Jejak navigasi",
+    "all_courses": "Semua kursus",
+    "outline": "Garis besar kursus",
+    "completion_label": "Kemajuan {title}",
+    "lessons_nav": "Pelajaran",
+    "minutes": "{count} mnt",
+    "outline_tip": "Baca, coba latihannya, lalu periksa pemahaman Anda. Anda bisa kembali ke pelajaran mana pun.",
+    "lesson_of": "Pelajaran {number} dari {total}",
+    "worked_example": "Contoh penerapan",
+    "in_practice": "Dalam praktik",
+    "make_it_yours": "Terapkan sendiri",
+    "exercise_heading": "Latihan singkat",
+    "try_in_search": "Coba di pencarian",
+    "check_understanding": "Periksa pemahaman Anda",
+    "check_answer": "Periksa jawaban",
+    "correct": "Benar.",
+    "incorrect": "Belum tepat. Coba periksa lagi.",
+    "lesson_completed": "Pelajaran selesai. Anda bisa mengulasnya kapan saja.",
+    "mark_complete": "Tandai pelajaran selesai",
+    "passed_hint": "Sudah menyelesaikan latihannya? Simpan kemajuan Anda dan lanjutkan.",
+    "quiz_hint": "Jawab pertanyaan pemahaman dengan benar untuk menandai pelajaran ini selesai.",
+    "finished_heading": "Kursus selesai. Saatnya dipraktikkan.",
+    "finished_body": "Anda telah menyelesaikan semua pelajaran di {title}. Bawa keterampilan baru Anda ke pertanyaan riset berikutnya.",
+    "explore_other": "Jelajahi kursus lainnya",
+    "lesson_navigation": "Navigasi pelajaran",
+    "previous_lesson": "Pelajaran sebelumnya",
+    "next_lesson": "Pelajaran berikutnya",
+    "back_to_courses": "Kembali ke kursus",
+    "further_reading": "Bacaan lanjutan",
+    "continue_reading": "Bacaan lanjutan",
+    "new_tab": "(terbuka di tab baru)"
   },
   "topbar": {
-    "home": "Recommendica Home"
+    "home": "Beranda Recommendica"
   },
   "settings": {
-    "preferred_language": "Preferred language"
+    "preferred_language": "Bahasa pilihan"
+  },
+  "language": {
+    "label": "Bahasa"
   }
 }
