@@ -1,3 +1,4 @@
+from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework import status
 from rest_framework.test import APITestCase
 
@@ -6,7 +7,9 @@ from research_platform.models import (
     Dataset,
     Manuscript,
     ProjectMembership,
+    ResearchConversation,
     ResearchDocument,
+    ResearchMessage,
     ResearchProject,
     SystematicReview,
 )
@@ -15,6 +18,7 @@ from .helpers import (
     PlatformTestCaseMixin,
     anon_client,
     auth_client,
+    make_document,
     make_project,
     make_user,
 )
@@ -170,3 +174,56 @@ class SecurityTests(PlatformTestCaseMixin, APITestCase):
             ).status_code,
             status.HTTP_200_OK,
         )
+
+    def test_conversation_messages_are_private_to_their_author(self):
+        reviewer, reviewer_token = make_user("security-reviewer@example.com")
+        ProjectMembership.objects.create(
+            project=self.project, user=reviewer, role=ProjectMembership.ROLE_REVIEWER,
+            status=ProjectMembership.STATUS_ACTIVE,
+        )
+        reviewer_client = auth_client(reviewer_token)
+        conversation = ResearchConversation.objects.create(project=self.project, user=self.owner)
+        ResearchMessage.objects.create(
+            conversation=conversation, role=ResearchMessage.ROLE_USER, content="Private question"
+        )
+        url = f"/api/v1/conversations/{conversation.id}/messages/"
+
+        # A project role alone does not open another member's conversation.
+        self.assertEqual(self.viewer_client.get(url).status_code, 404)
+        self.assertEqual(reviewer_client.get(url).status_code, 404)
+        self.assertEqual(
+            reviewer_client.post(url, {"content": "Injected"}, format="json").status_code, 404
+        )
+        self.assertEqual(self.outsider_client.get(url).status_code, 404)
+        self.assertFalse(conversation.messages.filter(content="Injected").exists())
+
+        self.assertEqual(self.owner_client.get(url).status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            self.owner_client.post(url, {"content": "Follow-up"}, format="json").status_code,
+            status.HTTP_201_CREATED,
+        )
+
+    def test_document_type_comes_from_the_extension_not_the_upload(self):
+        upload = SimpleUploadedFile(
+            "notes.txt", b"<script>alert(document.domain)</script>", content_type="text/html"
+        )
+        response = self.owner_client.post(
+            "/api/v1/library/documents/",
+            {"file": upload, "project_id": str(self.project.id)},
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+        document = ResearchDocument.objects.get(pk=response.data["document"]["id"])
+        self.assertEqual(document.mime_type, "text/plain")
+
+        download = self.owner_client.get(f"/api/v1/library/documents/{document.id}/download/")
+        self.assertEqual(download["Content-Type"], "text/plain")
+        self.assertEqual(download["X-Content-Type-Options"], "nosniff")
+        self.assertIn("attachment", download["Content-Disposition"])
+
+    def test_download_ignores_a_stored_type_from_before_the_allowlist(self):
+        document = make_document(self.project, self.owner)
+        ResearchDocument.objects.filter(pk=document.pk).update(mime_type="text/html")
+        download = self.owner_client.get(f"/api/v1/library/documents/{document.id}/download/")
+        self.assertEqual(download.status_code, status.HTTP_200_OK)
+        self.assertEqual(download["Content-Type"], "text/plain")

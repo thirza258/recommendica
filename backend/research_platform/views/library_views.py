@@ -413,6 +413,26 @@ def _document_for_user(user, document_id, minimum=ProjectMembership.ROLE_VIEWER)
     return document
 
 
+# The type a stored document is served as, by extension. Never the type the
+# uploader's browser claimed: that is attacker-controlled, and served back as
+# Content-Type it could make the site render an upload as HTML.
+DOCUMENT_MIME_TYPES = {
+    "pdf": "application/pdf",
+    "txt": "text/plain",
+    "md": "text/markdown",
+    "tex": "application/x-tex",
+    "bib": "application/x-bibtex",
+    "ris": "application/x-research-info-systems",
+    "json": "application/json",
+    "csv": "text/csv",
+}
+
+
+def document_mime_type(filename):
+    extension = filename.rsplit(".", 1)[-1].lower() if "." in (filename or "") else ""
+    return DOCUMENT_MIME_TYPES.get(extension, "application/octet-stream")
+
+
 class DocumentListCreateView(AuthenticatedView):
     parser_classes = [MultiPartParser, FormParser]
     throttle_scope = "platform-upload"
@@ -503,7 +523,7 @@ class DocumentListCreateView(AuthenticatedView):
             file=upload,
             original_filename=filename[:300],
             file_hash=file_hash,
-            mime_type=(upload.content_type or "")[:120],
+            mime_type=document_mime_type(filename),
             file_size=upload.size,
             processing_status=ResearchDocument.STATUS_QUEUED,
         )
@@ -605,12 +625,16 @@ class DocumentDownloadView(AuthenticatedView):
             handle = open(document.file.path, "rb")
         except (FileNotFoundError, ValueError):
             return error("Document file is unavailable.", status.HTTP_410_GONE)
-        return FileResponse(
+        # The type comes from the extension, not the stored mime_type: rows
+        # written before the allowlist hold whatever the uploader claimed.
+        response = FileResponse(
             handle,
             as_attachment=True,
             filename=document.original_filename or "document.pdf",
-            content_type=document.mime_type or "application/octet-stream",
+            content_type=document_mime_type(document.original_filename),
         )
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 class DocumentPagesView(AuthenticatedView):

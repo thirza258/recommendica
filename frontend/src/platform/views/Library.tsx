@@ -432,7 +432,10 @@ function Reader({
       .then((page) => setAnnotations(page.results))
       .catch(setError);
 
-    if (document.mime_type.includes("pdf")) {
+    // Exact match only, and the bytes are re-typed below: a blob: URL runs on
+    // this site's origin, so the frame must never get anything a browser
+    // would render as a page.
+    if (document.mime_type === "application/pdf") {
       const token = getToken();
       fetch(`/api/v1/library/documents/${document.id}/download/`, {
         headers: token ? { Authorization: `Token ${token}` } : {},
@@ -441,9 +444,12 @@ function Reader({
           if (!response.ok) throw new Error("Could not load the PDF.");
           return response.blob();
         })
-        .then((blob) => {
+        .then((blob) => blob.arrayBuffer())
+        .then((bytes) => {
           if (blobRef.current) URL.revokeObjectURL(blobRef.current);
-          blobRef.current = URL.createObjectURL(blob);
+          // Typed here, not from the response: whatever the server sent, the
+          // frame shows it with the PDF viewer or not at all.
+          blobRef.current = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
           setPdfUrl(blobRef.current);
         })
         .catch(setError);

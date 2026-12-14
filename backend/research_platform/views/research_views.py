@@ -49,17 +49,24 @@ class ConversationListCreateView(AuthenticatedView):
         )
 
 
+def _own_conversation(request, conversation_id, minimum=ProjectMembership.ROLE_VIEWER):
+    """The conversation, if the caller started it (or is staff) and still has
+    the project role; None otherwise. Conversations are private to their
+    author: a project role alone does not open another member's."""
+    conversation = ResearchConversation.objects.filter(
+        pk=conversation_id
+    ).select_related("project").first()
+    if conversation is None:
+        return None
+    get_project_for_role(request.user, conversation.project_id, minimum)
+    if conversation.user_id != request.user.id and not request.user.is_staff:
+        return None
+    return conversation
+
+
 class ConversationDetailView(AuthenticatedView):
     def _get(self, request, conversation_id, minimum=ProjectMembership.ROLE_VIEWER):
-        conversation = ResearchConversation.objects.filter(
-            pk=conversation_id
-        ).select_related("project").first()
-        if conversation is None:
-            return None
-        get_project_for_role(request.user, conversation.project_id, minimum)
-        if conversation.user_id != request.user.id and not request.user.is_staff:
-            return None
-        return conversation
+        return _own_conversation(request, conversation_id, minimum)
 
     def get(self, request, conversation_id):
         conversation = self._get(request, conversation_id)
@@ -96,23 +103,17 @@ class ConversationDetailView(AuthenticatedView):
 
 class ConversationMessagesView(AuthenticatedView):
     def get(self, request, conversation_id):
-        conversation = ResearchConversation.objects.filter(
-            pk=conversation_id
-        ).select_related("project").first()
+        conversation = _own_conversation(request, conversation_id)
         if conversation is None:
             return error("Conversation not found.", status.HTTP_404_NOT_FOUND)
-        get_project_for_role(request.user, conversation.project_id, ProjectMembership.ROLE_VIEWER)
         return paginated(request, conversation.messages.all(), ResearchMessageSerializer)
 
     def post(self, request, conversation_id):
-        conversation = ResearchConversation.objects.filter(
-            pk=conversation_id
-        ).select_related("project").first()
+        conversation = _own_conversation(
+            request, conversation_id, ProjectMembership.ROLE_REVIEWER
+        )
         if conversation is None:
             return error("Conversation not found.", status.HTTP_404_NOT_FOUND)
-        get_project_for_role(
-            request.user, conversation.project_id, ProjectMembership.ROLE_REVIEWER
-        )
         content = (request.data.get("content") or "").strip()
         if not content:
             return error("Message content is required.")
